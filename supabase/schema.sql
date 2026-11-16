@@ -117,12 +117,14 @@ ALTER TABLE public.baracks ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Public Read Categories" ON public.categories;
 DROP POLICY IF EXISTS "Panitia Manage Categories" ON public.categories;
 DROP POLICY IF EXISTS "Public Read Profiles" ON public.profiles;
+DROP POLICY IF EXISTS "Panitia Read Profiles" ON public.profiles;
 DROP POLICY IF EXISTS "Panitia Manage Profiles" ON public.profiles;
 DROP POLICY IF EXISTS "Public Read Criteria" ON public.criteria;
 DROP POLICY IF EXISTS "Panitia Manage Criteria" ON public.criteria;
 DROP POLICY IF EXISTS "Public Read Participants" ON public.participants;
 DROP POLICY IF EXISTS "Panitia Manage Participants" ON public.participants;
 DROP POLICY IF EXISTS "Public Read Scores" ON public.scores;
+DROP POLICY IF EXISTS "Public Read Published Scores" ON public.scores;
 DROP POLICY IF EXISTS "Panitia Manage Scores" ON public.scores;
 DROP POLICY IF EXISTS "Public Read Schedules" ON public.schedules;
 DROP POLICY IF EXISTS "Panitia Manage Schedules" ON public.schedules;
@@ -133,7 +135,8 @@ DROP POLICY IF EXISTS "Panitia Manage Baracks" ON public.baracks;
 CREATE POLICY "Public Read Categories" ON public.categories FOR SELECT USING (true);
 CREATE POLICY "Panitia Manage Categories" ON public.categories FOR ALL USING (auth.role() = 'authenticated');
 
-CREATE POLICY "Public Read Profiles" ON public.profiles FOR SELECT USING (true);
+-- Profiles: Hanya pengguna terautentikasi (Panitia/Operator/Grand Master) yang dapat membaca profil internal
+CREATE POLICY "Panitia Read Profiles" ON public.profiles FOR SELECT USING (auth.role() = 'authenticated');
 CREATE POLICY "Panitia Manage Profiles" ON public.profiles FOR ALL USING (auth.role() = 'authenticated');
 
 CREATE POLICY "Public Read Criteria" ON public.criteria FOR SELECT USING (true);
@@ -142,7 +145,17 @@ CREATE POLICY "Panitia Manage Criteria" ON public.criteria FOR ALL USING (auth.r
 CREATE POLICY "Public Read Participants" ON public.participants FOR SELECT USING (true);
 CREATE POLICY "Panitia Manage Participants" ON public.participants FOR ALL USING (auth.role() = 'authenticated');
 
-CREATE POLICY "Public Read Scores" ON public.scores FOR SELECT USING (true);
+-- Scores: Publik hanya dapat melihat nilai jika kategori terkait SUDAH resmi dipublikasikan (is_published = true).
+-- Panitia terautentikasi dapat membaca & mengelola seluruh skor (baik sebelum maupun sesudah rilis).
+CREATE POLICY "Public Read Published Scores" ON public.scores FOR SELECT
+USING (
+  EXISTS (
+    SELECT 1 FROM public.participants p
+    JOIN public.categories c ON c.id = p.category_id
+    WHERE p.id = scores.participant_id
+      AND c.is_published = true
+  )
+);
 CREATE POLICY "Panitia Manage Scores" ON public.scores FOR ALL USING (auth.role() = 'authenticated');
 
 CREATE POLICY "Public Read Schedules" ON public.schedules FOR SELECT USING (true);

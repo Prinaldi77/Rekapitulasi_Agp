@@ -108,31 +108,37 @@ export default function WinnerAnnouncementPage() {
       if (cat) {
         setIsPublished(cat.is_published);
 
-        const result = await fetchLeaderboardFromApi(cat.id);
-        if (result.success && result.data) {
-          const mapped: WinnerItem[] = result.data.map((item: any, idx: number) => {
-            const r = item.rank || idx + 1;
-            const tier = getOfficialLkbbTier(r);
-            return {
-              rank: r,
-              noTampil: item.participantNo || `P-${r}`,
-              teamName: item.teamName || 'Regu Pramuka',
-              schoolName: item.schoolName || 'Pangkalan Sekolah',
-              gender: (item.gender || 'PUTERA') as 'PUTERA' | 'PUTERI',
-              pbbTotal: item.pbbTotal || 0,
-              variasiTotal: item.variasiTotal || 0,
-              dantonTotal: item.dantonTotal || 0,
-              totalScore: item.grandTotal || 0,
-              materiTotal: item.materiTotal || 0,
-              khususTotal: (item.fashionShow || 0) + (item.administrasi || 0),
-              badgeTitle: tier.title,
-              badgeBg: tier.pillClass,
-              jenjang: selectedJenjang,
-              rawItem: item,
-            };
-          });
-          setWinners(mapped);
+        // Hanya fetch data peringkat jika kategori telah dipublikasikan ATAU pengguna terautentikasi (panitia)
+        if (cat.is_published || user) {
+          const result = await fetchLeaderboardFromApi(cat.id);
+          if (result.success && result.data && result.data.length > 0) {
+            const mapped: WinnerItem[] = result.data.map((item: any, idx: number) => {
+              const r = item.rank || idx + 1;
+              const tier = getOfficialLkbbTier(r);
+              return {
+                rank: r,
+                noTampil: item.participantNo || `P-${r}`,
+                teamName: item.teamName || 'Regu Pramuka',
+                schoolName: item.schoolName || 'Pangkalan Sekolah',
+                gender: (item.gender || 'PUTERA') as 'PUTERA' | 'PUTERI',
+                pbbTotal: item.pbbTotal || 0,
+                variasiTotal: item.variasiTotal || 0,
+                dantonTotal: item.dantonTotal || 0,
+                totalScore: item.grandTotal || 0,
+                materiTotal: item.materiTotal || 0,
+                khususTotal: (item.fashionShow || 0) + (item.administrasi || 0),
+                badgeTitle: tier.title,
+                badgeBg: tier.pillClass,
+                jenjang: selectedJenjang,
+                rawItem: item,
+              };
+            });
+            setWinners(mapped);
+          } else {
+            setWinners([]);
+          }
         } else {
+          // Jika masih tersegel dan publik: kosongkan data pemenang agar tidak bocor di Network Tab / Memory
           setWinners([]);
         }
       }

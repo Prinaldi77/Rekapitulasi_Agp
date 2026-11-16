@@ -13,6 +13,7 @@ import { ApiResponse } from './types';
 dotenv.config();
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = Number(process.env.PORT) || 5000;
 const HOST = process.env.HOST || '0.0.0.0';
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:3000';
@@ -46,23 +47,18 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// 3. Health Check Endpoint
+// 3. Health Check Endpoint (Sanitized - Zero sensitive environment/port disclosure)
 app.get('/', (req: Request, res: Response<ApiResponse>) => {
   res.status(200).json({
     success: true,
-    message: '🚀 AGP Competition Management System - REST API Backend Online!',
-    data: {
-      serverTime: new Date().toISOString(),
-      environment: process.env.NODE_ENV || 'development',
-      port: PORT,
-    },
+    message: 'AGP Competition REST API Backend Online',
   });
 });
 
 app.get('/api/health', (req: Request, res: Response<ApiResponse>) => {
   res.status(200).json({
     success: true,
-    message: 'Backend status: OK (Healthy)',
+    message: 'System operational',
   });
 });
 

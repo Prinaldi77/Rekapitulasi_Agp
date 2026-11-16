@@ -25,6 +25,57 @@ export const getLeaderboard = async (
       return;
     }
 
+    // 0. Verifikasi Status Publikasi Kategori & Otorisasi Akses
+    const { data: categoryData, error: catError } = await supabase
+      .from('categories')
+      .select('id, is_published')
+      .eq('id', categoryId)
+      .maybeSingle();
+
+    if (catError || !categoryData) {
+      res.status(404).json({
+        success: false,
+        message: 'Kategori lomba tidak ditemukan.',
+        data: [],
+      });
+      return;
+    }
+
+    // Jika kategori belum resmi dipublikasikan, hanya izinkan akses jika pemanggil adalah Panitia/Grand Master terautentikasi
+    if (!categoryData.is_published) {
+      let isAuthorizedStaff = false;
+      const authHeader = req.headers.authorization;
+      if (authHeader && authHeader.startsWith('Bearer ')) {
+        const token = authHeader.split(' ')[1];
+        if (token) {
+          try {
+            const { data: { user } } = await supabase.auth.getUser(token);
+            if (user) {
+              const { data: profile } = await supabase
+                .from('profiles')
+                .select('role')
+                .eq('id', user.id)
+                .maybeSingle();
+              if (profile && (profile.role === 'GRAND_MASTER' || profile.role === 'OPERATOR')) {
+                isAuthorizedStaff = true;
+              }
+            }
+          } catch {
+            isAuthorizedStaff = false;
+          }
+        }
+      }
+
+      if (!isAuthorizedStaff) {
+        res.status(403).json({
+          success: false,
+          message: 'Papan nilai masih tersegel. Hasil akan dibuka serentak saat pengumuman resmi.',
+          data: [],
+        });
+        return;
+      }
+    }
+
     // 1. Ambil Data Peserta dalam Kategori
     const { data: participantsData } = await supabase
       .from('participants')

@@ -81,17 +81,21 @@ export async function fetchLeaderboardFromApi(
   categoryId: string
 ): Promise<ActionResponse<LeaderboardEntry[]>> {
   try {
+    const headers = await getAuthHeaders();
     const response = await fetch(`${API_BASE_URL}/leaderboard/${categoryId}`, {
       method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers,
     });
 
-    if (response.ok) {
-      const data = await response.json();
+    const data = await response.json();
+    if (response.ok && data.success) {
       return data;
     }
+    return {
+      success: false,
+      message: data?.message || 'Papan nilai belum dapat diakses.',
+      data: [],
+    };
   } catch (err) {
     console.warn('Backend API server unreachable, falling back to Supabase query for leaderboard:', err);
   }
