@@ -56,7 +56,16 @@ export const getLeaderboard = async (
                 .select('role')
                 .eq('id', user.id)
                 .maybeSingle();
-              if (profile && (profile.role === 'GRAND_MASTER' || profile.role === 'OPERATOR')) {
+              const metaRole = String(user.user_metadata?.role || '').toUpperCase();
+              const isReviewerUser =
+                profile?.role === 'REVIEWER' ||
+                metaRole === 'REVIEWER' ||
+                (user.email || '').toLowerCase().startsWith('reviewer@');
+
+              if (
+                isReviewerUser ||
+                (profile && (profile.role === 'GRAND_MASTER' || profile.role === 'OPERATOR'))
+              ) {
                 isAuthorizedStaff = true;
               }
             }

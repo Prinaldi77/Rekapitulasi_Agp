@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { DynamicBarackItem, SchoolLevel, getStoredBaracks } from '@/lib/dynamicStore';
 import { fetchBaracksFromApi } from '@/lib/api';
@@ -9,10 +10,26 @@ import { Search, MapPin, Tent, Building2 } from 'lucide-react';
 
 const EASE_AWWWARDS: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+const BarackCampusMap3D = dynamic(
+  () => import('@/components/three/BarackCampusMap3D'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[380px] rounded-2xl bg-[#08231D] border border-[#17483D] flex flex-col items-center justify-center gap-3">
+        <div className="w-9 h-9 rounded-full border-2 border-[#17483D] border-t-[#E3EF26] animate-spin" />
+        <span className="text-xs font-mono font-bold tracking-wider text-[#E3EF26] uppercase">
+          Menyiapkan Denah Kampus 3D SMKN 1 Soreang...
+        </span>
+      </div>
+    ),
+  }
+);
+
 export default function PublicBarackPage() {
   const [barackList, setBarackList] = useState<DynamicBarackItem[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedJenjang, setSelectedJenjang] = useState<'ALL' | SchoolLevel>('ALL');
+  const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const loadBaracks = async () => {
@@ -50,13 +67,14 @@ export default function PublicBarackPage() {
 
   const filteredBarack = barackList.filter((item) => {
     const matchesJenjang = selectedJenjang === 'ALL' || item.jenjang === selectedJenjang;
+    const matchesRoom = !selectedRoom || item.roomName === selectedRoom;
     const matchesQuery =
       item.teamName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.schoolName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.noTampil.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.roomName.toLowerCase().includes(searchQuery.toLowerCase());
 
-    return matchesJenjang && matchesQuery;
+    return matchesJenjang && matchesRoom && matchesQuery;
   });
 
   const uniqueRooms = new Set(barackList.map((b) => b.roomName)).size;
@@ -153,6 +171,13 @@ export default function PublicBarackPage() {
         </div>
       </motion.div>
 
+      {/* Interactive 3D Campus & Barracks Map */}
+      <BarackCampusMap3D
+        items={barackList}
+        selectedRoom={selectedRoom}
+        onSelectRoom={setSelectedRoom}
+      />
+
       {/* Filter Tabs Jenjang SD / SMP / SMA */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#0A2620] border border-[#1E564A] overflow-x-auto max-w-full">
@@ -203,10 +228,11 @@ export default function PublicBarackPage() {
           title="Data Barak Tidak Ditemukan"
           description="Belum ada alokasi barak yang cocok dengan pencarian Anda."
           icon={<Tent className="w-5 h-5" />}
-          actionLabel={searchQuery || selectedJenjang !== 'ALL' ? 'Reset Pencarian' : undefined}
+          actionLabel={searchQuery || selectedJenjang !== 'ALL' || selectedRoom ? 'Reset Pencarian' : undefined}
           onAction={() => {
             setSearchQuery('');
             setSelectedJenjang('ALL');
+            setSelectedRoom(null);
           }}
         />
       ) : (
@@ -224,7 +250,14 @@ export default function PublicBarackPage() {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.45, delay: idx * 0.03, ease: EASE_AWWWARDS }}
                 whileHover={{ y: -3 }}
-                className="p-6 rounded-2xl bg-[#08231D] border border-[#17483D] hover:border-[#E3EF26]/70 flex flex-col justify-between transition-colors shadow-sm group"
+                onClick={() =>
+                  setSelectedRoom((prev) => (prev === item.roomName ? null : item.roomName))
+                }
+                className={`p-6 rounded-2xl border flex flex-col justify-between transition-colors shadow-sm group cursor-pointer ${
+                  selectedRoom === item.roomName
+                    ? 'bg-[#0E332B] border-[#E3EF26]'
+                    : 'bg-[#08231D] border-[#17483D] hover:border-[#E3EF26]/70'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

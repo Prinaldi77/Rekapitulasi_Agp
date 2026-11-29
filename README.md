@@ -23,8 +23,8 @@ Aplikasi memisahkan alur kerja antara:
 ## 2. Fitur Utama
 
 * **Autentikasi & Otorisasi Ketat (RBAC):**
-  * Tiga tingkat hak akses: `SUPER_ADMIN` (Grand Master), `ADMIN` (Master Data), dan `OPERATOR_REKAP` (Entri Nilai).
-  * Proteksi route server-side melalui Middleware Next.js & Row Level Security (RLS) PostgreSQL.
+  * Empat tingkat hak akses: `SUPER_ADMIN` (Grand Master), `ADMIN` (Master Data), `OPERATOR_REKAP` (Entri Nilai), dan `REVIEWER` (Read-Only untuk dosen penguji atau auditor).
+  * Proteksi rute server-side melalui Middleware Next.js (`proxy.ts`), Express `requireWriteAccess`, dan Row Level Security (RLS) PostgreSQL (`is_writable_staff()`).
 * **Pengelolaan Data Terpadu (CRUD):**
   * Manajemen Peserta & Kontingen (No. Urut, Kategori, Asal Daerah/Sekolah).
   * Manajemen Jadwal Tampil & Alokasi Barak Istirahat.
@@ -61,7 +61,7 @@ Aplikasi dibangun dengan mematuhi standar keamanan web modern (OWASP Top 10):
    * Semua query database dieksekusi melalui parameterized queries Supabase SDK (PostgREST) untuk mengeliminasi celah SQL Injection.
    * Framework React/Next.js secara default melakukan context-aware output encoding untuk mencegah Cross-Site Scripting (XSS).
 3. **Manajemen Sesi & Token:** Autentikasi berbasis token JWT tersimpan dalam cookie sesi terproteksi dengan flag `Secure` dan `SameSite`.
-4. **Row Level Security (RLS):** Kebijakan RLS diterapkan pada level database PostgreSQL Supabase guna mencegah *Insecure Direct Object Reference* (IDOR).
+4. **Row Level Security (RLS) & Isolasi Read-Only:** Kebijakan RLS diterapkan pada level database PostgreSQL Supabase untuk mencegah *Insecure Direct Object Reference* (IDOR). Fungsi `public.is_writable_staff()` memisahkan hak baca (`SELECT`) dan hak tulis (`INSERT`/`UPDATE`/`DELETE`) sehingga akun `REVIEWER` tetap dapat meninjau data namun ditolak saat mencoba mengubah data.
 5. **CORS Whitelist:** Peladen backend Render hanya mengizinkan permintaan dari origin resmi (`https://www.kiraniagp.my.id`, `https://kiraniagp.my.id`).
 6. **OWASP HTTP Security Headers:** Diterapkan di `next.config.ts`:
    * `Strict-Transport-Security`: Memaksa koneksi HTTPS (`max-age=63072000; includeSubDomains; preload`).
@@ -95,10 +95,26 @@ Sesuai ketentuan tugas, pengembangan dan audit keamanan aplikasi dibantu oleh **
 | **Penyimpanan Secret** | Audit riwayat Git & codebase | Terdapat fallback anon key di source code | Pembersihan seluruh string fallback ke `.env` | **LOLOS (Bersih)** |
 | **Security Headers** | Scan via `securityheaders.com` & `curl -I` | Awalnya Grade D (Missing CSP, HSTS, nosniff) | Implementasi OWASP headers & CSP di `next.config.ts` | **LOLOS (Grade A+)** |
 | **Audit Dependensi** | `npm audit` di terminal frontend | 15 celah (1 Critical Next.js, 5 High, 9 Moderate) | Upgrade Next.js ke `16.4.5` & npm override `minimatch@11.0.4` | **LOLOS (0 Vulnerability)** |
+| **Isolasi Reviewer (Read-Only)** | Login akun `reviewer` lalu uji akses rute tulis & API `POST`/`PATCH`/`DELETE` | Belum ada pemisahan role baca vs tulis | Implementasi role `REVIEWER` pada UI, Next.js `proxy.ts`, Express `requireWriteAccess`, dan Supabase RLS `is_writable_staff()` | **LOLOS (403 / Diblokir)** |
 
 ---
 
-## 7. Panduan Instalasi & Menjalankan Lokal
+## 7. Akun Akses Reviewer (Read-Only) & Pengujian RBAC
+
+Untuk kebutuhan peninjauan aplikasi oleh Dosen Pengampu atau Reviewer tanpa risiko mengubah data produksi, gunakan akun **Reviewer (Read-Only)** pada halaman login [https://www.kiraniagp.my.id/login](https://www.kiraniagp.my.id/login):
+
+| Peran (Role) | Username | Email | Kata Sandi | Hak Akses |
+| :--- | :--- | :--- | :--- | :--- |
+| **Reviewer (Read-Only)** | `reviewer` | `reviewer@email.com` | `Reviewer123!` | Hanya baca (read-only): memeriksa dashboard, klasemen nilai, data peserta, jadwal arena, lokasi barak, kategori, matriks RBAC, dan audit log. Seluruh aksi tambah, ubah, publikasi, dan hapus data diblokir di UI, middleware, API Express, dan Supabase RLS. |
+| **Super Admin (Grand Master)** | `superadmin` | `superadmin@email.com` | `Password123!` | Akses penuh sistem, manajemen akun, audit log, dan publikasi juara. |
+| **Admin (Master Data)** | `admin` | `admin@email.com` | `Password123!` | Pengelolaan master data peserta, kategori, jadwal, dan barak. |
+| **Operator (PJ Rekap)** | `operator` | `operator@email.com` | `Password123!` | Entri skor juri, OCR lembar nilai, dan pemantauan rekapitulasi. |
+
+> **Catatan Database Supabase:** Skrip migrasi & seed akun Reviewer beserta kebijakan RLS read-only tersedia di [supabase/add_reviewer_role.sql](supabase/add_reviewer_role.sql).
+
+---
+
+## 8. Panduan Instalasi & Menjalankan Lokal
 
 ### Prasyarat
 * Node.js versi 20.x atau 22.x
@@ -141,7 +157,7 @@ Sesuai ketentuan tugas, pengembangan dan audit keamanan aplikasi dibantu oleh **
 
 ---
 
-## 8. Tautan Resmi Proyek
+## 9. Tautan Resmi Proyek
 
 * **Aplikasi Live (Produksi):** [https://www.kiraniagp.my.id](https://www.kiraniagp.my.id)
 * **Backend API Health Check:** [https://api.kiraniagp.my.id](https://api.kiraniagp.my.id)

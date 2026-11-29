@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { supabase } from '@/lib/supabase';
+import { resolveEffectiveRole, getDefaultRoleFullName, type EffectiveRole } from '@/lib/role';
 import { Button, Badge, Skeleton, EmptyState, Toast } from '@/components/ui';
 import Link from 'next/link';
 import {
@@ -20,6 +21,8 @@ import {
   FileText,
   ClipboardList,
   ArrowUpRight,
+  Eye,
+  KeyRound,
 } from 'lucide-react';
 
 const EASE_AWWWARDS: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -49,7 +52,8 @@ interface ActivityItem {
 
 export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
-  const [userRole, setUserRole] = useState<'SUPER_ADMIN' | 'ADMIN' | 'OPERATOR_REKAP'>('OPERATOR_REKAP');
+  const [actualRole, setActualRole] = useState<EffectiveRole>('OPERATOR_REKAP');
+  const [userRole, setUserRole] = useState<EffectiveRole>('OPERATOR_REKAP');
   const [userName, setUserName] = useState('');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -82,7 +86,7 @@ export default function AdminDashboard() {
         const {
           data: { session },
         } = await supabase.auth.getSession();
-        let effectiveRole: 'SUPER_ADMIN' | 'ADMIN' | 'OPERATOR_REKAP' = 'OPERATOR_REKAP';
+        let effectiveRole: EffectiveRole = 'OPERATOR_REKAP';
 
         if (session?.user) {
           const email = session.user.email?.toLowerCase() || '';
@@ -102,30 +106,20 @@ export default function AdminDashboard() {
             'operator'
           ).toLowerCase();
 
-          if (
-            uname === 'superadmin' ||
-            uname === 'grandmaster' ||
-            dbRole === 'GRAND_MASTER' ||
-            metaRole === 'SUPER_ADMIN' ||
-            metaRole === 'GRAND_MASTER'
-          ) {
-            effectiveRole = 'SUPER_ADMIN';
-          } else if (uname === 'admin' || uname.includes('admin') || metaRole === 'ADMIN') {
-            effectiveRole = 'ADMIN';
-          } else {
-            effectiveRole = 'OPERATOR_REKAP';
-          }
+          effectiveRole = resolveEffectiveRole({
+            dbRole,
+            metaRole,
+            username: uname,
+            email,
+          });
 
           const resolvedName =
             profile?.full_name ||
             session.user.user_metadata?.full_name ||
-            (effectiveRole === 'SUPER_ADMIN'
-              ? 'Sekretaris Utama AGP (Super Admin)'
-              : effectiveRole === 'ADMIN'
-                ? 'Pengelola Master Data (Admin)'
-                : 'Operator Entri Nilai (PJ Rekap)');
+            getDefaultRoleFullName(effectiveRole);
 
           setUserName(resolvedName);
+          setActualRole(effectiveRole);
           setUserRole(effectiveRole);
         }
 
@@ -274,7 +268,8 @@ export default function AdminDashboard() {
     setToastMsg('Pencadangan basis data berhasil dipicu. Berkas siap diunduh di menu Backup.');
   }, []);
 
-  const handleRoleSwitch = (nextRole: 'SUPER_ADMIN' | 'ADMIN' | 'OPERATOR_REKAP') => {
+  const handleRoleSwitch = (nextRole: EffectiveRole) => {
+    if (actualRole !== 'SUPER_ADMIN') return;
     setUserRole(nextRole);
     setToastMsg(`Tampilan ruang kerja dialihkan ke mode ${nextRole}.`);
   };
@@ -327,7 +322,9 @@ export default function AdminDashboard() {
                 ? 'Wewenang Sekretaris Utama untuk memvalidasi rekapitulasi nilai 106 piala, menerbitkan SK penetapan juara resmi, dan mengelola konfigurasi sistem.'
                 : userRole === 'ADMIN'
                   ? 'Mengelola data kontingen peserta (kuota 50 basis), jadwal giliran tampil arena (8 menit), serta alokasi ruangan barak SMKN 1 Soreang.'
-                  : 'Ruang kerja Operator Entri Nilai untuk mencatat lembar nilai dewan juri Periode I–IV dan memantau klasemen.'}
+                  : userRole === 'REVIEWER'
+                    ? 'Akses peninjauan hanya-baca (read-only) untuk memverifikasi arsitektur RBAC, data peserta, jadwal arena, klasemen nilai, dan audit log tanpa mengubah data produksi.'
+                    : 'Ruang kerja Operator Entri Nilai untuk mencatat lembar nilai dewan juri Periode I–IV dan memantau klasemen.'}
             </p>
           </div>
         </div>
@@ -342,39 +339,47 @@ export default function AdminDashboard() {
               <FileText className="w-4 h-4" />
               <span>Unduh Juklak PDF</span>
             </a>
-            <Badge variant="danger" className="gap-1.5 py-1.5 px-3">
-              <Crown className="w-4 h-4" />
-              <span>{userRole}</span>
+            <Badge variant={userRole === 'REVIEWER' ? 'warning' : 'danger'} className="gap-1.5 py-1.5 px-3">
+              {userRole === 'REVIEWER' ? <Eye className="w-4 h-4" /> : <Crown className="w-4 h-4" />}
+              <span>{userRole === 'REVIEWER' ? 'REVIEWER (READ-ONLY)' : userRole}</span>
             </Badge>
           </div>
 
-          {/* Role Switcher Pill */}
-          <div className="inline-flex items-center gap-1 rounded-lg bg-[#07201B] p-1 border border-[#1E564A]">
-            {(['SUPER_ADMIN', 'ADMIN', 'OPERATOR_REKAP'] as const).map((r) => {
-              const active = userRole === r;
-              return (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => handleRoleSwitch(r)}
-                  className={`relative px-3.5 py-1.5 rounded-md text-xs font-mono font-bold transition-colors cursor-pointer ${
-                    active ? 'text-[#0C342C]' : 'text-[#A7C7BE] hover:text-white'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="admin-role-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-md bg-[#E3EF26]"
-                    />
-                  )}
-                  <span className="relative z-10">
-                    {r === 'SUPER_ADMIN' ? 'GM' : r === 'ADMIN' ? 'ADMIN' : 'REKAP'}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          {/* Role Switcher Pill (khusus Super Admin untuk simulasi tampilan) */}
+          {actualRole === 'SUPER_ADMIN' && (
+            <div className="inline-flex items-center gap-1 rounded-lg bg-[#07201B] p-1 border border-[#1E564A]">
+              {(['SUPER_ADMIN', 'ADMIN', 'OPERATOR_REKAP', 'REVIEWER'] as const).map((r) => {
+                const active = userRole === r;
+                return (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => handleRoleSwitch(r)}
+                    className={`relative px-3.5 py-1.5 rounded-md text-xs font-mono font-bold transition-colors cursor-pointer ${
+                      active ? 'text-[#0C342C]' : 'text-[#A7C7BE] hover:text-white'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="admin-role-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-md bg-[#E3EF26]"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {r === 'SUPER_ADMIN'
+                        ? 'GM'
+                        : r === 'ADMIN'
+                          ? 'ADMIN'
+                          : r === 'REVIEWER'
+                            ? 'REVIEWER'
+                            : 'REKAP'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </motion.div>
 
@@ -774,6 +779,163 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* 4. REVIEWER (READ-ONLY) DASHBOARD */}
+      {userRole === 'REVIEWER' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {[
+              {
+                label: 'TOTAL AKUN TERDAFTAR',
+                val: stats.totalUsers,
+                desc: 'Akun panitia & reviewer aktif',
+                highlight: false,
+              },
+              {
+                label: 'KONTINGEN PESERTA',
+                val: stats.totalParticipants,
+                desc: `${stats.totalBaracks} alokasi barak tercatat`,
+                highlight: false,
+              },
+              {
+                label: 'KATEGORI & JADWAL',
+                val: stats.totalCategories,
+                desc: `${stats.totalSchedules} urutan tampil arena`,
+                highlight: false,
+              },
+              {
+                label: 'PROGRES REKAPITULASI',
+                val: `${stats.progressOverall}%`,
+                desc: `${stats.totalScoresEntered} entri nilai tersimpan`,
+                highlight: true,
+              },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5 flex flex-col justify-between gap-2"
+              >
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#A7C7BE]">
+                  {item.label}
+                </span>
+                <div
+                  className={`text-3xl font-mono font-black ${
+                    item.highlight ? 'text-[#E3EF26]' : 'text-white'
+                  }`}
+                >
+                  {item.val}
+                </div>
+                <span className="text-xs text-[#C5E0D8]">{item.desc}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
+              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#123E34]">
+                <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
+                  Pratinjau Klasemen Sementara (Read-Only)
+                </h3>
+                <Link
+                  href="/admin/leaderboard"
+                  className="text-xs font-bold text-[#E3EF26] hover:underline"
+                >
+                  Buka Master Rekap
+                </Link>
+              </div>
+              {leaderboardPreview.length === 0 ? (
+                <EmptyState
+                  title="Belum Ada Data Skor"
+                  description="Klasemen akan muncul setelah operator memasukkan lembar nilai juri."
+                />
+              ) : (
+                <div className="space-y-2.5">
+                  {leaderboardPreview.map((item, index) => (
+                    <div
+                      key={item.id}
+                      className="p-4 rounded-lg bg-[#07201B] border border-[#123E34] flex items-center justify-between"
+                    >
+                      <div>
+                        <span className="text-xs font-mono text-[#E3EF26] font-bold mr-2.5">
+                          #{index + 1}
+                        </span>
+                        <span className="text-sm font-bold text-white">{item.teamName}</span>
+                        <span className="text-xs text-[#C5E0D8] block mt-0.5">
+                          {item.schoolName}
+                        </span>
+                      </div>
+                      <span className="font-mono font-bold text-sm text-[#E3EF26]">
+                        {item.score} PTS
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6 flex flex-col justify-between gap-5">
+              <div>
+                <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-4">
+                  Menu Inspeksi Reviewer
+                </h3>
+                <div className="flex flex-col gap-2">
+                  {[
+                    { label: 'Rekap & SK Juara', href: '/admin/leaderboard', icon: <Trophy className="w-4 h-4" /> },
+                    { label: 'Data Peserta Kontingen', href: '/admin/participants', icon: <UserCheck className="w-4 h-4" /> },
+                    { label: 'Jadwal Tampil Arena', href: '/admin/schedule-manage', icon: <Clock className="w-4 h-4" /> },
+                    { label: 'Alokasi Ruang Barak', href: '/admin/barack-manage', icon: <Tent className="w-4 h-4" /> },
+                    { label: 'Kategori & Kriteria Nilai', href: '/admin/categories', icon: <ClipboardList className="w-4 h-4" /> },
+                    { label: 'Matriks Role (RBAC)', href: '/admin/roles', icon: <KeyRound className="w-4 h-4" /> },
+                    { label: 'Audit Log Keamanan', href: '/admin/audit-logs', icon: <ShieldAlert className="w-4 h-4" /> },
+                  ].map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#07201B] border border-[#123E34] hover:border-[#E3EF26]/60 text-xs font-medium text-[#C5E0D8] hover:text-white transition-colors"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span className="text-[#E3EF26]">{link.icon}</span>
+                        <span>{link.label}</span>
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#A7C7BE]" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-lg bg-[#07201B] border border-[#1E564A] p-3.5 text-xs text-[#A7C7BE] leading-relaxed">
+                Seluruh aksi modifikasi data diblokir pada antarmuka, middleware server, API Express, dan kebijakan Row Level Security (RLS) PostgreSQL.
+              </div>
+            </div>
+          </div>
+
+          {auditLogs.length > 0 && (
+            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
+              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#123E34]">
+                <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
+                  Cuplikan Audit Log Terbaru
+                </h3>
+                <Link
+                  href="/admin/audit-logs"
+                  className="text-xs font-bold text-[#E3EF26] hover:underline"
+                >
+                  Lihat Semua Log
+                </Link>
+              </div>
+              <div className="space-y-2">
+                {auditLogs.map((log) => (
+                  <div
+                    key={log.id}
+                    className="px-4 py-2.5 rounded-lg bg-[#07201B] border border-[#123E34] flex items-center justify-between gap-4 text-xs"
+                  >
+                    <span className="text-[#C5E0D8]">{log.message}</span>
+                    <span className="font-mono text-[#A7C7BE] shrink-0">{log.time}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

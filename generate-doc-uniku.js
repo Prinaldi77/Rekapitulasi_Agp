@@ -404,8 +404,8 @@ async function generateUnikuDocx() {
             'https://www.kiraniagp.my.id/login (Akses resmi terotentikasi bagi panitia dan dewan rekapitulasi nilai)'
           ),
           bullet(
-            'URL Peladen Backend API (Render Cloud)',
-            'https://rekapitulasi-agp.onrender.com/health (Layanan API backend dengan status kesehatan aktif)'
+            'URL Peladen Backend API (Cloudflare Proxied)',
+            'https://api.kiraniagp.my.id (Layanan API backend dengan status kesehatan aktif dan perlindungan CORS)'
           ),
 
           p('', { spaceAfter: 160 }),
@@ -423,9 +423,9 @@ async function generateUnikuDocx() {
 
           p('', { spaceAfter: 160 }),
 
-          headingMajor('4. Akun Uji Coba Pengujian (Testing Accounts)'),
+          headingMajor('4. Akun Akses Reviewer (Read-Only) & Uji Coba RBAC'),
           p(
-            'Untuk memfasilitasi pengujian oleh Dosen Pengampu terhadap seluruh hak akses Role-Based Access Control (RBAC), disediakan 3 akun uji coba resmi yang telah terkonfirmasi pada Supabase Auth:'
+            'Untuk memfasilitasi peninjauan aplikasi oleh Dosen Pengampu secara aman tanpa risiko mengubah data produksi, disediakan akun khusus Reviewer (Read-Only) beserta 3 akun operasional RBAC pada Supabase Auth:'
           ),
 
           new Table({
@@ -442,7 +442,16 @@ async function generateUnikuDocx() {
               }),
               new TableRow({
                 children: [
-                  tableCell('1', { align: AlignmentType.CENTER }),
+                  tableCell('1', { align: AlignmentType.CENTER, bgColor: 'ECFDF5' }),
+                  tableCell('Reviewer (Read-Only) [Utama untuk Penilai]', { bold: true, bgColor: 'ECFDF5' }),
+                  tableCell('reviewer@email.com\natau: reviewer', { bgColor: 'ECFDF5' }),
+                  tableCell('Reviewer123!', { bold: true, bgColor: 'ECFDF5' }),
+                  tableCell('Akses baca saja (read-only): meninjau dashboard, data peserta, jadwal, barak, kategori, klasemen nilai, matriks RBAC, dan audit log. Seluruh aksi tambah, ubah, dan hapus diblokir di UI, middleware, API Express, dan Supabase RLS.', { bgColor: 'ECFDF5' }),
+                ],
+              }),
+              new TableRow({
+                children: [
+                  tableCell('2', { align: AlignmentType.CENTER }),
                   tableCell('Super Admin (Grand Master)', { bold: true }),
                   tableCell('superadmin@email.com\natau: superadmin'),
                   tableCell('Password123!'),
@@ -451,7 +460,7 @@ async function generateUnikuDocx() {
               }),
               new TableRow({
                 children: [
-                  tableCell('2', { align: AlignmentType.CENTER, bgColor: 'F8FAFC' }),
+                  tableCell('3', { align: AlignmentType.CENTER, bgColor: 'F8FAFC' }),
                   tableCell('Admin (Master Data)', { bold: true, bgColor: 'F8FAFC' }),
                   tableCell('admin@email.com\natau: admin', { bgColor: 'F8FAFC' }),
                   tableCell('Password123!', { bgColor: 'F8FAFC' }),
@@ -460,7 +469,7 @@ async function generateUnikuDocx() {
               }),
               new TableRow({
                 children: [
-                  tableCell('3', { align: AlignmentType.CENTER }),
+                  tableCell('4', { align: AlignmentType.CENTER }),
                   tableCell('Operator (PJ Rekap)', { bold: true }),
                   tableCell('operator@email.com\natau: operator'),
                   tableCell('Password123!'),
@@ -471,7 +480,7 @@ async function generateUnikuDocx() {
           }),
 
           p(
-            'Catatan Pengujian: Formulir login panitia mendukung fleksibilitas input: Penguji dapat memasukkan alamat email lengkap (superadmin@email.com) maupun cukup mengetikkan username singkatnya (superadmin).',
+            'Catatan Pengujian: Formulir login panitia di https://www.kiraniagp.my.id/login mendukung alamat email lengkap (reviewer@email.com) maupun username singkat (reviewer). Untuk evaluasi aman tanpa mengubah data, disarankan menggunakan akun Reviewer (Read-Only).',
             { italic: true, size: 22, color: COLOR_MUTED, spaceBefore: 80, spaceAfter: 160 }
           ),
 
@@ -663,6 +672,15 @@ async function generateUnikuDocx() {
                   tableCell('Pembersihan fallback secret, upgrade Next.js ke 16.4.5, dan override minimatch@11.0.4.\nStatus: LOLOS (0 Vulnerabilities)'),
                 ],
               }),
+              new TableRow({
+                children: [
+                  tableCell('6', { align: AlignmentType.CENTER, bgColor: 'F8FAFC' }),
+                  tableCell('Isolasi Akses Reviewer (Read-Only)', { bold: true, bgColor: 'F8FAFC' }),
+                  tableCell('Login akun reviewer, uji akses rute /admin/backup dan permintaan POST/PATCH/DELETE ke API.', { bgColor: 'F8FAFC' }),
+                  tableCell('Sebelumnya seluruh pengguna terautentikasi berhak memodifikasi tabel via RLS.', { bgColor: 'F8FAFC' }),
+                  tableCell('Pemisahan hak baca/tulis pada UI, proxy.ts, Express requireWriteAccess, dan fungsi RLS is_writable_staff().\nStatus: LOLOS (Read-Only Terjamin)', { bgColor: 'F8FAFC' }),
+                ],
+              }),
             ],
           }),
 
@@ -779,10 +797,12 @@ async function generateUnikuDocx() {
   fs.writeFileSync(outPath1, buffer);
   console.log('✅ File DOCX UNIKU berhasil dibuat di:', outPath1);
 
-  const artifactDir = 'C:/Users/AldiPrinaldi/.gemini/antigravity/brain/68eef986-1f1f-46a3-a619-90397f1e409e';
-  const outPath2 = path.join(artifactDir, fileName);
-  fs.writeFileSync(outPath2, buffer);
-  console.log('✅ File DOCX UNIKU berhasil disalin ke artifact di:', outPath2);
+  const artifactDir = 'C:/Users/AldiPrinaldi/.gemini/antigravity/brain/88059243-bb10-499f-8eda-e31fe299712e';
+  if (fs.existsSync(artifactDir)) {
+    const outPath2 = path.join(artifactDir, fileName);
+    fs.writeFileSync(outPath2, buffer);
+    console.log('✅ File DOCX UNIKU berhasil disalin ke artifact di:', outPath2);
+  }
 }
 
 generateUnikuDocx().catch((err) => {

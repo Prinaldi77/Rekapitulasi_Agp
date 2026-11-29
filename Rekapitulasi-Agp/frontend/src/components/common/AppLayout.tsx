@@ -4,18 +4,19 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { resolveEffectiveRole, getDefaultRoleFullName, type EffectiveRole } from '@/lib/role';
 import { Avatar, Dropdown, Input, Badge, Button, LiveClock } from '@/components/ui';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Trophy, Clock, Tent, LayoutDashboard, Users, KeyRound, UserCheck,
   ClipboardList, Zap, FileText, Database, RefreshCw, Settings, ShieldAlert,
-  User, LogOut, ChevronLeft, ChevronRight, Menu, Bell, Key, Crown, ArrowLeft, Home, X, Search
+  User, LogOut, ChevronLeft, ChevronRight, Menu, Bell, Key, Crown, ArrowLeft, Home, X, Search, Eye
 } from 'lucide-react';
 
 interface UserProfile {
   username?: string;
   full_name?: string;
-  role?: 'GRAND_MASTER' | 'OPERATOR' | 'SUPER_ADMIN' | 'ADMIN' | 'OPERATOR_REKAP';
+  role?: 'GRAND_MASTER' | 'OPERATOR' | EffectiveRole;
 }
 
 interface NotificationItem {
@@ -88,25 +89,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             'operator'
           ).toLowerCase();
 
-          let effectiveRole: 'SUPER_ADMIN' | 'ADMIN' | 'OPERATOR_REKAP' = 'OPERATOR_REKAP';
-          if (
-            uname === 'superadmin' ||
-            uname === 'grandmaster' ||
-            dbRole === 'GRAND_MASTER' ||
-            metaRole === 'SUPER_ADMIN' ||
-            metaRole === 'GRAND_MASTER'
-          ) {
-            effectiveRole = 'SUPER_ADMIN';
-          } else if (uname === 'admin' || uname.includes('admin') || metaRole === 'ADMIN') {
-            effectiveRole = 'ADMIN';
-          }
+          const effectiveRole = resolveEffectiveRole({
+            dbRole,
+            metaRole,
+            username: uname,
+            email: currentUser.email,
+          });
 
-          const defaultFullName =
-            effectiveRole === 'SUPER_ADMIN'
-              ? 'Sekretaris Utama AGP (Super Admin)'
-              : effectiveRole === 'ADMIN'
-                ? 'Pengelola Master Data (Admin)'
-                : 'Operator Entri Nilai (PJ Rekap)';
+          const defaultFullName = getDefaultRoleFullName(effectiveRole);
 
           setProfile({
             username: uname,
@@ -142,25 +132,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             'operator'
           ).toLowerCase();
 
-          let effectiveRole: 'SUPER_ADMIN' | 'ADMIN' | 'OPERATOR_REKAP' = 'OPERATOR_REKAP';
-          if (
-            uname === 'superadmin' ||
-            uname === 'grandmaster' ||
-            dbRole === 'GRAND_MASTER' ||
-            metaRole === 'SUPER_ADMIN' ||
-            metaRole === 'GRAND_MASTER'
-          ) {
-            effectiveRole = 'SUPER_ADMIN';
-          } else if (uname === 'admin' || uname.includes('admin') || metaRole === 'ADMIN') {
-            effectiveRole = 'ADMIN';
-          }
+          const effectiveRole = resolveEffectiveRole({
+            dbRole,
+            metaRole,
+            username: uname,
+            email: session.user.email,
+          });
 
-          const defaultFullName =
-            effectiveRole === 'SUPER_ADMIN'
-              ? 'Sekretaris Utama AGP (Super Admin)'
-              : effectiveRole === 'ADMIN'
-                ? 'Pengelola Master Data (Admin)'
-                : 'Operator Entri Nilai (PJ Rekap)';
+          const defaultFullName = getDefaultRoleFullName(effectiveRole);
 
           setProfile({
             username: uname,
@@ -329,18 +308,39 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { label: 'Profile', href: '/admin/profile', icon: <User className="w-4 h-4" /> },
   ];
 
+  const reviewerLinks = [
+    { label: 'Dashboard (Read-Only)', href: '/admin', icon: <LayoutDashboard className="w-4 h-4" /> },
+    { label: 'Rekap & SK Juara', href: '/admin/leaderboard', icon: <Trophy className="w-4 h-4" /> },
+    { label: 'Data Peserta', href: '/admin/participants', icon: <UserCheck className="w-4 h-4" /> },
+    { label: 'Jadwal Arena', href: '/admin/schedule-manage', icon: <Clock className="w-4 h-4" /> },
+    { label: 'Lokasi Barak', href: '/admin/barack-manage', icon: <Tent className="w-4 h-4" /> },
+    { label: 'Kategori Penilaian', href: '/admin/categories', icon: <ClipboardList className="w-4 h-4" /> },
+    { label: 'Role Management', href: '/admin/roles', icon: <KeyRound className="w-4 h-4" /> },
+    { label: 'Daftar Panitia', href: '/admin/users', icon: <Users className="w-4 h-4" /> },
+    { label: 'Audit Log', href: '/admin/audit-logs', icon: <ShieldAlert className="w-4 h-4" /> },
+    { label: 'Pratinjau Publik', href: '/live-score', icon: <FileText className="w-4 h-4" /> },
+  ];
+
   const getRole = () => {
     if (!profile) return 'PUBLIC';
     const roleStr = profile.role;
+    if (roleStr === 'REVIEWER') return 'REVIEWER';
     if (roleStr === 'SUPER_ADMIN' || roleStr === 'GRAND_MASTER') return 'SUPER_ADMIN';
     if (roleStr === 'ADMIN') return 'ADMIN';
     return 'OPERATOR_REKAP';
   };
 
   const effectiveRole = getRole();
+  const isReviewer = effectiveRole === 'REVIEWER';
 
   const currentLinks = isAdminRoute
-    ? (effectiveRole === 'SUPER_ADMIN' ? superAdminLinks : (effectiveRole === 'ADMIN' ? adminLinks : operatorRekapLinks))
+    ? effectiveRole === 'SUPER_ADMIN'
+      ? superAdminLinks
+      : effectiveRole === 'ADMIN'
+        ? adminLinks
+        : effectiveRole === 'REVIEWER'
+          ? reviewerLinks
+          : operatorRekapLinks
     : publicLinks;
 
   const profileDropdownItems = [
@@ -840,8 +840,49 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
+        {/* READ-ONLY BANNER FOR REVIEWER */}
+        {isReviewer && (
+          <div
+            role="status"
+            className="bg-[#1B2B14] border-b border-[#E3EF26]/40 px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+          >
+            <div className="flex items-center gap-2 text-[#E3EF26] font-medium">
+              <Eye className="w-4 h-4 shrink-0" />
+              <span>
+                Mode Reviewer (Read-Only): Anda dapat meninjau seluruh data, klasemen, RBAC, dan audit log. Aksi tambah, ubah, publikasi, dan hapus data dinonaktifkan.
+              </span>
+            </div>
+            <Badge variant="warning" className="font-mono">
+              READ-ONLY ACCESS
+            </Badge>
+          </div>
+        )}
+
         {/* MAIN WORKING AREA */}
-        <main id="main-content" className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
+        <main
+          id="main-content"
+          data-readonly={isReviewer ? 'true' : undefined}
+          onSubmitCapture={(e) => {
+            if (isReviewer) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
+          onClickCapture={(e) => {
+            if (!isReviewer) return;
+            const target = e.target as HTMLElement | null;
+            const btn = target?.closest('button');
+            if (!btn) return;
+            const text = `${btn.textContent || ''} ${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''}`.toLowerCase();
+            const writeKeyword =
+              /(tambah|hapus|delete|simpan|save|ubah|edit|perbarui|update|publish|publikasi|tarik|kunci|lock|reset|backup|restore|buat|create|panggil|selesai|mulai|tampil|alokasi|tetapkan|nonaktifkan|aktifkan)/i;
+            if (writeKeyword.test(text) && !/(cetak|unduh|download|pdf|ekspor|export|lihat|tutup|close|batal|cancel)/i.test(text)) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
+          className="flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8"
+        >
           {children}
         </main>
       </div>

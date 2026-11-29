@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { submitScores } from '../controllers/score.controller';
-import { requireAuth } from '../middlewares/auth';
+import { requireAuth, requireWriteAccess } from '../middlewares/auth';
 
 const router = Router();
 
-// POST /api/scores/submit (Protected: Requires Supabase Auth Bearer token)
-router.post('/submit', requireAuth, submitScores);
+// POST /api/scores/submit (Protected: Requires Supabase Auth Bearer token & write role)
+router.post('/submit', requireAuth, requireWriteAccess, submitScores);
 
 export default router;

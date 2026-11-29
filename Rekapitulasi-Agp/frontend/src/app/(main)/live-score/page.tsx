@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { generateSkPdf, printMateriLombaRecapPDF } from '@/lib/pdf';
 import { SchoolLevel } from '@/lib/dynamicStore';
@@ -24,6 +25,18 @@ import {
 } from 'lucide-react';
 
 const EASE_AWWWARDS: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const TrophyShowcaseCanvas = dynamic(
+  () => import('@/components/three/TrophyShowcaseCanvas'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[280px] sm:h-[320px] bg-[#061A15] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#17483D] border-t-[#E3EF26] animate-spin" />
+      </div>
+    ),
+  }
+);
 
 function getOfficialLkbbTier(rank: number): { title: string; pillClass: string } {
   if (rank === 1) return { title: 'JUARA UTAMA 1 + UMUM', pillClass: 'bg-[#E3EF26] text-[#0C342C] font-black' };
@@ -383,18 +396,9 @@ export default function WinnerAnnouncementPage() {
           transition={{ duration: 0.7, ease: EASE_AWWWARDS }}
           className="rounded-3xl bg-[#08231D] border border-[#17483D] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12"
         >
-          {/* Trophy Render */}
-          <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] bg-[#061A15] overflow-hidden">
-            <img
-              src="/images/landing/card-trophy.jpg"
-              alt="Piala Kejuaraan AGP"
-              className="h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-transparent to-[#0A2620]" />
-            <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0A2620]/90 border border-[#E3EF26]/40 text-xs font-mono uppercase tracking-wider text-[#E3EF26]">
-              <Lock className="w-3.5 h-3.5" />
-              <span>ENCRYPTED SCOREBOARD</span>
-            </div>
+          {/* Interactive 3D Sealed Trophy Vault */}
+          <div className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-[#123E34]">
+            <TrophyShowcaseCanvas mode="sealed" jenjangLabel={selectedJenjang} />
           </div>
 
           {/* Official Sealed Notice */}
@@ -610,17 +614,8 @@ export default function WinnerAnnouncementPage() {
           {/* Right 4 Cols: 106 Piala Breakdown & Live Activity Feed */}
           <div className="lg:col-span-4 space-y-6">
             <div className="rounded-2xl bg-[#08231D] border border-[#17483D] overflow-hidden shadow-sm">
-              <div className="relative h-44 w-full bg-[#061A15]">
-                <img
-                  src="/images/landing/card-trophy.jpg"
-                  alt="Piala AGP"
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A2620] via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#07201B]/90 border border-[#E3EF26]/50 text-xs font-mono font-bold text-[#E3EF26]">
-                  <Crown className="w-3.5 h-3.5" />
-                  <span>106 PIALA JUKLAK RESMI</span>
-                </div>
+              <div className="border-b border-[#123E34]">
+                <TrophyShowcaseCanvas mode="unlocked" jenjangLabel={selectedJenjang} compact />
               </div>
               <div className="p-5 space-y-4">
                 <div className="space-y-2 text-xs">

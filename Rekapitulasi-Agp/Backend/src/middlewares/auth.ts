@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import { supabase } from '../config/supabase';
 
+export type BackendUserRole = 'GRAND_MASTER' | 'OPERATOR' | 'REVIEWER';
+
 /**
  * Extended Express Request Interface to attach authenticated Supabase user profile
  */
@@ -8,7 +10,7 @@ export interface AuthenticatedRequest extends Request {
   user?: {
     id: string;
     email?: string;
-    role: 'GRAND_MASTER' | 'OPERATOR';
+    role: BackendUserRole;
     category_id?: string | null;
     full_name?: string;
     [key: string]: any;
@@ -60,10 +62,26 @@ export async function requireAuth(
       .eq('id', user.id)
       .single();
 
+    const metaRole = String(user.user_metadata?.role || '').toUpperCase();
+    const emailLower = (user.email || '').toLowerCase();
+    const usernameLower = (profile?.username || user.user_metadata?.username || '').toLowerCase();
+
+    let resolvedRole: BackendUserRole = 'OPERATOR';
+    if (
+      profile?.role === 'REVIEWER' ||
+      metaRole === 'REVIEWER' ||
+      usernameLower.startsWith('reviewer') ||
+      emailLower.startsWith('reviewer@')
+    ) {
+      resolvedRole = 'REVIEWER';
+    } else if (profile?.role === 'GRAND_MASTER' || metaRole === 'GRAND_MASTER' || metaRole === 'SUPER_ADMIN') {
+      resolvedRole = 'GRAND_MASTER';
+    }
+
     req.user = {
       id: user.id,
       email: user.email,
-      role: (profile?.role as 'GRAND_MASTER' | 'OPERATOR') || 'OPERATOR',
+      role: resolvedRole,
       category_id: profile?.category_id || null,
       full_name: profile?.full_name || profile?.username || user.email || 'Operator AGP',
     };
@@ -79,9 +97,9 @@ export async function requireAuth(
 }
 
 /**
- * Express Middleware to restrict route access by user role (e.g. 'GRAND_MASTER' or 'OPERATOR')
+ * Express Middleware to restrict route access by user role (e.g. 'GRAND_MASTER', 'OPERATOR', or 'REVIEWER')
  */
-export function requireRole(allowedRoles: ('GRAND_MASTER' | 'OPERATOR') | ('GRAND_MASTER' | 'OPERATOR')[]) {
+export function requireRole(allowedRoles: BackendUserRole | BackendUserRole[]) {
   return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     if (!req.user) {
       return res.status(401).json({
@@ -95,10 +113,18 @@ export function requireRole(allowedRoles: ('GRAND_MASTER' | 'OPERATOR') | ('GRAN
     if (!rolesArray.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
-        message: `Akses dilarang: Hak akses '${req.user.role}' tidak diizinkan mengakses fungsi ini.`,
+        message:
+          req.user.role === 'REVIEWER'
+            ? 'Akses ditolak: Akun Reviewer hanya memiliki hak akses baca (read-only).'
+            : `Akses dilarang: Hak akses '${req.user.role}' tidak diizinkan mengakses fungsi ini.`,
       });
     }
 
     next();
   };
 }
+
+/**
+ * Express Middleware blocking write/mutation operations for read-only REVIEWER accounts
+ */
+export const requireWriteAccess = requireRole(['GRAND_MASTER', 'OPERATOR']);

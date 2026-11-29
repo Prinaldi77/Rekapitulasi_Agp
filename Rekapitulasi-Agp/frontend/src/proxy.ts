@@ -51,20 +51,41 @@ export async function proxy(request: NextRequest) {
     }
 
     // Policy 2: Enforce Role Permission Matrix
-    const metaRole = user.user_metadata?.role;
-    const email = user.email || '';
-    
-    let effectiveRole = 'OPERATOR_REKAP';
-    if (metaRole === 'SUPER_ADMIN' || metaRole === 'ADMIN' || metaRole === 'OPERATOR_REKAP') {
-      effectiveRole = metaRole;
-    } else if (email.includes('grandmaster') || email.includes('superadmin')) {
+    const metaRole = String(user.user_metadata?.role || '').toUpperCase();
+    const email = (user.email || '').toLowerCase();
+    const username = String(user.user_metadata?.username || '').toLowerCase();
+
+    let effectiveRole: 'SUPER_ADMIN' | 'ADMIN' | 'OPERATOR_REKAP' | 'REVIEWER' = 'OPERATOR_REKAP';
+    if (metaRole === 'REVIEWER' || username.startsWith('reviewer') || email.startsWith('reviewer@')) {
+      effectiveRole = 'REVIEWER';
+    } else if (
+      metaRole === 'SUPER_ADMIN' ||
+      metaRole === 'GRAND_MASTER' ||
+      email.includes('grandmaster') ||
+      email.includes('superadmin')
+    ) {
       effectiveRole = 'SUPER_ADMIN';
-    } else if (email.includes('admin')) {
+    } else if (metaRole === 'ADMIN' || email.includes('admin')) {
       effectiveRole = 'ADMIN';
     }
 
-    // A. Super Admin Routes (restricted from Admin and Operator Rekap)
-    const isSuperAdminOnlyRoute = 
+    // A. Reviewer (Read-Only): boleh meninjau halaman inspeksi & audit, diblokir dari rute ubah/konfigurasi destruktif
+    if (effectiveRole === 'REVIEWER') {
+      const isBlockedForReviewer =
+        pathname.startsWith('/admin/score-entry') ||
+        pathname.startsWith('/admin/backup') ||
+        pathname.startsWith('/admin/restore') ||
+        pathname.startsWith('/admin/settings') ||
+        pathname.startsWith('/admin/operators');
+
+      if (isBlockedForReviewer) {
+        url.pathname = '/admin';
+        return NextResponse.redirect(url);
+      }
+    }
+
+    // B. Super Admin Routes (restricted from Admin and Operator Rekap; Reviewer hanya inspeksi read-only untuk users/roles/audit-logs)
+    const isSuperAdminOnlyRoute =
       pathname.startsWith('/admin/users') ||
       pathname.startsWith('/admin/roles') ||
       pathname.startsWith('/admin/audit-logs') ||
@@ -72,13 +93,13 @@ export async function proxy(request: NextRequest) {
       pathname.startsWith('/admin/restore') ||
       pathname.startsWith('/admin/settings');
 
-    if (isSuperAdminOnlyRoute && effectiveRole !== 'SUPER_ADMIN') {
+    if (isSuperAdminOnlyRoute && effectiveRole !== 'SUPER_ADMIN' && effectiveRole !== 'REVIEWER') {
       url.pathname = '/admin';
       return NextResponse.redirect(url);
     }
 
-    // B. Allowed routes for Operator Rekap (cannot access barack, schedule, categories, operators, etc.)
-    const isAllowedForOperatorRekap = 
+    // C. Allowed routes for Operator Rekap (cannot access barack, schedule, categories, operators, etc.)
+    const isAllowedForOperatorRekap =
       pathname === '/admin' ||
       pathname.startsWith('/admin/score-entry') ||
       pathname.startsWith('/admin/leaderboard') ||

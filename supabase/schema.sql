@@ -9,7 +9,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- 2. ENUM TYPES DEFINITION
 DO $$ BEGIN
-    CREATE TYPE user_role AS ENUM ('GRAND_MASTER', 'OPERATOR');
+    CREATE TYPE user_role AS ENUM ('GRAND_MASTER', 'OPERATOR', 'REVIEWER');
 EXCEPTION
     WHEN duplicate_object THEN null;
 END $$;
@@ -131,22 +131,45 @@ DROP POLICY IF EXISTS "Panitia Manage Schedules" ON public.schedules;
 DROP POLICY IF EXISTS "Public Read Baracks" ON public.baracks;
 DROP POLICY IF EXISTS "Panitia Manage Baracks" ON public.baracks;
 
+-- Helper SECURITY DEFINER: hanya GRAND_MASTER dan OPERATOR yang boleh melakukan tulis/ubah/hapus (REVIEWER read-only)
+CREATE OR REPLACE FUNCTION public.is_writable_staff()
+RETURNS BOOLEAN
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+  SELECT EXISTS (
+    SELECT 1
+    FROM public.profiles
+    WHERE id = auth.uid()
+      AND role IN ('GRAND_MASTER', 'OPERATOR')
+  );
+$$;
+
 -- Create Policies
 CREATE POLICY "Public Read Categories" ON public.categories FOR SELECT USING (true);
-CREATE POLICY "Panitia Manage Categories" ON public.categories FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Staff Write Categories" ON public.categories FOR INSERT WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Update Categories" ON public.categories FOR UPDATE USING (public.is_writable_staff()) WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Delete Categories" ON public.categories FOR DELETE USING (public.is_writable_staff());
 
--- Profiles: Hanya pengguna terautentikasi (Panitia/Operator/Grand Master) yang dapat membaca profil internal
+-- Profiles: Hanya pengguna terautentikasi (Panitia/Operator/Grand Master/Reviewer) yang dapat membaca profil internal
 CREATE POLICY "Panitia Read Profiles" ON public.profiles FOR SELECT USING (auth.role() = 'authenticated');
-CREATE POLICY "Panitia Manage Profiles" ON public.profiles FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Staff Write Profiles" ON public.profiles FOR INSERT WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Update Profiles" ON public.profiles FOR UPDATE USING (public.is_writable_staff()) WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Delete Profiles" ON public.profiles FOR DELETE USING (public.is_writable_staff());
 
 CREATE POLICY "Public Read Criteria" ON public.criteria FOR SELECT USING (true);
-CREATE POLICY "Panitia Manage Criteria" ON public.criteria FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Staff Write Criteria" ON public.criteria FOR INSERT WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Update Criteria" ON public.criteria FOR UPDATE USING (public.is_writable_staff()) WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Delete Criteria" ON public.criteria FOR DELETE USING (public.is_writable_staff());
 
 CREATE POLICY "Public Read Participants" ON public.participants FOR SELECT USING (true);
-CREATE POLICY "Panitia Manage Participants" ON public.participants FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Staff Write Participants" ON public.participants FOR INSERT WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Update Participants" ON public.participants FOR UPDATE USING (public.is_writable_staff()) WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Delete Participants" ON public.participants FOR DELETE USING (public.is_writable_staff());
 
 -- Scores: Publik hanya dapat melihat nilai jika kategori terkait SUDAH resmi dipublikasikan (is_published = true).
--- Panitia terautentikasi dapat membaca & mengelola seluruh skor (baik sebelum maupun sesudah rilis).
+-- Panitia & Reviewer terautentikasi dapat membaca seluruh skor, namun hanya staf tulis (bukan REVIEWER) yang dapat memodifikasi.
 CREATE POLICY "Public Read Published Scores" ON public.scores FOR SELECT
 USING (
   EXISTS (
@@ -156,13 +179,20 @@ USING (
       AND c.is_published = true
   )
 );
-CREATE POLICY "Panitia Manage Scores" ON public.scores FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Authenticated Read All Scores" ON public.scores FOR SELECT USING (auth.role() = 'authenticated');
+CREATE POLICY "Staff Write Scores" ON public.scores FOR INSERT WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Update Scores" ON public.scores FOR UPDATE USING (public.is_writable_staff()) WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Delete Scores" ON public.scores FOR DELETE USING (public.is_writable_staff());
 
 CREATE POLICY "Public Read Schedules" ON public.schedules FOR SELECT USING (true);
-CREATE POLICY "Panitia Manage Schedules" ON public.schedules FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Staff Write Schedules" ON public.schedules FOR INSERT WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Update Schedules" ON public.schedules FOR UPDATE USING (public.is_writable_staff()) WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Delete Schedules" ON public.schedules FOR DELETE USING (public.is_writable_staff());
 
 CREATE POLICY "Public Read Baracks" ON public.baracks FOR SELECT USING (true);
-CREATE POLICY "Panitia Manage Baracks" ON public.baracks FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Staff Write Baracks" ON public.baracks FOR INSERT WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Update Baracks" ON public.baracks FOR UPDATE USING (public.is_writable_staff()) WITH CHECK (public.is_writable_staff());
+CREATE POLICY "Staff Delete Baracks" ON public.baracks FOR DELETE USING (public.is_writable_staff());
 
 -- ==============================================================================
 -- 11. AUTOMATIC PROFILE TRIGGER ON SUPABASE AUTH USER CREATION
@@ -263,6 +293,40 @@ INSERT INTO auth.users (
 INSERT INTO public.profiles (id, username, full_name, role)
 VALUES ('e2222222-2222-2222-2222-222222222222', 'operator_lapangan', 'Operator Lapangan & Live Scoreboard', 'OPERATOR')
 ON CONFLICT (id) DO UPDATE SET role = 'OPERATOR';
+
+-- Seed User 3: Reviewer (Read-Only) untuk Peninjauan & Audit Aplikasi
+-- Login: reviewer@email.com (atau username: reviewer) / Password: Reviewer123!
+INSERT INTO auth.users (
+    instance_id,
+    id,
+    aud,
+    role,
+    email,
+    encrypted_password,
+    email_confirmed_at,
+    raw_app_meta_data,
+    raw_user_meta_data,
+    is_super_admin,
+    created_at,
+    updated_at
+) VALUES (
+    '00000000-0000-0000-0000-000000000000',
+    'e3333333-3333-3333-3333-333333333333',
+    'authenticated',
+    'authenticated',
+    'reviewer@email.com',
+    crypt('Reviewer123!', gen_salt('bf')),
+    now(),
+    '{"provider":"email","providers":["email"]}',
+    '{"username":"reviewer","full_name":"Reviewer Penilai (Read-Only)","role":"REVIEWER"}',
+    false,
+    now(),
+    now()
+) ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.profiles (id, username, full_name, role)
+VALUES ('e3333333-3333-3333-3333-333333333333', 'reviewer', 'Reviewer Penilai (Read-Only)', 'REVIEWER')
+ON CONFLICT (id) DO UPDATE SET role = 'REVIEWER';
 
 -- ==============================================================================
 -- 13. INITIAL SEED LOMBA DATA (KATEGORI, PESERTA, JADWAL & BARAK)

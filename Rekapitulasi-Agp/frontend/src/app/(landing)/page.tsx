@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -28,6 +29,38 @@ import {
 } from '@/data/landingData';
 
 const EASE_AWWWARDS: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const MascotStageCanvas = dynamic(
+  () => import('@/components/three/MascotStageCanvas'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[450px] sm:h-[510px] lg:h-[560px] rounded-3xl bg-[#07201B] flex flex-col items-center justify-center gap-3">
+        <div className="w-11 h-11 rounded-full border-2 border-[#17483D] border-t-[#E3EF26] animate-spin" />
+        <span className="text-xs font-mono font-bold tracking-wider text-[#E3EF26] uppercase">
+          Menyiapkan Panggung 3D AGP IV...
+        </span>
+      </div>
+    ),
+  }
+);
+
+const AmbientSignalBackdrop = dynamic(
+  () => import('@/components/three/AmbientSignalBackdrop'),
+  { ssr: false }
+);
+
+const TrophyShowcaseCanvas = dynamic(
+  () => import('@/components/three/TrophyShowcaseCanvas'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[260px] sm:h-[290px] bg-[#061A15] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#17483D] border-t-[#E3EF26] animate-spin" />
+      </div>
+    ),
+  }
+);
 
 function MaskRevealLine({
   children,
@@ -94,7 +127,9 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07201B] text-[#FFFFFF] selection:bg-[#E3EF26] selection:text-[#0C342C]">
+    <div className="relative min-h-screen bg-[#07201B] text-[#FFFFFF] selection:bg-[#E3EF26] selection:text-[#0C342C]">
+      <AmbientSignalBackdrop />
+      <div className="relative z-10">
       {/* =====================================================================
           1. NAVIGATION BAR
          ===================================================================== */}
@@ -187,9 +222,9 @@ export default function LandingPage() {
             <span>PRAMUKA SMKN 1 SOREANG • TINGKAT JAWA BARAT</span>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Editorial Headline & Actions */}
-            <div className="lg:col-span-8 space-y-6">
+            <div className="lg:col-span-6 space-y-6">
               <div className="space-y-1.5">
                 <MaskRevealLine delay={0.05} duration={0.85}>
                   <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.12]">
@@ -254,66 +289,74 @@ export default function LandingPage() {
               </motion.div>
             </div>
 
-            {/* Right Column: Championship Telemetry Bento Card */}
+            {/* Right Column: Interactive 3D AGP Mascot & KIRANI Shield Stage */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.18, ease: EASE_AWWWARDS }}
-              className="lg:col-span-4 rounded-2xl bg-[#08231D] border border-[#17483D] p-6 sm:p-7 space-y-5 shadow-sm"
+              transition={{ duration: 0.75, delay: 0.16, ease: EASE_AWWWARDS }}
+              className="lg:col-span-6"
             >
-              <div className="flex items-center justify-between border-b border-[#123E34] pb-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#E3EF26]" />
-                  <span className="text-xs font-mono font-bold tracking-wider text-[#E3EF26] uppercase">
-                    RINGKASAN EVENT
-                  </span>
-                </div>
+              <MascotStageCanvas />
+            </motion.div>
+          </div>
+
+          {/* Championship Event Summary Strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.24, ease: EASE_AWWWARDS }}
+            className="mt-10 rounded-2xl bg-[#08231D] border border-[#17483D] p-5 sm:p-6 shadow-sm"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#123E34] pb-3.5 mb-4">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#E3EF26]" />
+                <span className="text-xs font-mono font-bold tracking-wider text-[#E3EF26] uppercase">
+                  RINGKASAN EVENT
+                </span>
                 <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#0D362C] text-[#C5E0D8] border border-[#17483D]">
                   AGP-IV / 2025
                 </span>
               </div>
 
-              <div className="space-y-4 text-xs">
-                <div>
-                  <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">Lokasi Pelaksanaan</div>
-                  <div className="font-semibold text-white text-sm mt-0.5">
-                    Kampus SMK Negeri 1 Soreang, Kab. Bandung
-                  </div>
-                </div>
+              <Link
+                href="/live-score"
+                className="inline-flex items-center justify-center gap-2 py-2 px-3.5 rounded-lg bg-[#0E332B] border border-[#17483D] text-xs font-bold text-white hover:border-[#E3EF26] hover:text-[#E3EF26] transition-colors"
+              >
+                <Trophy className="w-4 h-4 text-[#E3EF26]" />
+                <span>Lihat Klasemen &amp; Rekapitulasi</span>
+              </Link>
+            </div>
 
-                <div>
-                  <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">Hari &amp; Tanggal Utama</div>
-                  <div className="font-semibold text-white text-sm mt-0.5">
-                    Sabtu, 22 Februari 2025 (Pukul 06.00 WIB – Selesai)
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">Standar Acuan LKBB</div>
-                  <div className="font-semibold text-white text-sm mt-0.5">
-                    PERPANG TNI Nomor 58 Tahun 2018 (Kavling 20 x 12 m)
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">Total Kejuaraan</div>
-                  <div className="font-bold text-[#E3EF26] text-sm mt-0.5">
-                    106 Kategori Piala (Piala Bergilir &amp; Tetap)
-                  </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              <div>
+                <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">Lokasi Pelaksanaan</div>
+                <div className="font-semibold text-white text-sm mt-0.5">
+                  Kampus SMK Negeri 1 Soreang, Kab. Bandung
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#123E34]">
-                <Link
-                  href="/live-score"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-[#0E332B] border border-[#17483D] text-xs font-bold text-white hover:border-[#E3EF26] hover:text-[#E3EF26] transition-colors"
-                >
-                  <Trophy className="w-4 h-4 text-[#E3EF26]" />
-                  <span>Lihat Klasemen &amp; Rekapitulasi</span>
-                </Link>
+              <div>
+                <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">Hari &amp; Tanggal Utama</div>
+                <div className="font-semibold text-white text-sm mt-0.5">
+                  Sabtu, 22 Februari 2025 (Pukul 06.00 WIB – Selesai)
+                </div>
               </div>
-            </motion.div>
-          </div>
+
+              <div>
+                <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">Standar Acuan LKBB</div>
+                <div className="font-semibold text-white text-sm mt-0.5">
+                  PERPANG TNI Nomor 58 Tahun 2018 (Kavling 20 x 12 m)
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">Total Kejuaraan</div>
+                <div className="font-bold text-[#E3EF26] text-sm mt-0.5">
+                  106 Kategori Piala (Piala Bergilir &amp; Tetap)
+                </div>
+              </div>
+            </div>
+          </motion.div>
 
           {/* Metrics Bento Grid (Editorial Telemetry) */}
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -493,24 +536,40 @@ export default function LandingPage() {
             ))}
           </div>
 
-          {/* Regulatory Callout Box */}
-          <div className="mt-8 p-6 rounded-2xl bg-[#08231D] border border-[#17483D] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-sm">
-            <div className="space-y-1">
+          {/* Regulatory & 3D Trophy Showcase Callout */}
+          <div className="mt-8 rounded-2xl bg-[#08231D] border border-[#17483D] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#123E34]">
+              <TrophyShowcaseCanvas mode="landing" compact />
+            </div>
+
+            <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
               <div className="text-xs font-mono font-bold text-[#E3EF26] uppercase tracking-wider">
-                REGULASI RESMI &amp; TEKNIS DETAIL
+                106 KATEGORI PIALA • REGULASI RESMI &amp; TEKNIS DETAIL
               </div>
+              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+                Memperebutkan Piala Bergilir &amp; Tetap Tingkat Jawa Barat
+              </h3>
               <p className="text-xs sm:text-sm text-[#C5E0D8] max-w-2xl leading-relaxed">
                 Rincian pasal perlombaan, seragam, daftar urutan aba-aba PBB LKBB lengkap, formulir pendaftaran, dan lampiran resmi tercantum di dalam berkas Petunjuk Pelaksanaan (Juklak) PDF.
               </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={JUKLAK_PDF_URL}
+                  download={JUKLAK_DOWNLOAD_NAME}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E3EF26] text-[#0C342C] text-xs font-bold hover:bg-[#d8e420] transition-colors shadow-sm"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Unduh Juklak PDF Resmi</span>
+                </a>
+                <Link
+                  href="/live-score"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0E332B] border border-[#17483D] text-xs font-bold text-white hover:border-[#E3EF26] hover:text-[#E3EF26] transition-colors"
+                >
+                  <Trophy className="w-4 h-4 text-[#E3EF26]" />
+                  <span>Pantau Klasemen Juara</span>
+                </Link>
+              </div>
             </div>
-            <a
-              href={JUKLAK_PDF_URL}
-              download={JUKLAK_DOWNLOAD_NAME}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E3EF26] text-[#0C342C] text-xs font-bold hover:bg-[#d8e420] transition-colors shrink-0 shadow-sm"
-            >
-              <Download className="w-4 h-4" />
-              <span>Unduh Juklak PDF Resmi</span>
-            </a>
           </div>
         </section>
 
@@ -793,6 +852,7 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

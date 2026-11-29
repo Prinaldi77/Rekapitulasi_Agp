@@ -84,12 +84,15 @@ function LoginForm() {
           if (!existingProfile) {
             const fullNameVal = user.user_metadata?.full_name || cleanUsername;
             const dbRole =
-              cleanUsername === 'superadmin' ||
-              cleanUsername === 'grandmaster' ||
-              user.user_metadata?.role === 'SUPER_ADMIN' ||
-              user.user_metadata?.role === 'GRAND_MASTER'
-                ? 'GRAND_MASTER'
-                : 'OPERATOR';
+              cleanUsername.startsWith('reviewer') ||
+              user.user_metadata?.role === 'REVIEWER'
+                ? 'REVIEWER'
+                : cleanUsername === 'superadmin' ||
+                    cleanUsername === 'grandmaster' ||
+                    user.user_metadata?.role === 'SUPER_ADMIN' ||
+                    user.user_metadata?.role === 'GRAND_MASTER'
+                  ? 'GRAND_MASTER'
+                  : 'OPERATOR';
 
             await supabase.from('profiles').upsert({
               id: userId,
