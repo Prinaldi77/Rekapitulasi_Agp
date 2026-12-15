@@ -6,15 +6,15 @@ import { supabase } from '@/lib/supabase';
 import { Card, Button, Input, Badge, Modal, DataTable, Skeleton, Toast } from '@/components/ui';
 
 const JUKLAK_PRESET_COMPETITIONS = [
-  'LKBB PRAMUKA AGP IV 2027 (70% PBB, 20% VAFOR, 10% DANTON)',
+  'PERIODE III - LKBB PRAMUKA AGP IV 2027 (70% PBB, 20% VAFOR, 10% DANTON)',
+  'PERIODE III - PARADE SEMAPHORE (8 ORANG/BASIS - MUSIK 4 MENIT)',
+  'PERIODE I & III - FASHION SHOW DAUR ULANG (2 ORANG/BASIS)',
+  'PERIODE II - BANK SOAL GOOGLE FORM (4 ORANG/REGU - 100 PG - 10 MENIT)',
+  'PERIODE II - SEMAPHORE PROYEKTOR (2 ORANG/REGU - 10 HURUF)',
+  'PERIODE II - MORSE PROYEKTOR (2 ORANG/REGU - 10 HURUF)',
   'PERIODE I - ADMINISTRASI REGU (AMPLOP AIRMAIL NO. 310)',
   'PERIODE I - LOMBA FOTO KREASI (@KIRANICREW_OFFICIAL)',
-  'PERIODE II - BANK SOAL (5 ORANG/REGU - 100 PG)',
-  'PERIODE II - SEMAPHORE (1 ORANG/REGU - 10 KATA)',
-  'PERIODE II - MORSE AUDIO (1 ORANG/REGU - 10 KATA)',
-  'PERIODE II - MINI PIONERING BENDERA (1 ORANG/REGU)',
-  'PERIODE III - FASHION SHOW DAUR ULANG (2 ORANG/BASIS)',
-  'PERIODE IV - KEBERSIHAN BARAK & LAPANGAN (2X TAHAP)',
+  'KEBERSIHAN BARAK & PANGKALAN/BASIS TERGIAT',
 ];
 
 interface Category {
@@ -220,13 +220,13 @@ export default function CategoriesManagementPage() {
         <div className="space-y-2">
           <Badge variant="primary" className="gap-1.5">
             <Layers className="w-3 h-3" />
-            MATA LOMBA MASTER • JUKLAK AGP-III
+            MATA LOMBA MASTER • JUKLAK AGP-IV 2027
           </Badge>
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
-            Kategori Penilaian Periode I – IV (CRUD)
+            Kategori Penilaian Periode I – III (CRUD)
           </h1>
           <p className="text-xs sm:text-sm text-[#C8D6EA]">
-            Kelola skema kategori Golongan A (SD/MI), Golongan B (SMP/MTs), dan Golongan C (SMA/SMK/MA) sesuai Juklak AGP-III SMKN 1 Soreang.
+            Kelola skema kategori Golongan A (SD/MI), Golongan B (SMP/MTs), dan Golongan C (SMA/SMK/MA) sesuai Juklak AGP-IV 2027 SMKN 1 Soreang.
           </p>
         </div>
         <Button
@@ -240,36 +240,36 @@ export default function CategoriesManagementPage() {
         </Button>
       </div>
 
-      {/* Ringkasan Golongan A, B, C Juklak AGP-III */}
+      {/* Ringkasan Golongan A, B, C Juklak AGP-IV 2027 */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-5 space-y-1.5" hoverGlow={false}>
           <div className="flex items-center justify-between">
             <Badge variant="success">GOLONGAN A</Badge>
-            <span className="text-xs font-mono text-[#E89B00]">27 Aba-Aba PBB</span>
+            <span className="text-xs font-mono text-[#E89B00]">25 Aba-Aba PBB</span>
           </div>
           <h3 className="text-sm font-semibold text-white">Penggalang SD / MI Sederajat</h3>
           <p className="text-xs text-[#94B8AE]">
-            8 Orang/Regu • 16 Orang/Basis LKBB • Morse Audio 8 WPM • Pionering Sumpit 8 Buah.
+            8 Orang/Regu • 16 Orang/Basis LKBB • Sem &amp; Morse Proyektor 0,7s • Parade Sem 4 Menit.
           </p>
         </Card>
         <Card className="p-5 space-y-1.5" hoverGlow={false}>
           <div className="flex items-center justify-between">
             <Badge variant="info">GOLONGAN B</Badge>
-            <span className="text-xs font-mono text-[#E89B00]">28 Aba-Aba PBB</span>
+            <span className="text-xs font-mono text-[#E89B00]">25 Aba-Aba PBB</span>
           </div>
           <h3 className="text-sm font-semibold text-white">Penggalang SMP / MTs Sederajat</h3>
           <p className="text-xs text-[#94B8AE]">
-            8 Orang/Regu • 16 Orang/Basis LKBB • Morse Audio 12 WPM • Pionering Sumpit 8 Buah.
+            8 Orang/Regu • 16 Orang/Basis LKBB • Sem &amp; Morse Proyektor 0,5s • Parade Sem 4 Menit.
           </p>
         </Card>
         <Card className="p-5 space-y-1.5" hoverGlow={false}>
           <div className="flex items-center justify-between">
             <Badge variant="primary">GOLONGAN C</Badge>
-            <span className="text-xs font-mono text-[#E89B00]">28 Aba-Aba PBB</span>
+            <span className="text-xs font-mono text-[#E89B00]">25 Aba-Aba PBB</span>
           </div>
           <h3 className="text-sm font-semibold text-white">Penegak SMA / SMK / MA Sederajat</h3>
           <p className="text-xs text-[#94B8AE]">
-            8 Orang/Regu • 16 Orang/Basis LKBB • Morse Audio 15 WPM • Pionering Sumpit 8 Buah.
+            8 Orang/Regu • 16 Orang/Basis LKBB • Sem &amp; Morse Proyektor 0,3s • Parade Sem 4 Menit.
           </p>
         </Card>
       </div>
@@ -330,7 +330,7 @@ export default function CategoriesManagementPage() {
           <div className="space-y-1.5">
             <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider flex items-center gap-1.5">
               <Bookmark className="w-3 h-3 text-[#E89B00]" />
-              Pilih Cepat Template Juklak AGP-III
+              Pilih Cepat Template Juklak AGP-IV 2027
             </label>
             <select
               value=""
@@ -339,7 +339,7 @@ export default function CategoriesManagementPage() {
               }}
               className="w-full px-3.5 py-2 rounded-lg border border-[#1E3A63] bg-[#112340] text-xs font-mono text-[#E89B00] outline-none"
             >
-              <option value="">-- Pilih Mata Lomba Sesuai Juklak AGP-III --</option>
+              <option value="">-- Pilih Mata Lomba Sesuai Juklak AGP-IV 2027 --</option>
               {JUKLAK_PRESET_COMPETITIONS.map((preset) => (
                 <option key={preset} value={preset}>
                   {preset}
@@ -351,7 +351,7 @@ export default function CategoriesManagementPage() {
           <Input
             id="cat-name"
             label="Nama Mata Lomba *"
-            placeholder="Contoh: LKBB PRAMUKA AGP-III"
+            placeholder="Contoh: PERIODE III - LKBB PRAMUKA AGP IV 2027"
             value={competitionName}
             onChange={(e) => setCompetitionName(e.target.value)}
             required

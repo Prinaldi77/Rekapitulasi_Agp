@@ -6,8 +6,20 @@ export interface StaticCriterionRule {
   group: GroupType;
 }
 
+function buildUpperLevelRanges(prefix: 'smp' | 'sma'): Record<string, StaticCriterionRule> {
+  const out: Record<string, StaticCriterionRule> = {};
+  for (let i = 1; i <= 9; i++) out[`${prefix}_${i}`] = { min: 15, max: 35, group: 'PBB_DASAR' };
+  out[`${prefix}_10`] = { min: 14, max: 24, group: 'PBB_DASAR' };
+  out[`${prefix}_11`] = { min: 14, max: 24, group: 'PBB_DASAR' };
+  for (let i = 12; i <= 24; i++) {
+    out[`${prefix}_${i}`] = i === 21 ? { min: 15, max: 25, group: 'PBB_DASAR' } : { min: 8, max: 18, group: 'PBB_DASAR' };
+  }
+  out[`${prefix}_25`] = { min: 15, max: 25, group: 'PBB_DASAR' };
+  return out;
+}
+
 const STATIC_CRITERIA_RANGES: Record<string, StaticCriterionRule> = {
-  // SD
+  // SD/MI (Juklak AGP-IV 2027 + legacy sd_17/sd_18)
   sd_1: { min: 15, max: 25, group: 'PBB_DASAR' },
   sd_2: { min: 8, max: 18, group: 'PBB_DASAR' },
   sd_3: { min: 8, max: 18, group: 'PBB_DASAR' },
@@ -47,7 +59,11 @@ const STATIC_CRITERIA_RANGES: Record<string, StaticCriterionRule> = {
   sd_d4: { min: 15, max: 25, group: 'DANTON' },
   sd_d5: { min: 5, max: 15, group: 'DANTON' },
 
-  // SMP / SMA
+  // SMP/MTs & SMA/SMK/MA (Juklak AGP-IV 2027)
+  ...buildUpperLevelRanges('smp'),
+  ...buildUpperLevelRanges('sma'),
+
+  // Legacy SMP / SMA ss_* IDs
   ss_1: { min: 15, max: 25, group: 'PBB_DASAR' },
   ss_2: { min: 8, max: 18, group: 'PBB_DASAR' },
   ss_3: { min: 8, max: 18, group: 'PBB_DASAR' },
@@ -101,11 +117,13 @@ const SINGLE_MATERI_MAX: Record<string, number> = {
   BANK_SOAL: 500,
   SEMAPHORE: 100,
   MORSE: 100,
+  PARADE_SEMAPHORE: 100,
   MINI_PIONERING: 100,
   KEBERSIHAN: 100,
   FASHION_SHOW: 100,
   ADMINISTRASI: 100,
   FOTO_EKSPRESI: 100,
+  BASIS_TERGIAT: 100,
 };
 
 export function getStaticCriterionRule(criterionId: string): StaticCriterionRule | undefined {

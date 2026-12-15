@@ -40,39 +40,39 @@ interface CategoryOption {
 
 const DEFAULT_CATEGORIES: CategoryOption[] = [
   // PERIODE III - LKBB (16 Orang / Basis Termasuk Danton)
-  { id: 'c-sd-lkbb', level: 'SD', competition_name: 'LKBB PRAMUKA AGP-III (27 ABA-ABA)' },
-  { id: 'c-smp-lkbb', level: 'SMP', competition_name: 'LKBB PRAMUKA AGP-III (28 ABA-ABA)' },
-  { id: 'c-sma-lkbb', level: 'SMA', competition_name: 'LKBB PRAMUKA AGP-III (28 ABA-ABA)' },
+  { id: 'c-sd-lkbb', level: 'SD', competition_name: 'PERIODE III - LKBB PRAMUKA AGP-IV (25 ABA-ABA)' },
+  { id: 'c-smp-lkbb', level: 'SMP', competition_name: 'PERIODE III - LKBB PRAMUKA AGP-IV (25 ABA-ABA)' },
+  { id: 'c-sma-lkbb', level: 'SMA', competition_name: 'PERIODE III - LKBB PRAMUKA AGP-IV (25 ABA-ABA)' },
 
   // PERIODE II - MATERI KEPRAMUKAAN REGU (PA / PI TERPISAH, 8 ORANG/REGU)
-  { id: 'c-sd-soal', level: 'SD', competition_name: 'PERIODE II - BANK SOAL (5 ORANG/REGU)' },
-  { id: 'c-sd-semaphore', level: 'SD', competition_name: 'PERIODE II - SEMAPHORE (1 ORANG/REGU)' },
-  { id: 'c-sd-morse', level: 'SD', competition_name: 'PERIODE II - MORSE 8 WPM (1 ORANG/REGU)' },
-  { id: 'c-sd-pionering', level: 'SD', competition_name: 'PERIODE II - MINI PIONERING BENDERA (1 ORANG/REGU)' },
+  { id: 'c-sd-soal', level: 'SD', competition_name: 'PERIODE II - BANK SOAL (4 ORANG/REGU • 10 MENIT)' },
+  { id: 'c-sd-semaphore', level: 'SD', competition_name: 'PERIODE II - SEMAPHORE 0,7s (2 ORANG/REGU)' },
+  { id: 'c-sd-morse', level: 'SD', competition_name: 'PERIODE II - MORSE PROYEKTOR 0,7s (2 ORANG/REGU)' },
 
-  { id: 'c-smp-soal', level: 'SMP', competition_name: 'PERIODE II - BANK SOAL (5 ORANG/REGU)' },
-  { id: 'c-smp-semaphore', level: 'SMP', competition_name: 'PERIODE II - SEMAPHORE (1 ORANG/REGU)' },
-  { id: 'c-smp-morse', level: 'SMP', competition_name: 'PERIODE II - MORSE 12 WPM (1 ORANG/REGU)' },
-  { id: 'c-smp-pionering', level: 'SMP', competition_name: 'PERIODE II - MINI PIONERING BENDERA (1 ORANG/REGU)' },
+  { id: 'c-smp-soal', level: 'SMP', competition_name: 'PERIODE II - BANK SOAL (4 ORANG/REGU • 10 MENIT)' },
+  { id: 'c-smp-semaphore', level: 'SMP', competition_name: 'PERIODE II - SEMAPHORE 0,5s (2 ORANG/REGU)' },
+  { id: 'c-smp-morse', level: 'SMP', competition_name: 'PERIODE II - MORSE PROYEKTOR 0,5s (2 ORANG/REGU)' },
 
-  { id: 'c-sma-soal', level: 'SMA', competition_name: 'PERIODE II - BANK SOAL (5 ORANG/REGU)' },
-  { id: 'c-sma-semaphore', level: 'SMA', competition_name: 'PERIODE II - SEMAPHORE (1 ORANG/REGU)' },
-  { id: 'c-sma-morse', level: 'SMA', competition_name: 'PERIODE II - MORSE 15 WPM (1 ORANG/REGU)' },
-  { id: 'c-sma-pionering', level: 'SMA', competition_name: 'PERIODE II - MINI PIONERING BENDERA (1 ORANG/REGU)' },
+  { id: 'c-sma-soal', level: 'SMA', competition_name: 'PERIODE II - BANK SOAL (4 ORANG/REGU • 10 MENIT)' },
+  { id: 'c-sma-semaphore', level: 'SMA', competition_name: 'PERIODE II - SEMAPHORE 0,3s (2 ORANG/REGU)' },
+  { id: 'c-sma-morse', level: 'SMA', competition_name: 'PERIODE II - MORSE PROYEKTOR 0,3s (2 ORANG/REGU)' },
 
-  // PERIODE I, III, IV - LOMBA BASIS / SEKOLAH
+  // PERIODE I & III - LOMBA BASIS / PANGKALAN
+  { id: 'c-sd-parade', level: 'SD', competition_name: 'PERIODE III - PARADE SEMAPHORE (8 ORANG/BASIS)' },
+  { id: 'c-smp-parade', level: 'SMP', competition_name: 'PERIODE III - PARADE SEMAPHORE (8 ORANG/BASIS)' },
+  { id: 'c-sma-parade', level: 'SMA', competition_name: 'PERIODE III - PARADE SEMAPHORE (8 ORANG/BASIS)' },
   { id: 'c-sd-admin', level: 'SD', competition_name: 'PERIODE I - ADMINISTRASI REGU (AIRMAIL 310)' },
   { id: 'c-smp-admin', level: 'SMP', competition_name: 'PERIODE I - ADMINISTRASI REGU (AIRMAIL 310)' },
   { id: 'c-sma-admin', level: 'SMA', competition_name: 'PERIODE I - ADMINISTRASI REGU (AIRMAIL 310)' },
   { id: 'c-sd-foto', level: 'SD', competition_name: 'PERIODE I - FOTO KREASI (@KIRANICREW_OFFICIAL)' },
   { id: 'c-smp-foto', level: 'SMP', competition_name: 'PERIODE I - FOTO KREASI (@KIRANICREW_OFFICIAL)' },
   { id: 'c-sma-foto', level: 'SMA', competition_name: 'PERIODE I - FOTO KREASI (@KIRANICREW_OFFICIAL)' },
-  { id: 'c-sd-fashion', level: 'SD', competition_name: 'PERIODE III - FASHION SHOW DAUR ULANG (2 ORANG/BASIS)' },
-  { id: 'c-smp-fashion', level: 'SMP', competition_name: 'PERIODE III - FASHION SHOW DAUR ULANG (2 ORANG/BASIS)' },
-  { id: 'c-sma-fashion', level: 'SMA', competition_name: 'PERIODE III - FASHION SHOW DAUR ULANG (2 ORANG/BASIS)' },
-  { id: 'c-sd-kebersihan', level: 'SD', competition_name: 'PERIODE IV - KEBERSIHAN BARAK & LAPANGAN' },
-  { id: 'c-smp-kebersihan', level: 'SMP', competition_name: 'PERIODE IV - KEBERSIHAN BARAK & LAPANGAN' },
-  { id: 'c-sma-kebersihan', level: 'SMA', competition_name: 'PERIODE IV - KEBERSIHAN BARAK & LAPANGAN' },
+  { id: 'c-sd-fashion', level: 'SD', competition_name: 'PERIODE I & III - FASHION SHOW DAUR ULANG (2 ORANG/BASIS)' },
+  { id: 'c-smp-fashion', level: 'SMP', competition_name: 'PERIODE I & III - FASHION SHOW DAUR ULANG (2 ORANG/BASIS)' },
+  { id: 'c-sma-fashion', level: 'SMA', competition_name: 'PERIODE I & III - FASHION SHOW DAUR ULANG (2 ORANG/BASIS)' },
+  { id: 'c-sd-kebersihan', level: 'SD', competition_name: 'KEBERSIHAN BARAK & PANGKALAN TERGIAT' },
+  { id: 'c-smp-kebersihan', level: 'SMP', competition_name: 'KEBERSIHAN BARAK & PANGKALAN TERGIAT' },
+  { id: 'c-sma-kebersihan', level: 'SMA', competition_name: 'KEBERSIHAN BARAK & PANGKALAN TERGIAT' },
 ];
 
 export default function ParticipantsManagementPage() {
@@ -569,13 +569,13 @@ export default function ParticipantsManagementPage() {
         <div className="space-y-2">
           <Badge variant="primary" className="gap-1.5">
             <Users className="w-3 h-3" />
-            KONTINGEN ARENA • JUKLAK AGP-III SMKN 1 SOREANG
+            KONTINGEN ARENA • JUKLAK AGP-IV 2027 SMKN 1 SOREANG
           </Badge>
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
-            Manajemen Peserta &amp; Kuota 50 Basis (CRUD)
+            Manajemen Peserta &amp; Kuota 70 Basis (CRUD)
           </h1>
           <p className="text-xs sm:text-sm text-[#C8D6EA]">
-            Kelola data kontingen Lomba LKBB (16 Orang/Basis termasuk Danton), Regu Pramuka PA/PI (8 Orang/Regu), serta Lomba Basis (Administrasi, Foto, Fashion Show, Kebersihan).
+            Kelola data kontingen Lomba LKBB (16 Orang/Basis termasuk Danton), Regu Pramuka PA/PI (8 Orang/Regu, min. 2 Regu/Basis), serta Lomba Basis (Parade Semaphore, Fashion Show, Foto Kreasi, Kebersihan).
           </p>
         </div>
 
@@ -610,22 +610,22 @@ export default function ParticipantsManagementPage() {
         </div>
       </div>
 
-      {/* Ringkasan Kuota 50 Basis & Ketentuan Peserta Juklak AGP-III */}
+      {/* Ringkasan Kuota 70 Basis & Ketentuan Peserta Juklak AGP-IV 2027 */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4 space-y-1" hoverGlow={false}>
           <span className="text-xs font-mono uppercase text-[#8EA4C4]">KUOTA BASIS SE-JAWA BARAT OPEN</span>
           <div className="text-xl font-mono font-bold text-[#E89B00]">
-            {new Set(participants.map((p) => p.school_name.trim().toUpperCase())).size} / 50{' '}
+            {new Set(participants.map((p) => p.school_name.trim().toUpperCase())).size} / 70{' '}
             <span className="text-xs font-normal text-[#C8D6EA]">Basis</span>
           </div>
-          <span className="text-xs text-[#94B8AE] block">Biaya Pendaftaran: Rp 350.000 / Basis</span>
+          <span className="text-xs text-[#94B8AE] block">Biaya Pendaftaran: Rp 400.000 / Regu</span>
         </Card>
         <Card className="p-4 space-y-1" hoverGlow={false}>
           <span className="text-xs font-mono uppercase text-[#8EA4C4]">KOMPOSISI REGU KEPRAMUKAAN</span>
           <div className="text-xl font-mono font-bold text-white">
             8 Orang <span className="text-xs font-normal text-[#C8D6EA]">/ Regu (PA/PI)</span>
           </div>
-          <span className="text-xs text-[#94B8AE] block">5 Bank Soal • 1 Semaphore • 1 Morse • 1 Pionering</span>
+          <span className="text-xs text-[#94B8AE] block">4 Bank Soal • 2 Semaphore • 2 Morse</span>
         </Card>
         <Card className="p-4 space-y-1" hoverGlow={false}>
           <span className="text-xs font-mono uppercase text-[#8EA4C4]">PASUKAN LKBB (PERPANG TNI 58/2018)</span>

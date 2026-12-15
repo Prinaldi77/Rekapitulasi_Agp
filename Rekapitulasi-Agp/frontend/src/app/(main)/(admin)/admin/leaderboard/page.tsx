@@ -47,12 +47,15 @@ function getLkbbTierBadge(rank: number): { label: string; className: string } {
   if (rank === 1) return { label: 'JUARA UTAMA 1 + UMUM', className: 'bg-[#E89B00] text-[#0B1930] font-bold' };
   if (rank === 2) return { label: 'JUARA UTAMA 2', className: 'bg-[#E89B00] text-[#0B1930] font-bold' };
   if (rank === 3) return { label: 'JUARA UTAMA 3', className: 'bg-[#E89B00] text-[#0B1930] font-bold' };
-  if (rank <= 6) return { label: `HARAPAN UTAMA ${rank - 3}`, className: 'bg-amber-400/20 text-amber-300 border border-amber-400/40' };
+  if (rank <= 6) return { label: `JUARA HARAPAN ${rank - 3}`, className: 'bg-amber-400/20 text-amber-300 border border-amber-400/40' };
   if (rank <= 9) return { label: `JUARA MADYA ${rank - 6}`, className: 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40' };
   if (rank <= 12) return { label: `JUARA BINA ${rank - 9}`, className: 'bg-sky-400/20 text-sky-300 border border-sky-400/40' };
   if (rank <= 15) return { label: `JUARA MULA ${rank - 12}`, className: 'bg-teal-400/20 text-teal-300 border border-teal-400/40' };
   if (rank <= 18) return { label: `JUARA PURWA ${rank - 15}`, className: 'bg-purple-400/20 text-purple-300 border border-purple-400/40' };
-  return { label: `JUARA CARAKA ${rank - 18}`, className: 'bg-rose-400/20 text-rose-300 border border-rose-400/40' };
+  if (rank <= 21) return { label: `JUARA CARAKA ${rank - 18}`, className: 'bg-rose-400/20 text-rose-300 border border-rose-400/40' };
+  if (rank <= 24) return { label: `JUARA WIRA ${rank - 21}`, className: 'bg-indigo-400/20 text-indigo-300 border border-indigo-400/40' };
+  if (rank <= 27) return { label: `JUARA PERINTIS ${rank - 24}`, className: 'bg-orange-400/20 text-orange-300 border border-orange-400/40' };
+  return { label: `JUARA PEJUANG ${rank - 27}`, className: 'bg-slate-400/20 text-slate-300 border border-slate-400/40' };
 }
 
 export default function GrandMasterLeaderboardPage() {
@@ -286,10 +289,10 @@ export default function GrandMasterLeaderboardPage() {
       {/* Selector Tabs */}
       <div className="flex flex-wrap gap-2 bg-[#112340] border border-white/[0.06] p-1.5 rounded-xl key-card">
         {[
-          { key: 'LKBB', label: 'REKAP LKBB (21 PIALA)', icon: Target },
-          { key: 'MATERI_LOMBA', label: 'REKAP MATERI PRAMUKA A-E (PA/PI)', icon: Award },
-          { key: 'KHUSUS', label: 'REKAP KHUSUS (FASHION & ADMIN)', icon: FolderKanban },
-          { key: 'JUARA_UMUM', label: 'PIALA BERGILIR JUARA UMUM (106 PIALA)', icon: Crown },
+          { key: 'LKBB', label: 'REKAP LKBB UTAMA', icon: Target },
+          { key: 'MATERI_LOMBA', label: 'REKAP MATERI & PARADE SEM', icon: Award },
+          { key: 'KHUSUS', label: 'REKAP KHUSUS (FASHION & FOTO)', icon: FolderKanban },
+          { key: 'JUARA_UMUM', label: 'PIALA BERGILIR JUARA UMUM (329 PIALA)', icon: Crown },
         ].map((tab) => {
           const IconComponent = tab.icon;
           const isActive = activeTab === tab.key;
@@ -515,7 +518,7 @@ export default function GrandMasterLeaderboardPage() {
                   </tbody>
                 </table>
               ) : activeTab === 'JUARA_UMUM' ? (
-                /* Akumulasi Piala Bergilir Juara Umum (106 Piala) */
+                /* Akumulasi Piala Bergilir Juara Umum (329 Piala) */
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#8EA4C4] tracking-wider bg-[#071121]">
@@ -570,7 +573,7 @@ export default function GrandMasterLeaderboardPage() {
                       <th className="py-3.5 px-4 text-center">A: Soal</th>
                       <th className="py-3.5 px-4 text-center">B: Sem</th>
                       <th className="py-3.5 px-4 text-center">C: Morse</th>
-                      <th className="py-3.5 px-4 text-center">D: Pion</th>
+                      <th className="py-3.5 px-4 text-center">D: Parade Sem</th>
                       <th className="py-3.5 px-4 text-center">E: Bersih</th>
                       <th className="py-3.5 px-4 text-right">Total Materi</th>
                     </tr>

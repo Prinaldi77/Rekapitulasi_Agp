@@ -1,90 +1,107 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowUpRight,
-  Download,
-  Radio,
-  MapPin,
-  Trophy,
-  ChevronDown,
-  CheckCircle2,
-  AlertTriangle,
-  Phone,
-  X,
-  ExternalLink,
-} from 'lucide-react';
+  motion,
+  AnimatePresence,
+  useInView,
+  useScroll,
+  useReducedMotion,
+} from 'framer-motion';
+import { Download, ChevronDown, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import {
   JUKLAK_PDF_URL,
   JUKLAK_DOWNLOAD_NAME,
-  HERO_STATS,
   PORTAL_CARDS,
   COMPETITION_PERIODS,
   TIMELINE_DATA,
   FAQ_DATA,
   CONTACT_PERSONS,
 } from '@/data/landingData';
+import { LogoConceptShowcase } from '@/components/landing/LogoConceptShowcase';
 
-const EASE_AWWWARDS: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
-function MaskRevealLine({
-  children,
-  delay = 0,
-  duration = 0.8,
-  className = '',
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  duration?: number;
-  className?: string;
-}) {
+/**
+ * Sweeping Tri-Color Ribbon SVG inspired directly by Brand Guidelines AGP IV 2027
+ * (Stage Backdrop page 12 & Juklak Cover page 14: Crimson Red, Golden Amber, Forest Green)
+ */
+function TriColorCornerRibbon({ position = 'top-right' }: { position?: 'top-right' | 'bottom-left' }) {
+  const isBottomLeft = position === 'bottom-left';
   return (
-    <span className={`block overflow-hidden pb-[0.06em] -mb-[0.06em] ${className}`}>
-      <motion.span
-        className="block will-change-transform"
-        initial={{ y: '105%', opacity: 0 }}
-        animate={{ y: '0%', opacity: 1 }}
-        transition={{ duration, delay, ease: EASE_AWWWARDS }}
-      >
-        {children}
-      </motion.span>
+    <svg
+      viewBox="0 0 420 260"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none select-none absolute w-[260px] sm:w-[380px] h-auto ${
+        isBottomLeft ? 'bottom-0 left-0 rotate-180' : 'top-0 right-0'
+      }`}
+    >
+      <path d="M120 0 C225 46, 322 128, 420 228 L420 178 C332 95, 250 32, 168 0 Z" fill="#09540C" opacity="0.88" />
+      <path d="M188 0 C276 38, 352 104, 420 176 L420 132 C358 72, 294 24, 228 0 Z" fill="#D61A13" opacity="0.92" />
+      <path d="M250 0 C318 30, 374 78, 420 130 L420 92 C380 52, 334 18, 286 0 Z" fill="#E89B00" opacity="0.95" />
+    </svg>
+  );
+}
+
+function CountUpMetric({
+  target,
+  prefix = '',
+  suffix = '',
+  formatIndonesian = false,
+}: {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  formatIndonesian?: boolean;
+}) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const shouldReduceMotion = useReducedMotion();
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setValue(target);
+      return;
+    }
+    if (!isInView) return;
+
+    let rafId = 0;
+    const duration = 650;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(target * eased));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [isInView, shouldReduceMotion, target]);
+
+  const formatted = formatIndonesian ? value.toLocaleString('id-ID') : String(value);
+
+  return (
+    <span ref={ref}>
+      {prefix}
+      {formatted}
+      {suffix}
     </span>
   );
 }
 
 export default function LandingPage() {
-  const [activeNav, setActiveNav] = useState<
-    'HOME' | 'PORTAL' | 'KATEGORI' | 'TIMELINE' | 'FAQ'
-  >('HOME');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  // Sync active section based on scroll position
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      const portalEl = document.getElementById('portal');
-      const kategoriEl = document.getElementById('kategori');
-      const timelineEl = document.getElementById('timeline');
-      const faqEl = document.getElementById('faq');
-
-      if (faqEl && y >= faqEl.offsetTop - 240) {
-        setActiveNav('FAQ');
-      } else if (timelineEl && y >= timelineEl.offsetTop - 240) {
-        setActiveNav('TIMELINE');
-      } else if (kategoriEl && y >= kategoriEl.offsetTop - 240) {
-        setActiveNav('KATEGORI');
-      } else if (portalEl && y >= portalEl.offsetTop - 240) {
-        setActiveNav('PORTAL');
-      } else {
-        setActiveNav('HOME');
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const shouldReduceMotion = useReducedMotion();
+  const timelineRef = useRef<HTMLOListElement | null>(null);
+  const { scrollYProgress: timelineProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 82%', 'end 68%'],
+  });
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -93,605 +110,543 @@ export default function LandingPage() {
     }
   };
 
+  const periodeI = COMPETITION_PERIODS[0];
+  const periodeII = COMPETITION_PERIODS[1];
+  const periodeIII = COMPETITION_PERIODS[2];
+
   return (
-    <div className="relative min-h-screen bg-[#0B1930] text-[#FFFFFF] selection:bg-[#E89B00] selection:text-[#0B1930]">
-      <div className="agp-ribbon-bar h-1 w-full" aria-hidden="true" />
-      <div className="relative z-10">
+    <div className="min-h-screen bg-[#0B1930] text-white font-sans selection:bg-[#E89B00] selection:text-[#0B1930] overflow-x-clip">
+      {/* Skip to Main Content */}
+      <a href="#utama" className="skip-to-content">
+        Lewati ke konten utama
+      </a>
+
       {/* =====================================================================
-          1. NAVIGATION BAR
+          1. HEADER NAVIGASI (SOLID DEEP NAVY, BERSIH TANPA GLASSMORPHISM)
          ===================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#0B1930]/95 border-b border-[#1E3A63] backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-          {/* Brand Identity */}
-          <Link href="/" className="flex items-center gap-3 group">
+      <header className="sticky top-0 z-50 bg-[#0B1930] border-b border-[#1E3A63]">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-8 h-18 py-3 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => scrollToSection('home')}
+            className="flex items-center gap-3 cursor-pointer shrink-0"
+            aria-label="Kembali ke atas halaman AGP IV 2027"
+          >
             <img
               src="/images/agp-iv-2027-logo.png"
-              alt="Logo Resmi AGP IV 2027"
-              className="h-11 w-auto object-contain shrink-0 group-hover:opacity-90 transition-opacity"
+              alt="Logo Resmi Aktivitas Gerakan Pramuka IV 2027"
+              className="h-11 w-auto object-contain shrink-0"
             />
-            <div className="hidden sm:flex flex-col">
-              <span className="text-sm font-bold tracking-wider text-white uppercase">
-                AGP IV <span className="text-[#E89B00]">2027</span>
-              </span>
-              <span className="text-xs font-mono tracking-wider text-[#8EA4C4]">
-                SMKN 1 SOREANG
-              </span>
-            </div>
-          </Link>
+          </button>
 
-          {/* Section Navigation Links */}
-          <nav aria-label="Navigasi Utama" className="hidden lg:flex items-center gap-1.5 p-1 rounded-xl bg-[#162E52] border border-[#25487A]">
-            {[
-              { id: 'HOME', label: 'Beranda', target: 'home' },
-              { id: 'PORTAL', label: 'Akses Portal', target: 'portal' },
-              { id: 'KATEGORI', label: 'Periode Lomba', target: 'kategori' },
-              { id: 'TIMELINE', label: 'Jadwal Agenda', target: 'timeline' },
-              { id: 'FAQ', label: 'FAQ & Kontak', target: 'faq' },
-            ].map((item) => {
-              const active = activeNav === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.target)}
-                  className={`relative px-4 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors cursor-pointer ${
-                    active ? 'text-[#0B1930]' : 'text-[#C8D6EA] hover:text-white'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="landing-active-tab"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-[#E89B00]"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              );
-            })}
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#C8D6EA]">
+            <button
+              type="button"
+              onClick={() => scrollToSection('layanan')}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Layanan Arena
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('periode')}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Tiga Periode
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('agenda')}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Jadwal &amp; Agenda
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('faq')}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Narahubung &amp; FAQ
+            </button>
           </nav>
 
-          {/* Action CTAs */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3 shrink-0">
             <a
               href={JUKLAK_PDF_URL}
               download={JUKLAK_DOWNLOAD_NAME}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#162E52] border border-[#25487A] text-xs font-bold text-[#E89B00] hover:bg-[#162E52] hover:border-[#E89B00] transition-colors"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#2B4C7E] text-sm font-semibold text-white hover:border-[#E89B00] hover:text-[#E89B00] transition-all active:scale-[0.97] whitespace-nowrap"
             >
-              <Download className="w-4 h-4" />
-              <span>Juklak PDF</span>
+              <Download className="w-4 h-4 text-[#E89B00]" />
+              <span>Unduh Juklak</span>
             </a>
-
             <Link
-              href="/schedule"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E89B00] text-[#0B1930] text-xs font-extrabold hover:bg-[#F5B027] transition-colors shadow-sm"
+              href="/login"
+              className="inline-flex items-center px-4 py-2 rounded-lg bg-[#E89B00] text-[#0B1930] text-sm font-bold hover:bg-[#F5AE18] transition-all active:scale-[0.97] whitespace-nowrap"
             >
-              <Radio className="w-4 h-4" />
-              <span>Portal Live Arena</span>
+              Masuk Panitia
             </Link>
           </div>
         </div>
       </header>
 
-      <main>
+      <main id="utama">
         {/* =====================================================================
-            2. HERO SECTION (EDITORIAL TECH / BENTO STAGE)
+            2. HERO SECTION (DEEP NAVY + MAUNG WATERMARK + TRI-COLOR RIBBON)
            ===================================================================== */}
-        <section id="home" className="pt-14 sm:pt-20 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          {/* Institutional Header Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE_AWWWARDS }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#112340] border border-[#1E3A63] text-xs font-mono font-semibold tracking-widest text-[#C8D6EA] mb-6"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#E89B00]" />
-            <span>PRAMUKA SMKN 1 SOREANG • TINGKAT JAWA BARAT</span>
-          </motion.div>
+        <section id="home" className="relative bg-[#0B1930] overflow-hidden">
+          <TriColorCornerRibbon position="top-right" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Column: Editorial Headline & Actions */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-1.5">
-                <MaskRevealLine delay={0.05} duration={0.85}>
-                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.12]">
-                    Lomba Aktivitas Gerakan Pramuka
-                  </h1>
-                </MaskRevealLine>
-                <MaskRevealLine delay={0.12} duration={0.85}>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#E89B00] leading-[1.12]">
-                    (AGP) SMKN 1 Soreang.
-                  </h2>
-                </MaskRevealLine>
-              </div>
+          {/* Oversized Subtle Maung & Kujang Watermark (Inspired by Jersey Page 13 & Juklak Cover Page 14) */}
+          <img
+            src="/images/agp-iv-2027-mark-white.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -left-24 -bottom-24 w-[480px] sm:w-[600px] h-auto opacity-[0.045]"
+          />
 
-              {/* Bounded Line-Length Description (~65ch) */}
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.2, ease: EASE_AWWWARDS }}
-                className="text-base sm:text-lg text-[#C8D6EA] leading-relaxed max-w-xl"
-              >
-                Diselenggarakan oleh Sangga Kerja Ambalan{' '}
-                <strong className="text-white font-semibold">
-                  Ki Hajar Dewantara &amp; R.A. Kartini 04.105–04.106
-                </strong>.
-                Memperebutkan{' '}
-                <strong className="text-[#E89B00] font-semibold">106 Kategori Piala</strong>{' '}
-                tingkat Penggalang SD/SMP dan Penegak SMA/SMK se-Jawa Barat dengan transparansi
-                rekapitulasi nilai terpadu.
-              </motion.p>
-
-              {/* Action Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.28, ease: EASE_AWWWARDS }}
-                className="flex flex-wrap items-center gap-3 pt-2"
-              >
-                <a
-                  href={JUKLAK_PDF_URL}
-                  download={JUKLAK_DOWNLOAD_NAME}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E89B00] text-[#0B1930] text-sm font-bold hover:bg-[#F5B027] transition-colors shadow-sm"
+          <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Championship Headline & Primary Actions */}
+              <div className="lg:col-span-6 space-y-6">
+                <motion.p
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                  className="text-sm font-semibold text-[#E89B00]"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Unduh Juklak Resmi (PDF)</span>
-                </a>
+                  03 &amp; 04 April 2027 &middot; SMK Negeri 1 Soreang, Kab. Bandung
+                </motion.p>
 
-                <Link
-                  href="/schedule"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#112340] border border-[#1E3A63] text-sm font-semibold text-white hover:border-[#E89B00] hover:text-[#E89B00] transition-colors"
+                <motion.h1
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.06, ease: 'easeOut' }}
+                  className="text-3xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight text-white leading-[1.12]"
                 >
-                  <Radio className="w-4 h-4 text-[#E89B00]" />
-                  <span>Urutan Tampil Lapangan</span>
-                </Link>
+                  Lomba Aktivitas Gerakan Pramuka Ke-IV
+                </motion.h1>
 
-                <Link
-                  href="/barack"
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#112340] border border-[#1E3A63] text-sm font-semibold text-[#8EA4C4] hover:text-white hover:border-[#E89B00] transition-colors"
+                <motion.p
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.12, ease: 'easeOut' }}
+                  className="text-[15px] sm:text-base text-[#D3DFEE] leading-relaxed max-w-xl"
                 >
-                  <MapPin className="w-4 h-4 text-[#8EA4C4]" />
-                  <span>Direktori Barak</span>
-                </Link>
-              </motion.div>
-            </div>
+                  Diselenggarakan oleh Sangga Kerja Ambalan{' '}
+                  <strong className="text-white font-semibold">
+                    Ki Hajar Dewantara &amp; R.A. Kartini (04.105–04.106)
+                  </strong>{' '}
+                  dalam rangka Hari Jadi ke-16. Terbuka bagi Penggalang SD/MI, SMP/MTs, dan
+                  Penegak SMA/SMK/MA se-Jawa Barat Open untuk memperebutkan{' '}
+                  <strong className="text-white font-semibold">329 piala kejuaraan</strong>.
+                </motion.p>
 
-            {/* Right Column: Official AGP IV 2027 Brand Identity Showcase */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.16, ease: EASE_AWWWARDS }}
-              className="lg:col-span-6"
-            >
-              <div className="relative rounded-3xl bg-[#112340] border border-[#1E3A63] overflow-hidden p-6 sm:p-8 shadow-2xl">
-                <div className="agp-ribbon-bar absolute top-0 inset-x-0 h-1.5" aria-hidden="true" />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#E89B00]/15 blur-3xl"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#D61A13]/15 blur-3xl"
-                />
-
-                <div className="relative z-10 flex flex-col items-center text-center space-y-6">
-                  <div className="w-full flex items-center justify-between text-xs font-mono">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#071121] border border-[#1E3A63] text-[#E89B00] font-bold">
-                      <span className="w-2 h-2 rounded-full bg-[#D61A13]" />
-                      AGP IV • 2027
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-[#09540C]/40 border border-[#09540C] text-[#FFFFFF] font-semibold">
-                      TINGKAT JAWA BARAT
-                    </span>
-                  </div>
-
-                  <div className="py-4 px-2 w-full flex items-center justify-center rounded-2xl bg-[#0B1930]/80 border border-[#1E3A63]/80">
-                    <img
-                      src="/images/agp-iv-2027-logo.png"
-                      alt="Logo Resmi Aktivitas Gerakan Pramuka IV 2027"
-                      className="w-full max-w-[380px] h-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.55)]"
-                    />
-                  </div>
-
-                  <div className="w-full flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono font-bold tracking-wider uppercase">
-                    <span className="px-3 py-1 rounded-lg bg-[#071121] border border-[#1E3A63] text-[#E89B00]">
-                      Berani
-                    </span>
-                    <span className="px-3 py-1 rounded-lg bg-[#071121] border border-[#1E3A63] text-[#FFFFFF]">
-                      Dinamis
-                    </span>
-                    <span className="px-3 py-1 rounded-lg bg-[#071121] border border-[#1E3A63] text-[#C8D6EA]">
-                      Modern
-                    </span>
-                    <span className="px-3 py-1 rounded-lg bg-[#071121] border border-[#1E3A63] text-[#4ADE80]">
-                      Progresif
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Championship Event Summary Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.24, ease: EASE_AWWWARDS }}
-            className="mt-10 rounded-2xl bg-[#112340] border border-[#1E3A63] p-5 sm:p-6 shadow-sm"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E3A63] pb-3.5 mb-4">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#E89B00]" />
-                <span className="text-xs font-mono font-bold tracking-wider text-[#E89B00] uppercase">
-                  RINGKASAN EVENT
-                </span>
-                <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#D61A13] text-[#FFFFFF]">
-                  AGP IV / 2027
-                </span>
-              </div>
-
-              <Link
-                href="/live-score"
-                className="inline-flex items-center justify-center gap-2 py-2 px-3.5 rounded-lg bg-[#162E52] border border-[#1E3A63] text-xs font-bold text-white hover:border-[#E89B00] hover:text-[#E89B00] transition-colors"
-              >
-                <Trophy className="w-4 h-4 text-[#E89B00]" />
-                <span>Lihat Klasemen &amp; Rekapitulasi</span>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-              <div>
-                <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider">Lokasi Pelaksanaan</div>
-                <div className="font-semibold text-white text-sm mt-0.5">
-                  Kampus SMK Negeri 1 Soreang, Kab. Bandung
-                </div>
-              </div>
-
-              <div>
-                <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider">Edisi &amp; Tahun Lomba</div>
-                <div className="font-semibold text-white text-sm mt-0.5">
-                  AGP IV Tahun 2027 (Pukul 06.00 WIB – Selesai)
-                </div>
-              </div>
-
-              <div>
-                <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider">Standar Acuan LKBB</div>
-                <div className="font-semibold text-white text-sm mt-0.5">
-                  PERPANG TNI Nomor 58 Tahun 2018 (Kavling 20 x 12 m)
-                </div>
-              </div>
-
-              <div>
-                <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider">Total Kejuaraan</div>
-                <div className="font-bold text-[#E89B00] text-sm mt-0.5">
-                  106 Kategori Piala (Piala Bergilir &amp; Tetap)
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Metrics Bento Grid (Editorial Telemetry) */}
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {HERO_STATS.map((stat, idx) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE_AWWWARDS }}
-                className="rounded-2xl bg-[#112340] border border-[#1E3A63] hover:border-[#E89B00]/60 transition-colors p-5 flex flex-col justify-between shadow-sm"
-              >
-                <div className="flex items-center justify-between text-xs font-mono text-[#8EA4C4] mb-3">
-                  <span>METRIK #{`0${idx + 1}`}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E89B00]/80" />
-                </div>
-                <div>
-                  <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs font-bold font-mono tracking-wider text-[#E89B00] mt-2 uppercase">
-                    {stat.label}
-                  </div>
-                  {stat.desc && (
-                    <div className="text-xs text-[#C8D6EA] mt-1 leading-relaxed">{stat.desc}</div>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* =====================================================================
-            3. PORTAL ACCESS CARDS (BENTO MODULAR)
-           ===================================================================== */}
-        <section id="portal" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1E3A63]">
-          <div className="mb-8">
-            <span className="text-xs font-mono font-bold tracking-wider text-[#E89B00] uppercase">
-              AKSES CEPAT ARENA
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
-              Portal Layanan &amp; Informasi Kegiatan
-            </h2>
-            <p className="text-sm text-[#C8D6EA] mt-1 max-w-xl">
-              Akses instan ke fasilitas pemantauan jadwal tampil langsung, pemetaan barak peserta,
-              rekapitulasi nilai juri, serta berkas regulasi resmi.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PORTAL_CARDS.map((card, idx) => {
-              const content = (
                 <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE_AWWWARDS }}
-                  className="h-full flex flex-col justify-between rounded-2xl bg-[#112340] border border-[#1E3A63] hover:border-[#E89B00]/70 transition-colors p-5 group shadow-sm"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.18, ease: 'easeOut' }}
+                  className="flex flex-wrap items-center gap-3 pt-2"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="px-2.5 py-1 rounded text-xs font-mono font-bold text-[#0B1930] bg-[#E89B00]">
-                        {card.badge}
-                      </span>
-                      <span className="text-xs font-mono text-[#8EA4C4] font-semibold">{card.code}</span>
-                    </div>
+                  <a
+                    href={JUKLAK_PDF_URL}
+                    download={JUKLAK_DOWNLOAD_NAME}
+                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#E89B00] text-[#0B1930] text-sm font-bold hover:bg-[#F5AE18] transition-all active:scale-[0.97]"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Unduh Juklak Resmi (PDF)</span>
+                  </a>
 
-                    <h3 className="text-base font-bold text-white group-hover:text-[#E89B00] transition-colors leading-snug">
-                      {card.title}
-                    </h3>
-                    <p className="text-xs text-[#C8D6EA] mt-2 leading-relaxed">
-                      {card.subtitle}
-                    </p>
-                  </div>
+                  <Link
+                    href="/schedule"
+                    className="inline-flex items-center px-5 py-3 rounded-lg border border-white/25 text-sm font-semibold text-white hover:border-[#E89B00] hover:text-[#E89B00] transition-all active:scale-[0.97]"
+                  >
+                    Urutan Tampil Arena
+                  </Link>
 
-                  <div className="mt-5 pt-3.5 border-t border-[#1E3A63] flex items-center justify-between text-xs font-semibold text-[#E89B00]">
-                    <span>{card.actionLabel || 'Buka Layanan'}</span>
-                    {card.isDownload ? (
-                      <Download className="w-4 h-4" />
-                    ) : (
-                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    )}
-                  </div>
+                  <Link
+                    href="/live-score"
+                    className="inline-flex items-center px-3 py-3 text-sm font-semibold text-[#C8D6EA] hover:text-white underline underline-offset-4 decoration-[#E89B00]/70 transition-all active:scale-[0.97]"
+                  >
+                    Klasemen &amp; Nilai
+                  </Link>
                 </motion.div>
-              );
+              </div>
 
-              return card.isDownload ? (
-                <a
-                  key={card.id}
-                  href={card.href}
-                  download={JUKLAK_DOWNLOAD_NAME}
-                  className="block h-full"
-                >
-                  {content}
-                </a>
-              ) : (
-                <Link key={card.id} href={card.href} className="block h-full">
-                  {content}
-                </Link>
-              );
-            })}
+              {/* Right Column: Open Anatomical Logo Concept (No Outer Card Box) */}
+              <div className="lg:col-span-6">
+                <LogoConceptShowcase />
+              </div>
+            </div>
           </div>
         </section>
 
         {/* =====================================================================
-            4. EMPAT PERIODE KEJUARAAN (EXECUTIVE BENTO GRID)
+            3. OPEN CHAMPIONSHIP FACT STRIP (FULL-BLEED DEEP NAVY, NO CARDS)
            ===================================================================== */}
-        <section id="kategori" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1E3A63]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div>
-              <span className="text-xs font-mono font-bold tracking-wider text-[#E89B00] uppercase">
-                STRUKTUR PENILAIAN LOMBA
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
-                Empat Periode Kejuaraan AGP
-              </h2>
-              <p className="text-sm text-[#C8D6EA] mt-1 max-w-xl">
-                Seluruh perlombaan terbagi ke dalam 4 periode penilaian terpadu untuk jenjang
-                Penggalang SD/SMP dan Penegak SMA/SMK.
-              </p>
+        <section className="bg-[#071121] border-y border-[#1E3A63]">
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-8 py-8 sm:py-10">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6 lg:gap-0 lg:divide-x lg:divide-[#1E3A63]">
+              <div className="lg:pr-8">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
+                  <CountUpMetric target={70} suffix=" Basis" />
+                </div>
+                <div className="text-sm font-semibold text-[#E89B00] mt-1">Kuota Maksimal</div>
+                <p className="text-xs text-[#A9BEDB] mt-1">Minimal 2 Regu/Sangga tiap basis</p>
+              </div>
+
+              <div className="lg:px-8">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
+                  <CountUpMetric target={329} suffix=" Piala" />
+                </div>
+                <div className="text-sm font-semibold text-[#E89B00] mt-1">Total Kejuaraan</div>
+                <p className="text-xs text-[#A9BEDB] mt-1">25 piala umum &amp; 304 piala tetap</p>
+              </div>
+
+              <div className="lg:px-8">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
+                  <CountUpMetric target={16} suffix=" Orang" />
+                </div>
+                <div className="text-sm font-semibold text-[#E89B00] mt-1">Pasukan LKBB</div>
+                <p className="text-xs text-[#A9BEDB] mt-1">Per basis termasuk Danton (8 menit)</p>
+              </div>
+
+              <div className="lg:pl-8">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
+                  <CountUpMetric target={400000} prefix="Rp" formatIndonesian />
+                </div>
+                <div className="text-sm font-semibold text-[#E89B00] mt-1">Biaya per Regu</div>
+                <p className="text-xs text-[#A9BEDB] mt-1">8 orang/regu (4 Soal, 2 Sem, 2 Morse)</p>
+              </div>
             </div>
-
-            <a
-              href={JUKLAK_PDF_URL}
-              download={JUKLAK_DOWNLOAD_NAME}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#162E52] border border-[#1E3A63] text-xs font-semibold text-white hover:border-[#E89B00] transition-colors self-start md:self-end"
-            >
-              <Download className="w-4 h-4 text-[#E89B00]" />
-              <span>Unduh Juklak Lengkap (PDF)</span>
-            </a>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {COMPETITION_PERIODS.map((period, idx) => (
-              <motion.div
-                key={period.period}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE_AWWWARDS }}
-                className={`rounded-2xl p-6 sm:p-7 border flex flex-col justify-between shadow-sm transition-colors ${
-                  period.highlight
-                    ? 'bg-[#112340] border-[#E89B00]/70'
-                    : 'bg-[#112340] border-[#1E3A63] hover:border-[#25487A]'
-                }`}
-              >
+        {/* =====================================================================
+            4. LAYANAN ARENA & RINGKASAN PELAKSANAAN (CRISP OFF-WHITE BAND)
+           ===================================================================== */}
+        <section id="layanan" className="bg-[#F6F7FA] text-[#0B1930] py-16 sm:py-24">
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+              {/* Left 5 Cols: Summary Ledger */}
+              <div className="lg:col-span-5 space-y-6">
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-mono font-bold text-[#E89B00] tracking-wider">
-                      {period.period}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-[#0B1930] text-[#8EA4C4] border border-[#1E3A63]">
-                      {period.code}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
-                    {period.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-[#C8D6EA] mt-2.5 leading-relaxed">
-                    {period.scope}
+                  <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0B1930] leading-tight">
+                    Layanan Arena &amp; Informasi Resmi
+                  </h2>
+                  <p className="text-sm sm:text-[15px] text-[#3B4D6B] mt-3 leading-relaxed">
+                    Pantau giliran tampil lapangan utama, cari ruangan transit barak pangkalan,
+                    cek hasil rekapitulasi nilai dewan juri, atau unduh petunjuk pelaksanaan AGP IV
+                    2027.
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#1E3A63] text-xs space-y-1.5">
-                  <div className="flex items-center justify-between text-[#8EA4C4]">
-                    <span className="font-mono text-xs text-[#8EA4C4] uppercase tracking-wider">Bobot:</span>
-                    <span className="text-white font-medium">{period.weight}</span>
+                {/* Clean Typographic Event Spec Ledger */}
+                <dl className="border-t border-[#CFD9E8] divide-y divide-[#CFD9E8] text-sm">
+                  <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-semibold text-[#475569]">Hari Pelaksanaan</dt>
+                    <dd className="font-semibold text-[#0B1930] sm:text-right">
+                      Sabtu 03 April (SMP/SMA) &amp; Minggu 04 April 2027 (SD/MI)
+                    </dd>
                   </div>
-                  <div className="flex items-center justify-between text-[#8EA4C4]">
-                    <span className="font-mono text-xs text-[#8EA4C4] uppercase tracking-wider">Arena:</span>
-                    <span className="text-white font-medium">{period.arena}</span>
+                  <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-semibold text-[#475569]">Jam Mulai &amp; Lokasi</dt>
+                    <dd className="font-semibold text-[#0B1930] sm:text-right">
+                      07.00 WIB &middot; Kampus SMKN 1 Soreang
+                    </dd>
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Regulatory & Trophy Showcase Callout */}
-          <div className="mt-8 rounded-2xl bg-[#112340] border border-[#1E3A63] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-5 relative h-[240px] sm:h-[280px] border-b lg:border-b-0 lg:border-r border-[#1E3A63] overflow-hidden bg-[#071121]">
-              <img
-                src="/images/landing/card-trophy.jpg"
-                alt="Piala Kejuaraan AGP IV 2027"
-                className="w-full h-full object-cover object-center opacity-85"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1930] via-[#0B1930]/35 to-transparent" />
-              <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0B1930]/90 border border-[#E89B00]/50 text-xs font-mono font-bold text-[#E89B00]">
-                <Trophy className="w-3.5 h-3.5" />
-                <span>106 KATEGORI PIALA • AGP IV 2027</span>
+                  <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-semibold text-[#475569]">Standar LKBB</dt>
+                    <dd className="font-semibold text-[#0B1930] sm:text-right">
+                      PERPANG TNI No. 58 Tahun 2018 (20 &times; 12 m)
+                    </dd>
+                  </div>
+                  <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-semibold text-[#475569]">Rekening Pendaftaran</dt>
+                    <dd className="font-semibold text-[#0B1930] sm:text-right">
+                      Bank Mandiri{' '}
+                      <span className="font-mono tabular-nums">1310025740954</span> (a.n. Muhammad
+                      Redittia)
+                    </dd>
+                  </div>
+                </dl>
               </div>
-            </div>
 
-            <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
-              <div className="text-xs font-mono font-bold text-[#E89B00] uppercase tracking-wider">
-                106 KATEGORI PIALA • REGULASI RESMI &amp; TEKNIS DETAIL
-              </div>
-              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
-                Memperebutkan Piala Bergilir &amp; Tetap Tingkat Jawa Barat
-              </h3>
-              <p className="text-xs sm:text-sm text-[#C8D6EA] max-w-2xl leading-relaxed">
-                Rincian pasal perlombaan, seragam, daftar urutan aba-aba PBB LKBB lengkap, formulir pendaftaran, dan lampiran resmi tercantum di dalam berkas Petunjuk Pelaksanaan (Juklak) PDF.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={JUKLAK_PDF_URL}
-                  download={JUKLAK_DOWNLOAD_NAME}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E89B00] text-[#0B1930] text-xs font-bold hover:bg-[#F5B027] transition-colors shadow-sm"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Unduh Juklak PDF Resmi</span>
-                </a>
-                <Link
-                  href="/live-score"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#162E52] border border-[#1E3A63] text-xs font-bold text-white hover:border-[#E89B00] hover:text-[#E89B00] transition-colors"
-                >
-                  <Trophy className="w-4 h-4 text-[#E89B00]" />
-                  <span>Pantau Klasemen Juara</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+              {/* Right 7 Cols: Interactive Directory List (Not a 4-Card Grid) */}
+              <div className="lg:col-span-7 bg-white border border-[#D8E1EE] rounded-xl overflow-hidden shadow-sm">
+                <div className="divide-y divide-[#E4EBF5]">
+                  {PORTAL_CARDS.map((card) => {
+                    const isLiveArena = card.href === '/schedule';
+                    const rowInner = (
+                      <div className="group px-6 py-6 sm:px-7 sm:py-7 flex items-center justify-between gap-5 hover:bg-[#F8FAFD] transition-all active:scale-[0.99]">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2.5 flex-wrap">
+                            <h3 className="text-base sm:text-lg font-bold text-[#0B1930] group-hover:text-[#09540C] transition-colors">
+                              {card.title}
+                            </h3>
+                            {isLiveArena && (
+                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#DCFCE7] border border-[#BBF7D0] text-[11px] font-semibold text-[#09540C]">
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full bg-[#09540C] animate-pulse"
+                                  aria-hidden="true"
+                                />
+                                <span>Live Arena</span>
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-sm text-[#475569] leading-relaxed">{card.subtitle}</p>
+                        </div>
 
-        {/* =====================================================================
-            6. TIMELINE & JADWAL KEGIATAN
-           ===================================================================== */}
-        <section id="timeline" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1E3A63]">
-          <div className="mb-8">
-            <span className="text-xs font-mono font-bold tracking-wider text-[#E89B00] uppercase">
-              RANGKAIAN TAHAPAN KEGIATAN
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
-              Jadwal &amp; Agenda Penting
-            </h2>
-            <p className="text-sm text-[#C8D6EA] mt-1 max-w-xl">
-              Catat tanggal pelaksanaan pendaftaran, technical meeting, daftar ulang, serta hari
-              perlombaan utama di Kampus SMK Negeri 1 Soreang.
-            </p>
-          </div>
+                        <div className="shrink-0 inline-flex items-center gap-1.5 text-sm font-bold text-[#0B1930] group-hover:text-[#D61A13] transition-colors">
+                          <span className="hidden sm:inline">{card.actionLabel}</span>
+                          {card.isDownload ? (
+                            <Download className="w-4 h-4 text-[#E89B00] transition-transform duration-200 group-hover:translate-y-0.5" />
+                          ) : (
+                            <ArrowUpRight className="w-4 h-4 text-[#E89B00] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          )}
+                        </div>
+                      </div>
+                    );
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {TIMELINE_DATA.map((item, idx) => {
-              const isMain = item.step === '04';
-              return (
-                <motion.div
-                  key={item.step}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE_AWWWARDS }}
-                  className={`rounded-2xl p-6 border flex flex-col justify-between shadow-sm transition-colors ${
-                    isMain
-                      ? 'bg-[#162E52] border-[#E89B00]/80'
-                      : 'bg-[#112340] border-[#1E3A63]'
-                  }`}
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-[#E89B00]">
-                        TAHAP {item.step}
-                      </span>
-                      <span
-                        className={`px-2 py-0.5 rounded text-xs font-mono font-bold ${
-                          isMain
-                            ? 'bg-[#E89B00] text-[#0B1930]'
-                            : 'bg-[#0B1930] text-[#C8D6EA] border border-[#1E3A63]'
-                        }`}
+                    return card.isDownload ? (
+                      <a
+                        key={card.id}
+                        href={card.href}
+                        download={JUKLAK_DOWNLOAD_NAME}
+                        className="block"
                       >
-                        {item.status}
-                      </span>
-                    </div>
-
-                    <div className="text-xs font-mono text-[#8EA4C4]">{item.date}</div>
-
-                    <h3 className="text-base font-bold text-white leading-snug">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-xs text-[#C8D6EA] leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-3 border-t border-[#1E3A63] flex items-center justify-between text-xs text-[#8EA4C4]">
-                    <span>SMKN 1 Soreang</span>
-                    <CheckCircle2 className="w-4 h-4 text-[#E89B00]" />
-                  </div>
-                </motion.div>
-              );
-            })}
+                        {rowInner}
+                      </a>
+                    ) : (
+                      <Link key={card.id} href={card.href} className="block">
+                        {rowInner}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* =====================================================================
-            7. INFORMASI, FAQ & NARAHUBUNG
+            5. TIGA PERIODE KEJUARAAN (PURE WHITE PAPER + FLAGSHIP DARK FEATURE)
            ===================================================================== */}
-        <section id="faq" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1E3A63]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left: Contact Info */}
-            <div className="lg:col-span-5 space-y-6">
-              <div>
-                <span className="text-xs font-mono font-bold tracking-wider text-[#E89B00] uppercase">
-                  INFORMASI &amp; NARAHUBUNG
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
-                  Kontak Resmi Sangga Kerja
+        <section id="periode" className="bg-white text-[#0B1930] py-16 sm:py-24 border-t border-[#E4EBF5]">
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-8 space-y-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0B1930]">
+                  Tiga Periode Kejuaraan AGP IV
                 </h2>
-                <p className="text-sm text-[#C8D6EA] mt-2 leading-relaxed max-w-md">
-                  Pertanyaan terkait teknis perlombaan, pendaftaran, dan administrasi dapat
-                  disampaikan langsung kepada narahubung resmi AGP.
+                <p className="text-sm sm:text-[15px] text-[#475569] mt-2 leading-relaxed">
+                  Seluruh mata lomba untuk golongan Penggalang SD/MI, SMP/MTs, dan Penegak
+                  SMA/SMK/MA tersusun ke dalam tiga periode penilaian berurutan sesuai Juklak 2027.
                 </p>
               </div>
+              <a
+                href={JUKLAK_PDF_URL}
+                download={JUKLAK_DOWNLOAD_NAME}
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1930] hover:text-[#D61A13] underline underline-offset-4 decoration-[#E89B00] transition-colors self-start md:self-end"
+              >
+                <Download className="w-4 h-4" />
+                <span>Baca rincian pasal di Juklak PDF (18 halaman)</span>
+              </a>
+            </div>
 
-              {/* Official Contacts List */}
-              <div className="rounded-2xl bg-[#112340] border border-[#1E3A63] p-6 space-y-4 shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#E89B00]">
-                  <Phone className="w-4 h-4" />
-                  <span>WHATSAPP RESMI SANGGA KERJA</span>
+            {/* Flagship Feature: PERIODE III (Arena Utama & Grand Final) */}
+            <div className="relative rounded-2xl bg-[#0B1930] border border-[#1E3A63] hover:border-[#E89B00]/65 text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-200 hover:-translate-y-0.5">
+              <TriColorCornerRibbon position="bottom-left" />
+
+              <div className="relative z-10 lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <span className="inline-block text-xs font-bold text-[#E89B00]">
+                    Periode III &middot; Arena Utama &amp; Panggung Grand Final
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+                    {periodeIII.title}
+                  </h3>
+                  <p className="text-sm sm:text-[15px] text-[#D3DFEE] leading-relaxed">
+                    {periodeIII.scope}
+                  </p>
                 </div>
 
-                <div className="divide-y divide-[#1E3A63] text-xs">
+                <div className="pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <div className="text-xs text-[#9DB3D1]">Komposisi Nilai LKBB</div>
+                    <div className="font-bold text-[#E89B00] mt-0.5">{periodeIII.weight}</div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-[#9DB3D1]">Lokasi Pertandingan</div>
+                    <div className="font-semibold text-white mt-0.5">{periodeIII.arena}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-[#071121]">
+                <img
+                  src="/images/landing/card-lkbb.jpg"
+                  alt="Penampilan Pasukan LKBB di Lapangan Utama SMKN 1 Soreang"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+
+            {/* Supporting Editorial Columns: PERIODE I & PERIODE II (Open Typography + Functional Brand Top Rule) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 pt-2">
+              {/* Periode I (Crimson Red Top Bar) */}
+              <div className="border-t-4 border-[#D61A13] hover:border-[#B91C1C] pt-6 space-y-4 transition-transform duration-200 hover:-translate-y-0.5">
+                <div className="text-xs font-bold text-[#D61A13]">
+                  Periode I &middot; Pra-Lomba &amp; Seleksi Daring
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0B1930] leading-snug">
+                  {periodeI.title}
+                </h3>
+                <p className="text-sm text-[#3B4D6B] leading-relaxed">{periodeI.scope}</p>
+                <div className="pt-3 border-t border-[#E4EBF5] flex flex-wrap justify-between gap-2 text-xs text-[#475569]">
+                  <span>
+                    Ketentuan: <strong className="text-[#0B1930]">{periodeI.weight}</strong>
+                  </span>
+                  <span>
+                    Tempat: <strong className="text-[#0B1930]">{periodeI.arena}</strong>
+                  </span>
+                </div>
+              </div>
+
+              {/* Periode II (Forest Green Top Bar) */}
+              <div className="border-t-4 border-[#09540C] hover:border-[#15803D] pt-6 space-y-4 transition-transform duration-200 hover:-translate-y-0.5">
+                <div className="text-xs font-bold text-[#09540C]">
+                  Periode II &middot; Materi Kepramukaan Regu
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0B1930] leading-snug">
+                  {periodeII.title}
+                </h3>
+                <p className="text-sm text-[#3B4D6B] leading-relaxed">{periodeII.scope}</p>
+                <div className="pt-3 border-t border-[#E4EBF5] flex flex-wrap justify-between gap-2 text-xs text-[#475569]">
+                  <span>
+                    Kategori: <strong className="text-[#0B1930]">{periodeII.weight}</strong>
+                  </span>
+                  <span>
+                    Arena: <strong className="text-[#0B1930]">{periodeII.arena}</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            6. JADWAL & AGENDA PENTING (DEEP NAVY + TRUE VERTICAL TIMELINE)
+           ===================================================================== */}
+        <section id="agenda" className="relative bg-[#0B1930] text-white py-16 sm:py-24 overflow-hidden">
+          <TriColorCornerRibbon position="top-right" />
+
+          <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              {/* Left 5 Cols: Heading + Clean Trophy Photograph */}
+              <div className="lg:col-span-5 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                    Jadwal &amp; Agenda Penting
+                  </h2>
+                  <p className="text-sm sm:text-[15px] text-[#C8D6EA] mt-3 leading-relaxed">
+                    Catat batas waktu pendaftaran, pelaksanaan Jumpa Teknik, daftar ulang berkas,
+                    hingga dua hari perlombaan utama di Kampus SMKN 1 Soreang.
+                  </p>
+                </div>
+
+                <figure className="space-y-3">
+                  <div className="rounded-xl overflow-hidden border border-white/15 bg-[#071121]">
+                    <img
+                      src="/images/landing/card-trophy.jpg"
+                      alt="Piala Kejuaraan Bergilir dan Tetap AGP IV 2027"
+                      className="w-full h-56 sm:h-64 object-cover object-center"
+                    />
+                  </div>
+                  <figcaption className="text-xs text-[#A9BEDB] leading-relaxed">
+                    329 piala diperebutkan meliputi Piala Jawara AGP IV, 24 Piala Juara Umum
+                    golongan SD/MI, SMP/MTs, dan SMA/SMK/MA, serta 304 Piala Tetap.
+                  </figcaption>
+                </figure>
+
+                <Link
+                  href="/live-score"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E89B00] text-[#0B1930] text-sm font-bold hover:bg-[#F5AE18] transition-all active:scale-[0.97]"
+                >
+                  <span>Pantau Klasemen &amp; Pengumuman Juara</span>
+                </Link>
+              </div>
+
+              {/* Right 7 Cols: Vertical Stepped Timeline with Scroll Progress */}
+              <div className="lg:col-span-7">
+                <ol
+                  ref={timelineRef}
+                  className="relative border-l-2 border-white/15 pl-7 sm:pl-9 space-y-9"
+                >
+                  {/* Scroll-linked Golden Amber fill line */}
+                  <motion.span
+                    aria-hidden="true"
+                    style={shouldReduceMotion ? undefined : { scaleY: timelineProgress }}
+                    className={`pointer-events-none absolute -left-[2px] top-0 bottom-0 w-[2px] origin-top bg-[#E89B00] ${
+                      shouldReduceMotion ? 'opacity-100' : ''
+                    }`}
+                  />
+
+                  {TIMELINE_DATA.map((item, idx) => {
+                    const isMain = item.step === '04';
+                    return (
+                      <motion.li
+                        key={item.step}
+                        initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.35 }}
+                        transition={{ duration: 0.3, delay: idx * 0.05, ease: 'easeOut' }}
+                        className="relative"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -left-[36px] sm:-left-[44px] top-1.5 w-3.5 h-3.5 rounded-full border-2 ${
+                            isMain
+                              ? 'bg-[#E89B00] border-[#E89B00]'
+                              : 'bg-[#0B1930] border-[#E89B00]'
+                          }`}
+                        />
+                        <div className="text-xs font-semibold text-[#E89B00] tabular-nums">
+                          {item.date}
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-bold text-white mt-1">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-[#D3DFEE] leading-relaxed mt-2">
+                          {item.description}
+                        </p>
+                      </motion.li>
+                    );
+                  })}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================================
+            7. NARAHUBUNG & PERTANYAAN UMUM (CRISP OFF-WHITE SURFACE)
+           ===================================================================== */}
+        <section id="faq" className="bg-[#F6F7FA] text-[#0B1930] py-16 sm:py-24">
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              {/* Left 5 Cols: Contacts & Secretariat (Open Editorial Typography, Zero Nested Boxes) */}
+              <div className="lg:col-span-5 space-y-8">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1930]">
+                    Narahubung Sangga Kerja
+                  </h2>
+                  <p className="text-sm text-[#475569] mt-2 leading-relaxed">
+                    Pertanyaan pendaftaran, konfirmasi transfer, dan ketentuan teknis dapat
+                    disampaikan langsung kepada panitia resmi.
+                  </p>
+                </div>
+
+                <div className="border-t border-[#CFD9E8] divide-y divide-[#CFD9E8]">
                   {CONTACT_PERSONS.map((person) => {
                     const cleanNumber = person.phone.replace(/[^0-9]/g, '');
                     const waNumber = cleanNumber.startsWith('0')
@@ -700,180 +655,130 @@ export default function LandingPage() {
                     return (
                       <div
                         key={person.name}
-                        className="py-3 flex items-center justify-between gap-2"
+                        className="py-4 flex items-center justify-between gap-4"
                       >
                         <div>
-                          <div className="font-semibold text-white text-sm">{person.name}</div>
-                          <div className="text-xs text-[#8EA4C4]">{person.role}</div>
+                          <div className="font-bold text-[#0B1930] text-sm">{person.name}</div>
+                          <div className="text-xs text-[#475569] mt-0.5">{person.role}</div>
                         </div>
-
                         <a
                           href={`https://wa.me/${waNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#E89B00] hover:underline"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#09540C] hover:text-[#D61A13] transition-colors shrink-0 tabular-nums"
                         >
+                          <Phone className="w-3.5 h-3.5" />
                           <span>{person.phone}</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       </div>
                     );
                   })}
                 </div>
-              </div>
 
-              {/* Official Location */}
-              <div className="rounded-2xl bg-[#112340] border border-[#1E3A63] p-6 text-xs space-y-2 shadow-sm">
-                <div className="flex items-center gap-2 font-mono font-bold text-[#E89B00]">
-                  <MapPin className="w-4 h-4" />
-                  <span>SEKRETARIAT PANITIA</span>
-                </div>
-                <div className="text-white font-medium text-sm">Kampus SMK Negeri 1 Soreang</div>
-                <div className="text-[#C8D6EA]">
-                  Jl. Nyalindung No. 1, Kec. Soreang, Kabupaten Bandung, Jawa Barat.
-                </div>
-              </div>
-            </div>
-
-            {/* Right: FAQ Accordion */}
-            <div className="lg:col-span-7 space-y-3">
-              <div className="mb-2">
-                <span className="text-xs font-mono font-bold tracking-wider text-[#E89B00] uppercase">
-                  PERTANYAAN UMUM (FAQ)
-                </span>
-                <h3 className="text-lg font-bold text-white mt-0.5">
-                  Hal yang Sering Ditanyakan Peserta
-                </h3>
-              </div>
-
-              {FAQ_DATA.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={idx}
-                    className={`rounded-2xl border transition-colors ${
-                      isOpen
-                        ? 'bg-[#162E52] border-[#E89B00]/60 shadow-sm'
-                        : 'bg-[#112340] border-[#1E3A63] hover:border-[#25487A]'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
-                    >
-                      <span className="text-sm font-bold text-white">{item.q}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#E89B00] shrink-0 transition-transform ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: EASE_AWWWARDS }}
-                          className="overflow-hidden"
-                        >
-                          <p className="px-5 pb-4 pt-1 text-xs sm:text-sm text-[#C8D6EA] leading-relaxed border-t border-[#1E3A63]">
-                            {item.a}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                <div className="pt-2 flex items-start gap-3 text-sm text-[#3B4D6B]">
+                  <MapPin className="w-4 h-4 text-[#D61A13] shrink-0 mt-1" />
+                  <div>
+                    <div className="font-bold text-[#0B1930]">Sekretariat Pendaftaran</div>
+                    <p className="text-xs leading-relaxed mt-0.5">
+                      Kampus SMK Negeri 1 Soreang, Jl. Nyalindung No. 01, Kec. Soreang, Kabupaten
+                      Bandung, Jawa Barat. Buka Senin s.d. Sabtu pukul 10.00–16.00 WIB (Minggu
+                      tutup).
+                    </p>
                   </div>
-                );
-              })}
+                </div>
+              </div>
+
+              {/* Right 7 Cols: Editorial Hairline FAQ Accordion */}
+              <div className="lg:col-span-7">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B1930] mb-6">
+                  Pertanyaan yang Sering Diajukan
+                </h3>
+
+                <div className="border-t border-[#CFD9E8] divide-y divide-[#CFD9E8]">
+                  {FAQ_DATA.map((item, idx) => {
+                    const isOpen = openFaq === idx;
+                    return (
+                      <div key={idx}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaq(isOpen ? null : idx)}
+                          aria-expanded={isOpen}
+                          className="w-full py-5 text-left flex items-center justify-between gap-4 cursor-pointer group"
+                        >
+                          <span className="text-sm sm:text-base font-bold text-[#0B1930] group-hover:text-[#09540C] transition-colors">
+                            {item.q}
+                          </span>
+                          <ChevronDown
+                            className={`w-4 h-4 text-[#0B1930] shrink-0 transition-transform duration-200 ${
+                              isOpen ? 'rotate-180 text-[#D61A13]' : ''
+                            }`}
+                          />
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: 'easeOut' }}
+                              className="overflow-hidden"
+                            >
+                              <p className="pb-5 pr-6 text-sm text-[#3B4D6B] leading-relaxed">
+                                {item.a}
+                              </p>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       {/* =====================================================================
-          8. FOOTER
+          8. FOOTER (COMPACT & PURPOSEFUL)
          ===================================================================== */}
-      <footer className="border-t border-[#1E3A63] bg-[#071121] pt-12 pb-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-8">
-          {/* Bottom Navigation & Brand Bar */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-[#1E3A63] text-xs">
-            <div className="flex items-center gap-3">
-              <img
-                src="/images/agp-iv-2027-logo.png"
-                alt="Logo Resmi AGP IV 2027"
-                className="h-9 w-auto object-contain shrink-0"
-              />
-              <div>
-                <span className="font-bold text-white tracking-wider uppercase">
-                  AGP IV 2027
-                </span>
-                <span className="text-[#8EA4C4] ml-2">
-                  Basis SMK Negeri 1 Soreang, Kab. Bandung
-                </span>
+      <footer className="bg-[#071121] border-t border-[#1E3A63] text-[#A9BEDB] py-10">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <img
+              src="/images/agp-iv-2027-logo-white.png"
+              alt="Logo Resmi AGP IV 2027"
+              className="h-10 w-auto object-contain shrink-0"
+            />
+            <div className="text-xs leading-relaxed">
+              <div className="font-bold text-white">
+                Sangga Kerja AGP IV 2027 &middot; SMKN 1 Soreang
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 text-[#C8D6EA]">
-              <button
-                type="button"
-                onClick={() => scrollToSection('home')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Beranda
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('portal')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Akses Portal
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('kategori')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Periode Lomba
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('timeline')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Jadwal Agenda
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection('faq')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                FAQ &amp; Kontak
-              </button>
-              <a
-                href={JUKLAK_PDF_URL}
-                download={JUKLAK_DOWNLOAD_NAME}
-                className="text-[#E89B00] hover:underline font-semibold"
-              >
-                Unduh Juklak PDF
-              </a>
+              <div>Ambalan Ki Hajar Dewantara &amp; R.A. Kartini (04.105–04.106)</div>
             </div>
           </div>
 
-          {/* Copyright & Disclaimer */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8EA4C4]">
-            <div>
-              © Sangga Kerja Lomba Aktivitas Gerakan Pramuka (AGP) Ambalan Ki Hajar Dewantara
-              &amp; R.A. Kartini SMKN 1 Soreang.
-            </div>
-            <div>Hak Cipta Dilindungi Undang-Undang.</div>
+          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#C8D6EA]">
+            <Link href="/schedule" className="hover:text-white transition-colors">
+              Urutan Tampil
+            </Link>
+            <Link href="/barack" className="hover:text-white transition-colors">
+              Direktori Barak
+            </Link>
+            <Link href="/live-score" className="hover:text-white transition-colors">
+              Klasemen Juara
+            </Link>
+            <a
+              href={JUKLAK_PDF_URL}
+              download={JUKLAK_DOWNLOAD_NAME}
+              className="text-[#E89B00] font-semibold hover:underline"
+            >
+              Unduh Juklak PDF
+            </a>
           </div>
         </div>
       </footer>
-      </div>
     </div>
   );
 }

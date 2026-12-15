@@ -202,7 +202,7 @@ export function printSuratKeputusanPDF(competitionName: string, leaderboard: any
             <th colspan="3">KATEGORI NILAI</th>
             <th rowspan="2" style="width: 45px;">PENALTI</th>
             <th rowspan="2" style="width: 55px;">JUMLAH</th>
-            <th rowspan="2" style="width: 140px;">KETERANGAN (106 PIALA)</th>
+            <th rowspan="2" style="width: 140px;">KETERANGAN JUARA</th>
           </tr>
           <tr>
             <th class="sub-th" style="width: 55px;">PBB (70%)</th>
@@ -341,7 +341,7 @@ export function printMateriLombaRecapPDF(jenjang: string, participants: any[]) {
             <th style="width: 55px;">A (SOAL)</th>
             <th style="width: 55px;">B (SEMA)</th>
             <th style="width: 55px;">C (MORSE)</th>
-            <th style="width: 55px;">D (PION)</th>
+            <th style="width: 55px;">D (PARADE)</th>
             <th style="width: 55px;">E (KEBER)</th>
             <th style="width: 70px;">NILAI TOTAL</th>
           </tr>
@@ -366,7 +366,7 @@ export function printMateriLombaRecapPDF(jenjang: string, participants: any[]) {
             <th style="width: 55px;">A (SOAL)</th>
             <th style="width: 55px;">B (SEMA)</th>
             <th style="width: 55px;">C (MORSE)</th>
-            <th style="width: 55px;">D (PION)</th>
+            <th style="width: 55px;">D (PARADE)</th>
             <th style="width: 55px;">E (KEBER)</th>
             <th style="width: 70px;">NILAI TOTAL</th>
           </tr>

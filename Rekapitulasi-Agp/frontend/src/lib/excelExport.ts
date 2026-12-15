@@ -44,7 +44,7 @@ export function exportMasterRekapExcel(jenjang: string, rows: MasterRecapExportR
     'Bank Soal': r.bankSoal ?? 0,
     'Semaphore': r.semaphore ?? 0,
     'Morse': r.morse ?? 0,
-    'Mini Pionering': r.miniPionering ?? 0,
+    'Parade Semaphore': r.miniPionering ?? 0,
     'Kebersihan': r.kebersihan ?? 0,
     'Fashion Show': r.fashionShow ?? 0,
     'Administrasi': r.administrasi ?? 0,

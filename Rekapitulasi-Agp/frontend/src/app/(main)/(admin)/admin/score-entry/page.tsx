@@ -845,16 +845,18 @@ export default function RapidScoreEntryPage() {
                     </h3>
                     <p className="text-xs text-[#C8D6EA] max-w-xl mx-auto">
                       {materi === 'BANK_SOAL'
-                        ? '5 Orang/Regu • 100 Soal Pilihan Ganda (Google Form). Gunakan tombol "Import Excel / Google Form" di kanan atas untuk mengisi seluruh peserta sekaligus.'
+                        ? '4 Orang/Regu • 100 Soal Pilihan Ganda (Google Form, estafet 10 menit: 2+2+3+3 menit). Gunakan tombol "Import Excel / Google Form" di kanan atas untuk mengisi seluruh peserta sekaligus.'
                         : materi === 'ADMINISTRASI'
-                        ? 'Centang kelengkapan 7 berkas pendaftaran di Amplop Kabinet Airmail No. 310 (Total Maksimal 100 Poin).'
-                        : materi === 'MINI_PIONERING'
-                        ? '1 Orang/Regu • Durasi Maks 10 Menit (8 Sumpit + Benang Kasur + Bendera).'
+                        ? 'Centang kelengkapan 7 berkas wajib pendaftaran di Amplop Kabinet Airmail No. 310.'
+                        : materi === 'PARADE_SEMAPHORE'
+                        ? '8 Orang/Basis (pengirim min. 3 regu/sangga) • Musik Panitia 4 Menit (Etika, Kreativitas, Keindahan, Ketepatan, Kesulitan & Kekompakan Kostum).'
+                        : materi === 'FASHION_SHOW'
+                        ? '2 Orang/Basis • Kreasi Busana Daur Ulang Tema Pahlawan Pendidikan (Penyisihan TikTok @kiranicrew_ & Grand Final Live 3 Basis Terbaik).'
                         : materi === 'MORSE'
-                        ? `1 Orang/Regu • Audio 10 Kata Acak (${jenjang === 'SD' ? '8 WPM' : jenjang === 'SMP' ? '12 WPM' : '15 WPM'}).`
+                        ? `2 Orang/Regu • Video Proyektor 10 Huruf Acak (Kecepatan ${jenjang === 'SD' ? '0,7s' : jenjang === 'SMP' ? '0,5s' : '0,3s'} • Salin 1 Menit).`
                         : materi === 'SEMAPHORE'
-                        ? '1 Orang/Regu • Visual Proyektor 10 Kata Acak (2 Menit).'
-                        : 'Masukkan akumulasi nilai akhir sesuai Juklak AGP SMKN 1 Soreang.'}
+                        ? `2 Orang/Regu • Video Proyektor 10 Huruf Acak (Kecepatan ${jenjang === 'SD' ? '0,7s' : jenjang === 'SMP' ? '0,5s' : '0,3s'} • Salin 1 Menit).`
+                        : 'Masukkan akumulasi nilai akhir sesuai Juklak AGP IV 2027 SMKN 1 Soreang.'}
                     </p>
                   </div>
 

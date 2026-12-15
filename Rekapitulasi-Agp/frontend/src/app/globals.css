@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -30,38 +29,44 @@
 
     /* Official AGP IV 2027 Brand Tokens */
     --agp-navy:            #0B1930;
+    --agp-navy-deep:       #071121;
+    --agp-navy-surface:    #112340;
+    --agp-navy-border:     #1E3A63;
+    --agp-paper:           #F6F7FA;
+    --agp-ink-dark:        #0B1930;
+    --agp-ink-muted:       #475569;
     --agp-green:           #09540C;
     --agp-red:             #D61A13;
     --agp-amber:           #E89B00;
     --agp-white:           #FFFFFF;
 
-    /* Surface Hierarchy (Levels 0-4) */
+    /* Surface Hierarchy */
     --surface-canvas:      #0B1930;
     --surface-card:        #112340;
     --surface-recessed:    #071121;
     --surface-badge:       #162E52;
     --surface-accent-tint: #1B365D;
 
-    /* Typography — Font Families */
-    --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-geistmono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    /* Typography — Poppins Primary (Brand Guidelines Page 9) */
+    --font-inter: var(--font-sans), 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-geistmono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     /* Named Radii */
-    --radius-cards:      16px;
-    --radius-largecards: 20px;
+    --radius-cards:      12px;
+    --radius-largecards: 16px;
     --radius-pills:      9999px;
     --radius-badges:     6px;
     --radius-inputs:     8px;
     --radius-buttons:    8px;
 
-    /* Signature "Keyboard Key" Shadows (Navy & Amber Accent) */
-    --shadow-subtle:   rgba(0, 0, 0, 0.45) 0px 1.5px 0.5px 2.5px, rgb(7, 17, 33) 0px 0px 0.5px 1px, rgba(0, 0, 0, 0.25) 0px 2px 1px 1px inset, rgba(232, 155, 0, 0.16) 0px 1px 1px 1px inset;
-    --shadow-subtle-2: rgb(30, 58, 99) 0px 0px 0px 1px, rgb(17, 35, 64) 0px 0px 0px 1px inset;
-    --shadow-subtle-3: rgba(232, 155, 0, 0.08) 0px 1px 0px 0px inset, rgba(37, 72, 122, 0.65) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px -1px 0px 0px inset;
-    --shadow-subtle-4: rgba(0, 0, 0, 0.08) 0px 7px 3px 0px, rgba(0, 0, 0, 0.35) 0px 4px 4px 0px;
-    --shadow-xl:       rgba(0, 0, 0, 0.5) 0px 4px 40px 8px, rgba(37, 72, 122, 0.65) 0px 0px 0px 0.5px, rgba(232, 155, 0, 0.22) 0px 0.5px 0px 0px inset;
+    /* Structural Elevation Tokens */
+    --shadow-subtle:   rgba(0, 0, 0, 0.35) 0px 2px 6px 0px;
+    --shadow-subtle-2: rgb(30, 58, 99) 0px 0px 0px 1px;
+    --shadow-subtle-3: rgba(37, 72, 122, 0.65) 0px 0px 0px 1px, rgba(0, 0, 0, 0.25) 0px 4px 12px 0px;
+    --shadow-subtle-4: rgba(0, 0, 0, 0.28) 0px 6px 16px 0px;
+    --shadow-xl:       rgba(0, 0, 0, 0.45) 0px 16px 40px 0px;
 
-    /* Landing & Root Semantic Mappings */
+    /* Root Semantic Mappings */
     --background:    #0B1930;
     --foreground:    #FFFFFF;
     --surface:       #112340;
@@ -77,29 +82,27 @@
 body {
   background: var(--surface-canvas);
   color: var(--color-pure-white);
-  font-family: var(--font-inter);
+  font-family: var(--font-sans), 'Poppins', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* ====================================
- * KEYBOARD KEY CARD & SURFACE CLASSES
+ * ADMIN SURFACE & PANEL CLASSES
  * ==================================== */
 .key-card {
   background: var(--surface-card);
   border-radius: var(--radius-cards);
   box-shadow: var(--shadow-subtle-3);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .key-card-hover:hover {
-  box-shadow: rgba(232, 155, 0, 0.18) 0px 1px 0px 0px inset, rgba(232, 155, 0, 0.45) 0px 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px -1px 0px 0px inset;
+  box-shadow: rgba(232, 155, 0, 0.45) 0px 0px 0px 1px, rgba(0, 0, 0, 0.35) 0px 6px 16px 0px;
 }
 
 .glass-nav-pill {
-  background: rgba(17, 35, 64, 0.88);
-  backdrop-filter: blur(48px);
-  -webkit-backdrop-filter: blur(48px);
+  background: #112340;
   border: 1px solid #1E3A63;
 }
 
@@ -117,7 +120,7 @@ body {
 
 /* Table Row Hover */
 tr.hover-kirani-row {
-  transition: all 0.15s ease-in-out;
+  transition: background-color 0.15s ease-in-out;
 }
 
 tr.hover-kirani-row:hover {
@@ -125,7 +128,7 @@ tr.hover-kirani-row:hover {
 }
 
 /* ====================================
- * CUSTOM SCROLLBAR (Deep Navy & Amber)
+ * CUSTOM SCROLLBAR
  * ==================================== */
 ::-webkit-scrollbar {
   width: 6px;
@@ -143,22 +146,20 @@ tr.hover-kirani-row:hover {
 }
 
 /* ====================================
- * HERO ATMOSPHERIC BACKDROP (Navy, Amber & Crimson Glow)
- * ==================================== */
-.bg-raycast-hero {
-  background:
-    radial-gradient(ellipse 58% 48% at 50% 24%, rgba(22, 46, 82, 0.72) 0%, rgba(11, 25, 48, 0.35) 55%, transparent 80%),
-    radial-gradient(ellipse 35% 28% at 65% 28%, rgba(232, 155, 0, 0.16) 0%, transparent 70%),
-    radial-gradient(ellipse 30% 24% at 25% 32%, rgba(214, 26, 19, 0.10) 0%, transparent 70%),
-    #0B1930;
-}
-
-/* ====================================
- * ACCESSIBILITY & FOCUS VISIBLE (WCAG 2.1 AA)
+ * ACCESSIBILITY & REDUCED MOTION (WCAG 2.1 AA)
  * ==================================== */
 *:focus-visible {
   outline: 2px solid #E89B00 !important;
   outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .skip-to-content {

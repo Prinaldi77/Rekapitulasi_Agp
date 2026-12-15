@@ -1,7 +1,7 @@
-export const JUKLAK_PDF_URL = '/Juklak_AGP_III_SMKN1_Soreang.pdf';
-export const JUKLAK_DOWNLOAD_NAME = 'Juklak_Resmi_AGP_SMKN1_Soreang.pdf';
+export const JUKLAK_PDF_URL = '/Juklak_AGP_IV_SMKN1_Soreang.pdf';
+export const JUKLAK_DOWNLOAD_NAME = 'Juklak_Resmi_AGP_IV_2027_SMKN1_Soreang.pdf';
 
-export type ShowcaseCategory = 'ALL' | 'PERIODE_1' | 'PERIODE_2' | 'PERIODE_3' | 'PERIODE_4';
+export type ShowcaseCategory = 'ALL' | 'PERIODE_1' | 'PERIODE_2' | 'PERIODE_3';
 
 export interface HeroStat {
   label: string;
@@ -78,17 +78,6 @@ export interface ContactPerson {
   role: string;
 }
 
-// ==========================================
-// DATA COLLECTIONS
-// ==========================================
-
-export const HERO_STATS: HeroStat[] = [
-  { label: 'KUOTA MAKSIMAL', value: '50 Basis', desc: 'Penggalang & Penegak' },
-  { label: 'PIALA KEJUARAAN', value: '106 Piala', desc: 'Bergilir & Tetap' },
-  { label: 'PASUKAN LKBB', value: '16 Orang', desc: 'Termasuk Danton' },
-  { label: 'ANGGOTA REGU', value: '8 Orang', desc: 'Putra / Putri / Campuran' },
-];
-
 export interface CompetitionPeriodItem {
   period: string;
   code: string;
@@ -99,38 +88,44 @@ export interface CompetitionPeriodItem {
   highlight?: boolean;
 }
 
+// ==========================================
+// DATA COLLECTIONS (JUKLAK RESMI AGP IV 2027)
+// ==========================================
+
+export const HERO_STATS: HeroStat[] = [
+  { label: 'KUOTA MAKSIMAL', value: '70 Basis', desc: 'Min. 2 Regu/Sangga per Basis' },
+  { label: 'TOTAL KEJUARAAN', value: '329 Piala', desc: '25 Piala Umum & 304 Piala Tetap' },
+  { label: 'PASUKAN LKBB', value: '16 Orang', desc: 'Per Basis Termasuk Danton' },
+  { label: 'ANGGOTA REGU', value: '8 Orang', desc: '4 Bank Soal • 2 Sem • 2 Morse' },
+];
+
 export const COMPETITION_PERIODS: CompetitionPeriodItem[] = [
   {
     period: 'PERIODE I',
-    code: 'ADMINISTRASI',
-    title: 'Keabsahan Kontingen & Bumbung Kemanusiaan',
-    scope: 'Tujuh berkas administrasi lengkap (Formulir, Kwitansi, KTA Pramuka, BPJS/Asuransi, Surat Mandat Sekolah, Surat Izin Orang Tua, dan Bumbung Kemanusiaan) dalam amplop kabinet Airmail No. 310.',
-    weight: 'Bobot Maksimal 100 Poin',
-    arena: 'Sekretariat Pendaftaran SMKN 1 Soreang',
+    code: 'PRA-LOMBA & DARING',
+    title: 'Daftar Ulang, Foto Kreasi & Video Fashion Show',
+    scope:
+      'Daftar ulang ke-1 (27 Maret 2027) pengumpulan 7 berkas wajib dalam amplop kabinet Airmail No. 310, daftar ulang ke-2 (03–04 April 2027), serta seleksi daring Foto Kreasi IG @kiranicrew_official dan Video Fashion Show Daur Ulang TikTok @kiranicrew_ bertema Pahlawan Pendidikan.',
+    weight: 'Syarat Wajib & Seleksi 3 Finalis/Golongan',
+    arena: 'Sekretariat, Instagram & TikTok Resmi',
   },
   {
     period: 'PERIODE II',
     code: 'MATERI PRAMUKA',
-    title: 'Wawasan & Keterampilan Taktis Regu',
-    scope: 'Bank Soal 100 PG (PK, PU, PA, BIK dan Sandi estafet 5 orang), Semaphore & Morse audio visual (10 kata acak), serta Mini Pionering bendera 8 sumpit.',
-    weight: 'Akumulasi Skor Nilai Materi Regu',
-    arena: 'Ruang Kelas & Lapangan Terbuka',
+    title: 'Upacara Pembukaan, Bank Soal, Semaphore & Morse',
+    scope:
+      'Bank Soal 100 PG via Google Form menggunakan 1 ponsel per regu (estafet 4 orang selama 10 menit: 2+2+3+3 menit), serta Semaphore (2 orang/regu) dan Morse (2 orang/regu) 10 huruf acak melalui proyektor (SD 0,7 detik • SMP 0,5 detik • SMA 0,3 detik).',
+    weight: 'Akumulasi Skor Materi Regu PA & PI',
+    arena: 'Lapangan Upacara & Ruang Kelas SMKN 1 Soreang',
   },
   {
     period: 'PERIODE III',
-    code: 'KREATIVITAS',
-    title: 'Fashion Show Daur Ulang Barang Bekas',
-    scope: 'Kreativitas busana daur ulang berbahan kain perca, karung goni, koran, dan plastik dengan aksi panggung dan blocking pose (2 perwakilan per basis).',
-    weight: 'Penilaian Estetika, Kostum & Blocking',
-    arena: 'Panggung Utama AGP',
-  },
-  {
-    period: 'PERIODE IV',
-    code: 'LKBB UTAMA',
-    title: 'PBB Dasar, Variasi Formasi & Danton',
-    scope: 'Standar resmi PERPANG TNI Nomor 58 Tahun 2018 per basis (16 orang termasuk Danton) pada kavling lapangan 20 x 12 meter dengan batas waktu tampil 8 menit.',
+    code: 'ARENA UTAMA & FINAL',
+    title: 'LKBB, Parade Semaphore & Grand Final Fashion Show',
+    scope:
+      'LKBB Perpang TNI No. 58/2018 per basis (16 orang termasuk Danton, lapangan 20 x 12 m, durasi 8 menit), Parade Semaphore musik 4 menit (8 orang bagi basis pengirim minimal 3 regu/sangga), serta panggung langsung Grand Final 3 basis terbaik Fashion Show tiap golongan.',
     weight: '70% PBB Dasar • 20% Variasi • 10% Danton',
-    arena: 'Lapangan Utama Arena AGP (Kavling 20 x 12 m)',
+    arena: 'Lapangan Utama 20 x 12 m & Panggung Utama',
     highlight: true,
   },
 ];
@@ -140,7 +135,7 @@ export const PORTAL_CARDS: PortalAccessCard[] = [
     id: 'portal-1',
     code: 'PORTAL 01',
     title: 'Urutan Tampil Arena',
-    subtitle: 'Pantau antrean kavling 20x12 m secara langsung',
+    subtitle: 'Pantau antrean kavling 20 x 12 m secara langsung',
     badge: 'SEDANG TAMPIL',
     href: '/schedule',
     imageUrl: '/images/landing/card-lkbb.jpg',
@@ -151,7 +146,7 @@ export const PORTAL_CARDS: PortalAccessCard[] = [
     code: 'PORTAL 02',
     title: 'Direktori Barak',
     subtitle: 'Pencarian lokasi ruang transit SMKN 1 Soreang',
-    badge: 'KUOTA 50 BASIS',
+    badge: 'KUOTA 70 BASIS',
     href: '/barack',
     imageUrl: '/images/landing/card-pionering.jpg',
     actionLabel: 'Cari Ruang Barak',
@@ -160,7 +155,7 @@ export const PORTAL_CARDS: PortalAccessCard[] = [
     id: 'portal-3',
     code: 'PORTAL 03',
     title: 'Klasemen & Nilai',
-    subtitle: 'Transparansi rekapitulasi nilai akhir dan pengumuman juara',
+    subtitle: 'Transparansi rekapitulasi nilai juri dan pengumuman 329 piala',
     badge: 'NILAI RESMI',
     href: '/live-score',
     imageUrl: '/images/landing/card-trophy.jpg',
@@ -170,8 +165,8 @@ export const PORTAL_CARDS: PortalAccessCard[] = [
     id: 'portal-4',
     code: 'JUKLAK RESMI',
     title: 'Unduh Juklak PDF',
-    subtitle: 'Petunjuk pelaksanaan dan formulir pendaftaran resmi',
-    badge: 'PDF 12 HALAMAN',
+    subtitle: 'Petunjuk pelaksanaan resmi AGP IV 2027 dan formulir pendaftaran',
+    badge: 'PDF 18 HALAMAN',
     href: JUKLAK_PDF_URL,
     imageUrl: '/images/landing/card-sandi.jpg',
     isDownload: true,
@@ -182,87 +177,87 @@ export const PORTAL_CARDS: PortalAccessCard[] = [
 export const SHOWCASE_ITEMS: ShowcaseCardItem[] = [
   {
     id: 'sc-01',
-    code: 'P-IV / 01',
-    category: 'PERIODE_4',
-    categoryLabel: 'Periode IV • Utama',
+    code: 'P-III / 01',
+    category: 'PERIODE_3',
+    categoryLabel: 'Periode III • Utama',
     title: 'LKBB (PBB Dasar, Variasi Formasi & Danton)',
     subtitle: 'Acuan PERPANG TNI Nomor 58 Tahun 2018 • Dewan Juri TNI, Polisi & Satlak PBB',
     weightLabel: '70% PBB • 20% Variasi • 10% Danton',
     arenaLabel: 'Lapangan Utama 20 x 12 m',
     description:
-      'Dilaksanakan per basis (16 orang termasuk Danton; Putra, Putri, atau Campuran) dengan durasi 8 menit. PBB Dasar dilaksanakan tanpa membawa tongkat dan seluruh aba-aba wajib dihafal secara berurutan.',
+      'Dilaksanakan per basis (16 orang termasuk Danton; Putra, Putri, atau Campuran) dengan batas durasi 8 menit. PBB Dasar dilaksanakan tanpa tongkat dan seluruh aba-aba wajib dihafal secara berurutan.',
     tags: ['16 Orang/Basis', 'Durasi 8 Menit', 'PERPANG TNI No. 58/2018'],
     imageUrl: '/images/landing/card-lkbb.jpg',
     highlight: true,
   },
   {
     id: 'sc-02',
-    code: 'P-II / 02',
-    category: 'PERIODE_2',
-    categoryLabel: 'Periode II • Konstruksi',
-    title: 'Mini Pionering "Bendera"',
-    subtitle: 'Kerapihan, Ketepatan Simpul & Ikatan, Kekuatan serta Kecepatan',
-    weightLabel: '1 Orang/Regu • 10 Menit',
-    arenaLabel: 'Arena Lapangan Terbuka',
+    code: 'P-III / 02',
+    category: 'PERIODE_3',
+    categoryLabel: 'Periode III • Atraksi Basis',
+    title: 'Parade Semaphore',
+    subtitle: 'Etika, Kreativitas, Keindahan, Ketepatan, Kesulitan & Kekompakan Kostum',
+    weightLabel: '8 Orang/Basis • Musik 4 Menit',
+    arenaLabel: 'Arena Utama (Bersamaan LKBB)',
     description:
-      'Peserta membawa 8 batang sumpit, benang kasur, dan bendera kecil identitas regu/sangga & basis. Penyelesaian menit 3–4 mendapat Stiker Hijau, menit 5–6 Stiker Kuning, dan menit 7–8 Stiker Merah.',
-    tags: ['8 Batang Sumpit', 'Stiker Waktu 3-4 Menit', 'Simpul & Kekuatan'],
+      'Diikuti oleh basis yang mengirimkan minimal 3 regu/sangga (diwakili 8 orang putra, putri, atau campuran). Musik disediakan oleh panitia berdurasi 4 menit dengan seragam Pramuka dan aksesori tambahan.',
+    tags: ['Min. 3 Regu/Basis', '8 Orang/Basis', 'Musik 4 Menit'],
     imageUrl: '/images/landing/card-pionering.jpg',
   },
   {
     id: 'sc-03',
     code: 'P-II / 03',
     category: 'PERIODE_2',
-    categoryLabel: 'Periode II • Isyarat',
+    categoryLabel: 'Periode II • Isyarat Proyektor',
     title: 'Semaphore & Morse (Putra / Putri)',
-    subtitle: '1 Kalimat Acak (10 Kata) • Penilaian Per Kata • Huruf Kapital',
-    weightLabel: '1 Orang/Regu per Lomba',
+    subtitle: '10 Huruf Acak via Video Proyektor • 1x Pengulangan • Waktu Salin 1 Menit',
+    weightLabel: '2 Orang/Regu per Lomba',
     arenaLabel: 'Ruang Kelas SMKN 1 Soreang',
     description:
-      'Semaphore disajikan melalui video proyektor (waktu salin 2 menit). Morse disajikan melalui audio (SD/MI 8 WPM, SMP/MTs 12 WPM, SMA/SMK 15 WPM; waktu salin 3 menit) dengan 1x pengulangan soal.',
-    tags: ['Semaphore Proyektor 2 Menit', 'Morse 8/12/15 WPM', '10 Kata Acak'],
+      'Masing-masing diwakili 2 orang per regu/sangga. Soal disajikan berupa video proyektor 10 huruf acak dengan kecepatan SD/MI 0,7 detik, SMP/MTs 0,5 detik, dan SMA/SMK/MA 0,3 detik.',
+    tags: ['SD 0,7s • SMP 0,5s • SMA 0,3s', '10 Huruf Acak', '2 Orang/Regu'],
     imageUrl: '/images/landing/card-sandi.jpg',
   },
   {
     id: 'sc-04',
     code: 'P-II / 04',
     category: 'PERIODE_2',
-    categoryLabel: 'Periode II • Wawasan Akademik',
-    title: 'Bank Soal (PK, PU, PA, BIK, Sandi-Sandi)',
-    subtitle: '100 Soal Pilihan Ganda via Google Form • Estafet 5 Orang/Regu',
-    weightLabel: '5 Orang/Regu • 15 Menit',
+    categoryLabel: 'Periode II • Wawasan Pramuka',
+    title: 'Bank Soal Google Form (100 Soal PG)',
+    subtitle: 'Estafet 4 Orang/Regu • Total 10 Menit (2 + 2 + 3 + 3 Menit)',
+    weightLabel: '4 Orang/Regu • 10 Menit',
     arenaLabel: 'Lapangan Upacara',
     description:
-      'Dilaksanakan langsung setelah upacara pembukaan menggunakan 1 smartphone per regu. Setiap peserta dari 5 perwakilan mendapat giliran waktu 3 menit secara estafet (total 15 menit).',
-    tags: ['100 Soal PG', 'Estafet 3 Menit x 5 Orang', 'Google Form'],
+      'Dilaksanakan setelah upacara pembukaan menggunakan 1 unit ponsel per regu. Orang ke-1 dan ke-2 mengerjakan masing-masing 2 menit, dilanjutkan orang ke-3 dan ke-4 masing-masing 3 menit.',
+    tags: ['100 Soal PG', '4 Orang (10 Menit)', '1 Unit HP Google Form'],
     imageUrl: '/images/landing/card-knowledge.jpg',
   },
   {
     id: 'sc-05',
-    code: 'P-III / 05',
+    code: 'P-I & III / 05',
     category: 'PERIODE_3',
-    categoryLabel: 'Periode III • Kreativitas',
-    title: 'Fashion Show Kreasi Barang Bekas',
-    subtitle: 'Kreativitas Kostum Daur Ulang, Aksi Panggung & Blocking Pose',
-    weightLabel: '2 Orang/Basis (PA/PI/Campuran)',
-    arenaLabel: 'Panggung Utama AGP',
+    categoryLabel: 'Periode I & III • Kreativitas Busana',
+    title: 'Fashion Show Kreasi Daur Ulang',
+    subtitle: 'Penyisihan Video TikTok @kiranicrew_ & Grand Final Live 3 Basis Terbaik',
+    weightLabel: '2 Orang/Basis • Tema Pahlawan Pendidikan',
+    arenaLabel: 'TikTok & Panggung Utama AGP',
     description:
-      'Menggunakan kostum unik berbahan dasar daur ulang (kain perca, karung, koran, kantong plastik, dll). Urutan tampil beriringan dengan nomor urut peserta LKBB dari jenjang SD/MI, SMP/MTs, hingga SMA/SMK/MA.',
-    tags: ['Kostum Daur Ulang', 'Aksi Panggung', 'Blocking Pose'],
+      'Busana bahan daur ulang bertema Pahlawan Pendidikan (Ki Hajar Dewantara & R.A. Kartini). Tiga basis terbaik tiap golongan diumumkan 01 April 2027 untuk tampil langsung di panggung Grand Final Periode III.',
+    tags: ['TikTok @kiranicrew_', 'Top 3 Grand Final Live', 'Busana Daur Ulang'],
     imageUrl: '/images/landing/card-trophy.jpg',
   },
   {
     id: 'sc-06',
-    code: 'P-I & IV / 06',
+    code: 'P-I / 06',
     category: 'PERIODE_1',
-    categoryLabel: 'Periode I & IV • Administrasi & Barak',
-    title: 'Administrasi Regu, Foto Kreasi & Kebersihan Barak',
-    subtitle: '7 Komponen Berkas Airmail 310, Foto IG @kiranicrew_official & Evaluasi Barak',
-    weightLabel: 'Administrasi 100 Poin • Kebersihan 100 Poin',
-    arenaLabel: 'Sekretariat & Ruang Barak',
+    categoryLabel: 'Periode I • Administrasi & Karya Foto',
+    title: 'Administrasi Airmail 310 & Foto Kreasi IG',
+    subtitle: '7 Berkas Wajib Keikutsertaan & Foto IG @kiranicrew_official',
+    weightLabel: 'Batas Kirim 27 Maret 2027 (18.00 WIB)',
+    arenaLabel: 'Sekretariat & Instagram Resmi',
     description:
-      'Penilaian kelengkapan berkas administrasi dalam amplop kabinet Airmail No. 310, lomba Foto Ekspresi Pramuka di akun Instagram @kiranicrew_official, serta inspeksi kebersihan barak secara berkala.',
-    tags: ['Amplop Airmail 310', 'Instagram @kiranicrew_official', 'Inspeksi Barak 2 Tahap'],
+      'Pengumpulan 7 berkas wajib di amplop kabinet Airmail No. 310 (27 Maret 2027, 10.00–14.00 WIB) serta lomba Foto Kreasi bertema Pahlawan Pendidikan (kategori juara Likes Terbanyak & Penilaian Juri).',
+    tags: ['Amplop Airmail 310', 'IG @kiranicrew_official', 'Tema Pahlawan Pendidikan'],
     imageUrl: '/images/landing/card-pionering.jpg',
   },
 ];
@@ -282,7 +277,7 @@ export const ABA_ABA_SD_GROUPS: AbaAbaGroup[] = [
       '4. Parade Periksa Kerapihan',
       '5. Berhitung',
       '6. Hormat',
-      '7. ½ Lengan Lencang Kanan',
+      '7. 1/2 Lengan Lencang Kanan',
       '8. Lencang Kanan',
       '9. Hadap Serong Kanan',
       '10. Hadap Serong Kiri',
@@ -295,89 +290,75 @@ export const ABA_ABA_SD_GROUPS: AbaAbaGroup[] = [
   {
     groupCode: 'C',
     groupTitle: 'Gerakan Berpindah Tempat',
-    items: [
-      '15. 4 Langkah ke Belakang',
-      '16. 3 Langkah ke Depan',
-      '17. 4 Langkah ke Kiri',
-      '18. 3 Langkah ke Kanan',
-    ],
+    items: ['15. 4 Langkah ke Belakang', '16. 3 Langkah ke Depan'],
   },
   {
     groupCode: 'D',
     groupTitle: 'Gerakan Diam ke Berjalan',
-    items: ['19. Langkah Perlahan', '20. Langkah Biasa', '21. Langkah Lari'],
+    items: ['17. Langkah Perlahan', '18. Langkah Biasa', '19. Langkah Lari'],
   },
   {
     groupCode: 'E',
     groupTitle: 'Gerakan Berjalan ke Berjalan',
     items: [
-      '22. Tiap-tiap Banjar 2x Belok Kanan',
-      '23. Langkah Tegap',
-      '24. Hormat Kanan',
-      '25. Tiap-tiap Banjar 2x Belok Kiri',
-      '26. Hadap Kanan Henti',
+      '20. Tiap-Tiap Banjar 2x Belok Kanan',
+      '21. Langkah Tegap',
+      '22. Hormat Kanan',
+      '23. Tiap-Tiap Banjar 2x Belok Kiri',
+      '24. Hadap Kanan Henti',
     ],
   },
   {
     groupCode: 'F & G',
     groupTitle: 'Variasi / Formasi & Gerakan Bubar',
-    items: ['F. Variasi / Formasi Pasukan', '27. Bubar'],
+    items: ['F. Variasi / Formasi', '25. Bubar'],
   },
 ];
 
 export const ABA_ABA_SMP_SMA_GROUPS: AbaAbaGroup[] = [
   {
     groupCode: 'A',
-    groupTitle: 'Gerakan Berkumpul',
-    items: ['1. Bersaf Kumpul'],
+    groupTitle: 'Gerakan Berjalan ke Berjalan (Berurutan)',
+    items: [
+      '1. Langkah Biasa',
+      '2. Ganti Langkah',
+      '3. 2x Belok Kanan (SMP/MTs) / 2x Belok Kiri (SMA/SMK/MA)',
+      '4. Lari Maju',
+      '5. Tiap-Tiap Banjar 2x Belok Kanan',
+      '6. Hormat Kiri',
+      '7. Langkah Perlahan',
+      '8. Melintang Kanan/Kiri',
+      '9. Haluan Kanan/Kiri',
+    ],
   },
   {
     groupCode: 'B',
+    groupTitle: 'Gerakan Berpindah Tempat',
+    items: ['10. 3 Langkah ke Depan', '11. 4 Langkah ke Belakang'],
+  },
+  {
+    groupCode: 'C',
     groupTitle: 'Gerakan Di Tempat',
     items: [
-      '2. Sikap Sempurna',
-      '3. Istirahat di Tempat',
-      '4. Berhitung',
-      '5. Hormat',
-      '6. ½ Lengan Lencang Kanan',
-      '7. Lencang Kiri',
-      '8. Hadap Serong Kanan',
-      '9. Parade Periksa Kerapihan',
-      '10. Hadap Serong Kiri',
-      '11. Balik Kanan',
-      '12. Hadap Kanan',
-      '13. Lencang Depan',
-      '14. Jalan di Tempat',
+      '12. Istirahat di Tempat',
+      '13. Sikap Sempurna',
+      '14. Hormat',
+      '15. Setengah Lencang Kanan/Kiri',
+      '16. Hadap Kanan',
+      '17. Lencang Depan',
+      '18. Berhitung',
+      '19. Hadap Kiri',
+      '20. Hadap Serong Kanan',
+      '21. Periksa Kerapihan',
+      '22. Hadap Serong Kiri',
+      '23. Balik Kanan',
+      '24. Jalan di Tempat',
     ],
   },
   {
-    groupCode: 'H',
-    groupTitle: 'Gerakan Berpindah Tempat',
-    items: ['15. 4 Langkah ke Belakang', '16. 3 Langkah ke Depan'],
-  },
-  {
-    groupCode: 'I',
-    groupTitle: 'Gerakan Diam ke Berjalan',
-    items: ['17. Langkah Perlahan', '18. Langkah Biasa', '19. Langkah Tegap'],
-  },
-  {
-    groupCode: 'J',
-    groupTitle: 'Gerakan Berjalan ke Berjalan',
-    items: [
-      '20. Langkah Lari',
-      '21. Langkah Biasa',
-      '22. Belok Kanan',
-      '23. Tiap-tiap Banjar 2x Belok Kanan',
-      '24. Belok Kiri',
-      '25. Hormat Kanan',
-      '26. Melintang Kiri/Kanan',
-      '27. Haluan Kanan/Kiri',
-    ],
-  },
-  {
-    groupCode: 'K & L',
+    groupCode: 'D & E',
     groupTitle: 'Variasi / Formasi & Gerakan Bubar',
-    items: ['K. Variasi / Formasi Pasukan', '28. Bubar'],
+    items: ['D. Variasi / Formasi', '25. Bubar'],
   },
 ];
 
@@ -394,17 +375,17 @@ export const LKBB_PENALTIES: LkbbPenalty[] = [
   },
   {
     code: 'PENALTI 03',
-    rule: 'Melebihi batas waktu tampil (lebih dari 8 menit, berlaku akumulasi kelipatan)',
+    rule: 'Melebihi batas waktu tampil (lebih dari 8 menit, berlaku untuk kelipatan)',
     deduction: '-5 Poin / 10 Detik',
   },
   {
     code: 'PENALTI 04',
-    rule: 'Melewati atau menginjak garis batas kavling lapangan perlombaan (20 x 12 meter)',
+    rule: 'Melewati atau menginjak garis lapangan perlombaan (20 x 12 meter)',
     deduction: '-5 Poin / Orang',
   },
   {
     code: 'PENALTI 05',
-    rule: 'Pembina atau pihak pendukung memberi instruksi / aba-aba kepada peserta saat tampil',
+    rule: 'Pembina atau pihak lain memberi tahu aba-aba kepada pesertanya saat tampil',
     deduction: '-50 Poin',
   },
 ];
@@ -412,60 +393,59 @@ export const LKBB_PENALTIES: LkbbPenalty[] = [
 export const TIMELINE_DATA: TimelineItem[] = [
   {
     step: '01',
-    date: 'Gelombang Pendaftaran AGP IV 2027',
-    title: 'Pendaftaran Basis & Lomba Foto Kreasi IG',
+    date: 's.d. 20 Maret 2027 (10.00–16.00 WIB)',
+    title: 'Pendaftaran Kontingen (Kuota 70 Basis)',
     description:
-      'Pendaftaran di Sekretariat SMKN 1 Soreang (Senin–Sabtu 10.00–16.00 WIB, kuota 50 Basis, Rp 350.000/Regu via BJB 0025448987100 a.n. Santika Yunita). Unggah foto IG @kiranicrew_official sesuai jadwal resmi Juklak.',
-    status: 'Periode Awal',
+      'Pendaftaran Senin s.d. Sabtu di Sekretariat SMKN 1 Soreang (Minggu tutup). Biaya Rp 400.000/Regu via Bank Mandiri 1310025740954 a.n. Muhammad Redittia (minimal 2 Regu/Sangga tiap Basis).',
+    status: 'Pendaftaran',
   },
   {
     step: '02',
-    date: 'Pra-Pelaksanaan AGP IV 2027 (08.00–12.00 WIB)',
+    date: 'Sabtu, 20 Maret 2027 (08.00–12.00 WIB)',
     title: 'Jumpa Teknik (Technical Meeting)',
     description:
-      'Dilaksanakan di Kampus SMK Negeri 1 Soreang. Masing-masing Basis wajib diwakili oleh 1 orang Pembina dan 1 orang Peserta lomba.',
+      'Dilaksanakan di Kampus SMK Negeri 1 Soreang. Setiap Basis wajib diwakili oleh 1 orang Pembina dan 1 orang Peserta AGP-IV.',
     status: 'Jumpa Teknik',
   },
   {
     step: '03',
-    date: 'Tahap Daftar Ulang (09.00–15.00 WIB)',
-    title: 'Periode I: Daftar Ulang Ke-1 & Penilaian Administrasi',
+    date: '27 Maret – 01 April 2027',
+    title: 'Periode I: Daftar Ulang Ke-1 & Seleksi Daring',
     description:
-      'Pengumpulan amplop kabinet Airmail No. 310 berisi 7 komponen administrasi lengkap (Formulir, Kwitansi, KTA, BPJS, Surat Mandat, Izin Orang Tua, Bumbung Kemanusiaan dengan total bobot 100 poin).',
+      'Daftar ulang ke-1 berkas Airmail No. 310 (27 Maret, 10.00–14.00 WIB), batas kirim Foto IG & Video Fashion Show TikTok (27 Maret, 18.00 WIB), unggah karya (29–31 Maret), dan pengumuman Finalis Fashion Show (01 April).',
     status: 'Periode I',
   },
   {
     step: '04',
-    date: 'Hari Utama AGP IV 2027 (06.00 WIB – Selesai)',
-    title: 'Hari Utama: Pelaksanaan Periode II, III, & IV',
+    date: '03 & 04 April 2027 (07.00 WIB – Selesai)',
+    title: 'Hari Utama Pelaksanaan AGP IV 2027',
     description:
-      'Daftar ulang regu lengkap (06.00–06.45 WIB), Upacara Pembukaan, Bank Soal, Semaphore, Morse, Mini Pionering, LKBB Utama, Fashion Show Daur Ulang, dan Upacara Penutupan / Pengumuman 106 Piala.',
+      'Sabtu 03 April 2027 untuk SMP/MTs & SMA/SMK/MA, Minggu 04 April 2027 untuk SD/MI (Daftar Ulang Ke-2 pukul 05.30–07.00 WIB). Meliputi Periode II, Periode III, dan pengumuman 329 piala kejuaraan.',
     status: 'Hari Utama',
   },
 ];
 
 export const FAQ_DATA: FaqItem[] = [
   {
-    q: 'Berapa jumlah anggota setiap Regu/Sangga dan Pasukan LKBB di AGP?',
-    a: 'Setiap Regu/Sangga terdiri dari 8 orang (tiap Basis mengirimkan minimal 2 Regu/Sangga). Khusus untuk mata lomba LKBB (PBB Dasar & Variasi) dilaksanakan Per Basis yang diwakili oleh 16 orang termasuk Danton (dapat terdiri dari Putra saja, Putri saja, atau Campuran).',
+    q: 'Berapa kuota basis, jumlah anggota Regu/Sangga, dan aturan pengiriman tiap Basis?',
+    a: 'Kuota pendaftaran dibatasi maksimal 70 Basis dan setiap Basis wajib mengirimkan minimal 2 Regu/Sangga (8 orang tiap Regu/Sangga). Untuk LKBB diwakili 16 orang per Basis termasuk Danton, sedangkan Parade Semaphore diikuti 8 orang per Basis khusus bagi Basis yang mengirimkan minimal 3 Regu/Sangga.',
   },
   {
-    q: 'Bagaimana rincian biaya pendaftaran dan nomor rekening resmi panitia?',
-    a: 'Biaya pendaftaran sebesar Rp 350.000,- (Tiga Ratus Lima Puluh Ribu Rupiah) tiap Regu/Sangga. Pembayaran dapat ditransfer melalui Bank BJB No. Rekening 0025448987100 a.n. Santika Yunita, atau tunai di Sekretariat Kampus SMK Negeri 1 Soreang (Jl. Nyalindung No. 1, Kec. Soreang, Kab. Bandung).',
+    q: 'Berapa biaya pendaftaran AGP IV 2027 dan ke mana rekening pembayarannya?',
+    a: 'Biaya pendaftaran sebesar Rp 400.000,- (Empat Ratus Ribu Rupiah) tiap Regu/Sangga. Pembayaran ditransfer melalui Bank Mandiri No. Rekening 1310025740954 a.n. Muhammad Redittia, atau langsung di Sekretariat Kampus SMKN 1 Soreang (Senin–Sabtu pukul 10.00–16.00 WIB s.d. 20 Maret 2027).',
   },
   {
-    q: 'Bagaimana pembagian bobot nilai Juara Umum LKBB dan aturan aba-aba PBB?',
-    a: 'Juara Umum LKBB merupakan gabungan dari 70% PBB Dasar, 20% Variasi Formasi, dan 10% Danton dengan acuan resmi PERPANG TNI Nomor 58 Tahun 2018 (Dewan Juri independen dari unsur TNI, Polisi, dan Satlak PBB). Seluruh aba-aba wajib dihafal dan diperagakan secara berurutan tanpa membaca naskah.',
+    q: 'Kapan jadwal pelaksanaan hari utama untuk SD/MI, SMP/MTs, dan SMA/SMK/MA?',
+    a: 'Pelaksanaan utama berlangsung dua hari pada 03 & 04 April 2027 mulai pukul 07.00 WIB s.d. selesai (keterlambatan hadir pukul 07.00 WIB dikenakan pengurangan -10 poin pada mata lomba yang tertinggal). Daftar Ulang Ke-2 dibuka pukul 05.30–07.00 WIB: Sabtu, 03 April 2027 untuk SMP/MTs & SMA/SMK/MA, serta Minggu, 04 April 2027 untuk SD/MI.',
   },
   {
-    q: 'Bagaimana mekanisme pengajuan protes dan siapa narahubung resmi panitia?',
-    a: 'Pengajuan protes hanya dilayani maksimal 3 jam setelah pengumuman hasil kejuaraan oleh Pembina yang menghadiri Jumpa Teknik dengan melampirkan Surat Pengajuan Protes resmi dan bukti otentik. Informasi lebih lanjut hubungi narahubung resmi Sangga Kerja.',
+    q: 'Bagaimana aturan Bank Soal, Semaphore/Morse, dan pengajuan protes resmi?',
+    a: 'Bank Soal (100 PG Google Form, 1 HP/regu) dikerjakan estafet 4 orang selama 10 menit (2+2+3+3 menit). Semaphore & Morse masing-masing 2 orang/regu menjawab 10 huruf acak via video proyektor (SD 0,7s, SMP 0,5s, SMA 0,3s; salin 1 menit). Protes hanya berlaku maksimal 3 jam setelah pengumuman juara oleh Pembina peserta Jumpa Teknik dengan Surat Pengajuan Protes dan bukti sah (tanpa bukti dikenakan biaya Rp 100.000,-).',
   },
 ];
 
 export const CONTACT_PERSONS: ContactPerson[] = [
-  { name: 'Kak Redittia', phone: '0821-1523-5323', role: 'Koordinator Acara' },
-  { name: 'Kak Bayu', phone: '0831-2860-3800', role: 'Sekretariat Pendaftaran' },
-  { name: 'Kak Naza', phone: '0812-2455-0525', role: 'Teknis Lapangan' },
+  { name: 'Rafi Arsy Renaisan', phone: '0821-1523-5323', role: 'Ketua Pelaksana AGP IV' },
+  { name: 'Muhammad Redittia', phone: '0831-2860-3800', role: 'Bendahara & Konfirmasi Transfer' },
+  { name: 'Fadhlan Dhafin Tsabitah', phone: '0812-2455-0525', role: 'Sekretaris Sangga Kerja' },
 ];
-

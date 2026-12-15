@@ -319,12 +319,12 @@ export default function AdminDashboard() {
             </h1>
             <p className="text-[#C8D6EA] text-xs sm:text-sm leading-relaxed">
               {userRole === 'SUPER_ADMIN'
-                ? 'Wewenang Sekretaris Utama untuk memvalidasi rekapitulasi nilai 106 piala, menerbitkan SK penetapan juara resmi, dan mengelola konfigurasi sistem.'
+                ? 'Wewenang Sekretaris Utama untuk memvalidasi rekapitulasi nilai 329 piala, menerbitkan SK penetapan juara resmi, dan mengelola konfigurasi sistem.'
                 : userRole === 'ADMIN'
-                  ? 'Mengelola data kontingen peserta (kuota 50 basis), jadwal giliran tampil arena (8 menit), serta alokasi ruangan barak SMKN 1 Soreang.'
+                  ? 'Mengelola data kontingen peserta (kuota 70 basis), jadwal giliran tampil arena (8 menit), serta alokasi ruangan barak SMKN 1 Soreang.'
                   : userRole === 'REVIEWER'
                     ? 'Akses peninjauan hanya-baca (read-only) untuk memverifikasi arsitektur RBAC, data peserta, jadwal arena, klasemen nilai, dan audit log tanpa mengubah data produksi.'
-                    : 'Ruang kerja Operator Entri Nilai untuk mencatat lembar nilai dewan juri Periode I–IV dan memantau klasemen.'}
+                    : 'Ruang kerja Operator Entri Nilai untuk mencatat lembar nilai dewan juri Periode I–III dan memantau klasemen.'}
             </p>
           </div>
         </div>
@@ -332,8 +332,8 @@ export default function AdminDashboard() {
         <div className="flex flex-col sm:items-end gap-3">
           <div className="flex items-center gap-2 self-start sm:self-end">
             <a
-              href="/Juklak_AGP_III_SMKN1_Soreang.pdf"
-              download="Juklak_Resmi_AGP_SMKN1_Soreang.pdf"
+              href="/Juklak_AGP_IV_SMKN1_Soreang.pdf"
+              download="Juklak_Resmi_AGP_IV_2027_SMKN1_Soreang.pdf"
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0B1930] border border-[#25487A] text-xs font-mono font-bold text-[#E89B00] hover:bg-[#162E52] hover:border-[#E89B00] transition-colors"
             >
               <FileText className="w-4 h-4" />

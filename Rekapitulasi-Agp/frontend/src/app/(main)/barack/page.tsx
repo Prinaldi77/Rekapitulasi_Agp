@@ -1,13 +1,23 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { DynamicBarackItem, SchoolLevel, getStoredBaracks } from '@/lib/dynamicStore';
 import { fetchBaracksFromApi } from '@/lib/api';
-import { Badge, EmptyState, Input, Skeleton } from '@/components/ui';
-import { Search, MapPin, Tent, Building2 } from 'lucide-react';
+import { Search, MapPin, Tent, Building2, X, ShieldCheck, ClipboardCheck, Clock } from 'lucide-react';
 
-const EASE_AWWWARDS: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const LEVEL_LABELS: Record<'ALL' | SchoolLevel, string> = {
+  ALL: 'Semua Jenjang',
+  SD: 'SD/MI',
+  SMP: 'SMP/MTs',
+  SMA: 'SMA/SMK/MA',
+};
+
+const LEVEL_BADGE_STYLE: Record<SchoolLevel, string> = {
+  SD: 'bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]',
+  SMP: 'bg-[#DCFCE7] text-[#09540C] border-[#BBF7D0]',
+  SMA: 'bg-[#E2E8F0] text-[#0B1930] border-[#CBD5E1]',
+};
 
 export default function PublicBarackPage() {
   const [barackList, setBarackList] = useState<DynamicBarackItem[]>([]);
@@ -15,6 +25,7 @@ export default function PublicBarackPage() {
   const [selectedJenjang, setSelectedJenjang] = useState<'ALL' | SchoolLevel>('ALL');
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const shouldReduceMotion = useReducedMotion();
 
   const loadBaracks = async () => {
     try {
@@ -49,224 +60,399 @@ export default function PublicBarackPage() {
     return () => clearInterval(interval);
   }, []);
 
-  const filteredBarack = barackList.filter((item) => {
-    const matchesJenjang = selectedJenjang === 'ALL' || item.jenjang === selectedJenjang;
-    const matchesRoom = !selectedRoom || item.roomName === selectedRoom;
-    const matchesQuery =
-      item.teamName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.schoolName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.noTampil.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.roomName.toLowerCase().includes(searchQuery.toLowerCase());
+  const roomSummaries = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of barackList) {
+      if (!item.roomName) continue;
+      if (selectedJenjang !== 'ALL' && item.jenjang !== selectedJenjang) continue;
+      counts.set(item.roomName, (counts.get(item.roomName) || 0) + 1);
+    }
+    return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [barackList, selectedJenjang]);
 
-    return matchesJenjang && matchesRoom && matchesQuery;
-  });
+  const filteredBarack = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return barackList.filter((item) => {
+      const matchesJenjang = selectedJenjang === 'ALL' || item.jenjang === selectedJenjang;
+      const matchesRoom = !selectedRoom || item.roomName === selectedRoom;
+      const matchesQuery =
+        !q ||
+        item.teamName.toLowerCase().includes(q) ||
+        item.schoolName.toLowerCase().includes(q) ||
+        item.noTampil.toLowerCase().includes(q) ||
+        item.roomName.toLowerCase().includes(q);
+      return matchesJenjang && matchesRoom && matchesQuery;
+    });
+  }, [barackList, selectedJenjang, selectedRoom, searchQuery]);
 
-  const uniqueRooms = new Set(barackList.map((b) => b.roomName)).size;
+  const uniqueRoomsCount = useMemo(
+    () => new Set(barackList.map((b) => b.roomName).filter(Boolean)).size,
+    [barackList]
+  );
+
+  const hasActiveFilter = Boolean(searchQuery.trim() || selectedJenjang !== 'ALL' || selectedRoom);
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedJenjang('ALL');
+    setSelectedRoom(null);
+  };
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="pb-6 border-b border-[#1E3A63] flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE_AWWWARDS }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#162E52] border border-[#25487A] text-xs font-mono font-semibold tracking-wider text-[#E89B00] mb-3"
-          >
-            <Tent className="w-4 h-4" />
-            <span>DIREKTORI RUANG TRANSIT &amp; BARAK KONTINGEN</span>
-          </motion.div>
-
-          <div className="overflow-hidden">
-            <motion.h1
-              initial={{ y: '105%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 0.75, ease: EASE_AWWWARDS }}
-              className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight"
-            >
-              Lokasi Ruang Transit <span className="text-[#E89B00]">&amp; Barak.</span>
-            </motion.h1>
-          </div>
-          <p className="text-xs sm:text-sm text-[#C8D6EA] mt-2 max-w-xl leading-relaxed">
-            Cari titik ruangan istirahat/barak kontingen pangkalan sekolah Anda berdasarkan
-            nama sekolah, nama regu, atau nomor peserta.
+      {/* Header & Inline Arena Summary */}
+      <div className="pb-6 border-b border-[#1E3A63] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="space-y-2 max-w-2xl">
+          <p className="text-xs font-semibold text-[#E89B00]">
+            Kampus SMK Negeri 1 Soreang &middot; Kuota 70 Basis
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            Direktori Ruang Transit &amp; Barak
+          </h1>
+          <p className="text-sm text-[#C8D6EA] leading-relaxed">
+            Cari lokasi ruang kelas transit kontingen sekolah Anda berdasarkan nama pangkalan, nama
+            regu, nomor peserta, atau kode ruangan.
           </p>
         </div>
 
-        {/* Quick Search Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.1, ease: EASE_AWWWARDS }}
-          className="w-full lg:w-80"
-        >
-          <Input
-            placeholder="Cari sekolah, regu, ruangan..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            icon={<Search className="w-4 h-4 text-[#8EA4C4]" />}
-          />
-        </motion.div>
-      </div>
-
-      {/* Overview Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.08, ease: EASE_AWWWARDS }}
-        className="rounded-2xl bg-[#112340] border border-[#1E3A63] p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm"
-      >
-        <div className="flex items-center gap-5">
-          <img
-            src="/images/landing/card-pionering.jpg"
-            alt="Barack Zone"
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-[#1E3A63] shrink-0"
-          />
+        {/* Open Inline Metrics (No Heavy Boxes) */}
+        <dl className="flex items-center gap-6 sm:gap-8 shrink-0 border-t lg:border-t-0 lg:border-l border-[#1E3A63] pt-4 lg:pt-0 lg:pl-8">
           <div>
-            <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#E89B00] mb-1">
-              FASILITAS TRANSIT &amp; EVALUASI KEBERSIHAN BARAK (100 POIN)
-            </div>
-            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-              Pemetaan Ruang Kelas Transit Kontingen SMKN 1 Soreang
-            </h2>
-            <p className="text-xs text-[#C8D6EA] mt-1 max-w-lg leading-relaxed">
-              Pastikan kontingen menempati ruang barak sesuai alokasi panitia. Kebersihan barak dan
-              lapangan dinilai sebanyak 2 tahap oleh Tim Juri Penilai.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 self-stretch sm:self-center">
-          <div className="px-5 py-3 rounded-xl bg-[#071121] border border-[#1E3A63] text-center">
-            <div className="text-2xl font-black font-mono text-[#E89B00]">
+            <dt className="text-xs text-[#A9BEDB]">Regu Terdata</dt>
+            <dd className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-[#E89B00] mt-0.5">
               {barackList.length}
-            </div>
-            <div className="text-xs font-mono uppercase tracking-wider text-[#8EA4C4] mt-0.5">
-              REGU TERDAFTAR
-            </div>
+            </dd>
           </div>
-          <div className="px-5 py-3 rounded-xl bg-[#071121] border border-[#1E3A63] text-center">
-            <div className="text-2xl font-black font-mono text-white">{uniqueRooms}</div>
-            <div className="text-xs font-mono uppercase tracking-wider text-[#8EA4C4] mt-0.5">
-              RUANG BARAK
-            </div>
+          <div className="h-9 w-px bg-[#1E3A63]" aria-hidden="true" />
+          <div>
+            <dt className="text-xs text-[#A9BEDB]">Ruang Barak</dt>
+            <dd className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-white mt-0.5">
+              {uniqueRoomsCount}
+            </dd>
           </div>
-        </div>
-      </motion.div>
-
-      {/* Filter Tabs Jenjang SD / SMP / SMA */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#162E52] border border-[#25487A] shrink-0">
-          {(['ALL', 'SD', 'SMP', 'SMA'] as const).map((lvl) => {
-            const count =
-              lvl === 'ALL'
-                ? barackList.length
-                : barackList.filter((b) => b.jenjang === lvl).length;
-            const active = selectedJenjang === lvl;
-            return (
-              <button
-                key={lvl}
-                type="button"
-                onClick={() => setSelectedJenjang(lvl)}
-                className={`relative px-4 py-2 rounded-lg text-xs font-mono font-bold tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
-                  active ? 'text-[#0B1930]' : 'text-[#C8D6EA] hover:text-white'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="barack-jenjang-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-[#E89B00]"
-                  />
-                )}
-                <span className="relative z-10">
-                  {lvl === 'ALL' ? 'SEMUA JENJANG' : `JENJANG ${lvl}`} ({count})
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <span className="text-xs font-mono text-[#8EA4C4]">
-          Menampilkan {filteredBarack.length} titik barak
-        </span>
+        </dl>
       </div>
 
-      {/* Grid of Barack Cards */}
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Skeleton key={i} className="h-44 w-full rounded-xl" />
-          ))}
-        </div>
-      ) : filteredBarack.length === 0 ? (
-        <EmptyState
-          title="Data Barak Tidak Ditemukan"
-          description="Belum ada alokasi barak yang cocok dengan pencarian Anda."
-          icon={<Tent className="w-5 h-5" />}
-          actionLabel={searchQuery || selectedJenjang !== 'ALL' || selectedRoom ? 'Reset Pencarian' : undefined}
-          onAction={() => {
-            setSearchQuery('');
-            setSelectedJenjang('ALL');
-            setSelectedRoom(null);
-          }}
-        />
-      ) : (
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredBarack.map((item, idx) => (
-              <motion.div
-                layout
-                key={item.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, delay: idx * 0.03, ease: EASE_AWWWARDS }}
-                whileHover={{ y: -3 }}
-                onClick={() =>
-                  setSelectedRoom((prev) => (prev === item.roomName ? null : item.roomName))
-                }
-                className={`p-6 rounded-2xl border flex flex-col justify-between transition-colors shadow-sm group cursor-pointer ${
-                  selectedRoom === item.roomName
-                    ? 'bg-[#162E52] border-[#E89B00]'
-                    : 'bg-[#112340] border-[#1E3A63] hover:border-[#E89B00]/70'
-                }`}
+      {/* Sunlight-Readable High-Contrast Light Directory Board */}
+      <section
+        aria-label="Daftar Alokasi Ruang Barak"
+        className="rounded-xl bg-white text-[#0B1930] border border-[#DCE3EE] overflow-hidden shadow-sm"
+      >
+        {/* Board Control Bar */}
+        <div className="bg-[#F6F7FA] border-b border-[#E2E8F0] px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          {/* Segmented Level Filter */}
+          <div
+            role="tablist"
+            aria-label="Filter Jenjang Peserta"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {(['ALL', 'SD', 'SMP', 'SMA'] as const).map((lvl) => {
+              const count =
+                lvl === 'ALL'
+                  ? barackList.length
+                  : barackList.filter((b) => b.jenjang === lvl).length;
+              const active = selectedJenjang === lvl;
+              return (
+                <button
+                  key={lvl}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setSelectedJenjang(lvl);
+                    setSelectedRoom(null);
+                  }}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-[#0B1930] text-white'
+                      : 'bg-white text-[#334155] border border-[#CBD5E1] hover:border-[#0B1930] hover:text-[#0B1930]'
+                  }`}
+                >
+                  {LEVEL_LABELS[lvl]}{' '}
+                  <span
+                    className={`ml-1 font-mono tabular-nums ${
+                      active ? 'text-[#E89B00]' : 'text-[#64748B]'
+                    }`}
+                  >
+                    ({count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Light Search Input */}
+          <div className="relative w-full lg:w-80">
+            <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari sekolah, regu, ruangan..."
+              aria-label="Cari alokasi barak"
+              className="w-full pl-10 pr-9 py-2 rounded-lg bg-white border border-[#CBD5E1] text-sm text-[#0B1930] placeholder-[#64748B] focus:outline-none focus:border-[#0B1930] transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Hapus pencarian"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#0B1930] cursor-pointer"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="px-3 py-1 rounded-md bg-[#162E52] text-[#E89B00] border border-[#25487A] font-mono text-xs font-bold">
-                      NO. {item.noTampil}
-                    </span>
-                    <Badge variant="primary">{item.jenjang}</Badge>
-                  </div>
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-[#E89B00] transition-colors">
-                    {item.teamName}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#C8D6EA] mt-1 mb-6 flex items-center gap-1.5">
-                    <Building2 className="w-4 h-4 text-[#8EA4C4] shrink-0" />
-                    <span className="truncate">{item.schoolName}</span>
-                  </p>
-                </div>
+        {/* Room Quick-Filter Chips (shown when rooms exist) */}
+        {roomSummaries.length > 0 && (
+          <div className="px-4 sm:px-6 py-3 bg-white border-b border-[#E2E8F0] flex items-center gap-2 flex-wrap">
+            <span className="text-xs font-semibold text-[#64748B] mr-1 flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#E89B00]" />
+              Ruangan:
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedRoom(null)}
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer ${
+                selectedRoom === null
+                  ? 'bg-[#E89B00] text-[#0B1930]'
+                  : 'bg-[#F6F7FA] text-[#475569] hover:text-[#0B1930] border border-[#E2E8F0]'
+              }`}
+            >
+              Semua ({barackList.filter((b) => selectedJenjang === 'ALL' || b.jenjang === selectedJenjang).length})
+            </button>
+            {roomSummaries.map(([room, count]) => {
+              const active = selectedRoom === room;
+              return (
+                <button
+                  key={room}
+                  type="button"
+                  onClick={() => setSelectedRoom((prev) => (prev === room ? null : room))}
+                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all active:scale-[0.97] cursor-pointer ${
+                    active
+                      ? 'bg-[#E89B00] text-[#0B1930]'
+                      : 'bg-[#F6F7FA] text-[#334155] hover:border-[#0B1930] border border-[#E2E8F0]'
+                  }`}
+                >
+                  {room}{' '}
+                  <span className="font-mono tabular-nums opacity-75">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
-                <div className="pt-4 border-t border-[#1E3A63] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs text-[#8EA4C4]">
-                    <MapPin className="w-4 h-4 text-[#E89B00] shrink-0" />
-                    <span>Ruang Transit:</span>
-                  </div>
-                  <strong className="text-xs sm:text-sm font-mono font-bold text-[#0B1930] bg-[#E89B00] px-3 py-1 rounded-md shadow-sm">
-                    {item.roomName}
-                  </strong>
-                </div>
-              </motion.div>
+        {/* Directory Body */}
+        {loading ? (
+          <div className="p-6 space-y-3">
+            {[1, 2, 3, 4, 5].map((row) => (
+              <div key={row} className="h-14 rounded-lg bg-[#F1F5F9] animate-pulse" />
             ))}
-          </AnimatePresence>
-        </motion.div>
-      )}
+          </div>
+        ) : filteredBarack.length === 0 ? (
+          <div className="px-6 py-16 text-center max-w-md mx-auto">
+            <div className="w-12 h-12 rounded-xl bg-[#F6F7FA] border border-[#E2E8F0] flex items-center justify-center mx-auto mb-4 text-[#0B1930]">
+              <Tent className="w-5 h-5" />
+            </div>
+            <h2 className="text-base font-bold text-[#0B1930]">
+              {hasActiveFilter ? 'Alokasi Barak Tidak Ditemukan' : 'Alokasi Barak Belum Dirilis'}
+            </h2>
+            <p className="text-sm text-[#475569] mt-1.5 leading-relaxed">
+              {hasActiveFilter
+                ? 'Tidak ada regu atau ruang kelas yang cocok dengan filter pencarian Anda saat ini.'
+                : 'Panitia logistik SMKN 1 Soreang sedang memetakan ruang transit kontingen. Data akan tampil otomatis begitu alokasi dipublikasikan.'}
+            </p>
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-5 px-4 py-2 rounded-lg bg-[#0B1930] text-white text-xs font-semibold hover:bg-[#162E52] transition-all active:scale-[0.97] cursor-pointer"
+              >
+                Reset Pencarian
+              </button>
+            )}
+          </div>
+        ) : (
+          <>
+            {/* Desktop / Tablet Ledger Table */}
+            <motion.div
+              key={`${selectedJenjang}-${selectedRoom || 'all'}`}
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+              className="hidden md:block overflow-x-auto"
+            >
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-[#F6F7FA] border-b border-[#E2E8F0] text-xs font-semibold text-[#475569]">
+                    <th className="py-3.5 px-6 w-32">No. Peserta</th>
+                    <th className="py-3.5 px-4">Regu &amp; Pangkalan Sekolah</th>
+                    <th className="py-3.5 px-4 w-36">Jenjang</th>
+                    <th className="py-3.5 px-6 text-right w-56">Ruang Barak Transit</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0]">
+                  {filteredBarack.map((item) => {
+                    const isSelectedRoom = selectedRoom === item.roomName;
+                    return (
+                      <tr
+                        key={item.id}
+                        className={`transition-colors ${
+                          isSelectedRoom ? 'bg-[#FFFBEB]' : 'hover:bg-[#F8FAFC]'
+                        }`}
+                      >
+                        <td className="py-4 px-6">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#F1F5F9] border border-[#CBD5E1] font-mono tabular-nums text-xs font-bold text-[#0B1930]">
+                            {item.noTampil}
+                          </span>
+                        </td>
+                        <td className="py-4 px-4">
+                          <div className="font-bold text-sm text-[#0B1930] leading-snug">
+                            {item.teamName}
+                          </div>
+                          <div className="text-xs text-[#475569] mt-0.5 flex items-center gap-1.5">
+                            <Building2 className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
+                            <span>{item.schoolName}</span>
+                          </div>
+                        </td>
+                        <td className="py-4 px-4">
+                          <span
+                            className={`inline-flex items-center px-2.5 py-1 rounded-md border text-xs font-semibold ${
+                              LEVEL_BADGE_STYLE[item.jenjang] || LEVEL_BADGE_STYLE.SMA
+                            }`}
+                          >
+                            {LEVEL_LABELS[item.jenjang] || item.jenjang}
+                          </span>
+                        </td>
+                        <td className="py-4 px-6 text-right">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSelectedRoom((prev) =>
+                                prev === item.roomName ? null : item.roomName
+                              )
+                            }
+                            title="Filter peserta di ruangan ini"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E89B00] hover:bg-[#D48D00] text-[#0B1930] font-bold text-xs transition-all active:scale-[0.97] cursor-pointer"
+                          >
+                            <MapPin className="w-3.5 h-3.5 shrink-0" />
+                            <span>{item.roomName}</span>
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </motion.div>
+
+            {/* Mobile Clean Stacked List */}
+            <div className="md:hidden divide-y divide-[#E2E8F0]">
+              {filteredBarack.map((item) => (
+                <div key={item.id} className="p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F1F5F9] border border-[#CBD5E1] font-mono tabular-nums text-xs font-bold text-[#0B1930]">
+                      {item.noTampil}
+                    </span>
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold ${
+                        LEVEL_BADGE_STYLE[item.jenjang] || LEVEL_BADGE_STYLE.SMA
+                      }`}
+                    >
+                      {LEVEL_LABELS[item.jenjang] || item.jenjang}
+                    </span>
+                  </div>
+
+                  <div>
+                    <div className="font-bold text-sm text-[#0B1930]">{item.teamName}</div>
+                    <div className="text-xs text-[#475569] mt-0.5 flex items-center gap-1.5">
+                      <Building2 className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
+                      <span className="truncate">{item.schoolName}</span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
+                    <span className="text-xs text-[#64748B]">Ruang Transit</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedRoom((prev) => (prev === item.roomName ? null : item.roomName))
+                      }
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#E89B00] text-[#0B1930] font-bold text-xs cursor-pointer"
+                    >
+                      <MapPin className="w-3.5 h-3.5 shrink-0" />
+                      <span>{item.roomName}</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* Board Footer */}
+        <div className="bg-[#F6F7FA] border-t border-[#E2E8F0] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+          <span>
+            Menampilkan{' '}
+            <strong className="text-[#0B1930] font-mono tabular-nums">
+              {filteredBarack.length}
+            </strong>{' '}
+            dari{' '}
+            <strong className="text-[#0B1930] font-mono tabular-nums">{barackList.length}</strong>{' '}
+            alokasi ruang barak
+          </span>
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="text-[#0B1930] font-semibold underline underline-offset-2 hover:text-[#D61A13] cursor-pointer"
+            >
+              Tampilkan semua ruangan
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* Bottom 3-Column Reference Strip: Ketentuan Barak & Kebersihan */}
+      <section
+        aria-label="Ketentuan Barak dan Kebersihan"
+        className="pt-6 border-t border-[#1E3A63] grid grid-cols-1 md:grid-cols-3 gap-6"
+      >
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <Clock className="w-4 h-4 text-[#E89B00] shrink-0" />
+            <h2>Penempatan Sejak Registrasi Ulang</h2>
+          </div>
+          <p className="text-xs text-[#C8D6EA] leading-relaxed">
+            Setiap kontingen menempati ruang kelas sesuai alokasi resmi panitia logistik mulai
+            registrasi ulang pukul 06.00 WIB hingga penutupan kegiatan.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <ClipboardCheck className="w-4 h-4 text-[#E89B00] shrink-0" />
+            <h2>Penilaian Piala Kebersihan Barak</h2>
+          </div>
+          <p className="text-xs text-[#C8D6EA] leading-relaxed">
+            Kerapian dan kebersihan ruang transit dipantau langsung oleh Dewan Juri untuk kategori
+            Piala Kebersihan Barak serta Basis Tergiat.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <ShieldCheck className="w-4 h-4 text-[#E89B00] shrink-0" />
+            <h2>Keamanan Perlengkapan Regu</h2>
+          </div>
+          <p className="text-xs text-[#C8D6EA] leading-relaxed">
+            Pastikan pembina atau pendamping berjaga di ruang barak saat regu berada di arena
+            lomba. Dilarang memindahkan meja kelas tanpa seizin panitia.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

@@ -162,7 +162,7 @@ export const getLeaderboard = async (
           if (cid === 'BANK_SOAL') bankSoal = val;
           else if (cid === 'SEMAPHORE') semaphore = val;
           else if (cid === 'MORSE') morse = val;
-          else if (cid === 'MINI_PIONERING') miniPionering = val;
+          else if (cid === 'PARADE_SEMAPHORE' || cid === 'MINI_PIONERING') miniPionering = val;
           else if (cid === 'KEBERSIHAN') kebersihan = val;
           else if (cid === 'FASHION_SHOW') fashionShow = val;
           else if (cid === 'ADMINISTRASI') administrasi = val;

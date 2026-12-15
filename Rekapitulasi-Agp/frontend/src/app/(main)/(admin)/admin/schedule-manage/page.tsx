@@ -390,7 +390,7 @@ export default function ScheduleManagePage() {
               )}
             </h3>
             <p className="text-xs text-[#C8D6EA]">
-              Durasi resmi LKBB Juklak AGP-III: <strong className="text-white">8 Menit</strong> di Lapangan <strong className="text-white">20 x 12 Meter</strong> (Penalti -5 poin / 10 detik jika melebihi waktu). Pemanggilan Daerah Persiapan (DP) maksimal 3x berturut-turut.
+              Durasi resmi LKBB Juklak AGP-IV 2027: <strong className="text-white">8 Menit</strong> di Lapangan <strong className="text-white">20 x 12 Meter</strong> (Penalti -5 poin / 10 detik jika melebihi waktu). Pemanggilan Daerah Persiapan (DP) maksimal 3x berturut-turut.
             </p>
           </div>
 
@@ -428,7 +428,7 @@ export default function ScheduleManagePage() {
                 </Button>
               )}
 
-              {/* Set Preset Durasi Menit Sesuai Juklak AGP-III */}
+              {/* Set Preset Durasi Menit Sesuai Juklak AGP-IV 2027 */}
               <div className="flex items-center gap-1 bg-[#112340] p-1 rounded-lg border border-white/[0.06] flex-wrap">
                 <button
                   type="button"
@@ -443,6 +443,17 @@ export default function ScheduleManagePage() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => handleResetTimer(4)}
+                  className={`px-2.5 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${
+                    allocatedMinutes === 4
+                      ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                      : 'text-[#C8D6EA] hover:text-white'
+                  }`}
+                >
+                  4M (Parade Sem)
+                </button>
+                <button
+                  type="button"
                   onClick={() => handleResetTimer(10)}
                   className={`px-2.5 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${
                     allocatedMinutes === 10
@@ -450,18 +461,7 @@ export default function ScheduleManagePage() {
                       : 'text-[#C8D6EA] hover:text-white'
                   }`}
                 >
-                  10M (Pionering)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleResetTimer(15)}
-                  className={`px-2.5 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${
-                    allocatedMinutes === 15
-                      ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
-                      : 'text-[#C8D6EA] hover:text-white'
-                  }`}
-                >
-                  15M (Bank Soal)
+                  10M (Bank Soal)
                 </button>
               </div>
 
