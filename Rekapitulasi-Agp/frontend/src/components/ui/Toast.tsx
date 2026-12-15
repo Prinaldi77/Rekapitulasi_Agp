@@ -27,16 +27,16 @@ export const Toast: React.FC<ToastProps> = ({
   }, [duration, onClose]);
 
   const icons = {
-    success: <CheckCircle2 className="w-4 h-4 text-[#E3EF26] shrink-0" />,
+    success: <CheckCircle2 className="w-4 h-4 text-[#E89B00] shrink-0" />,
     info:    <Info className="w-4 h-4 text-[#38bdf8] shrink-0" />,
-    warning: <AlertTriangle className="w-4 h-4 text-[#E3EF26] shrink-0" />,
+    warning: <AlertTriangle className="w-4 h-4 text-[#E89B00] shrink-0" />,
     error:   <XCircle className="w-4 h-4 text-rose-400 shrink-0" />,
   };
 
   const styles = {
-    success: 'bg-[#082620] border-[#E3EF26]/50 text-[#ffffff]',
-    info:    'bg-[#082620] border-[#38bdf8]/40 text-[#ffffff]',
-    warning: 'bg-[#082620] border-[#E3EF26]/50 text-[#ffffff]',
+    success: 'bg-[#112340] border-[#E89B00]/50 text-[#ffffff]',
+    info:    'bg-[#112340] border-[#38bdf8]/40 text-[#ffffff]',
+    warning: 'bg-[#112340] border-[#E89B00]/50 text-[#ffffff]',
     error:   'bg-rose-950/90 border-rose-500/50 text-[#ffffff]',
   };
 
@@ -54,7 +54,7 @@ export const Toast: React.FC<ToastProps> = ({
       <span className="text-xs sm:text-sm font-medium">{message}</span>
       <button
         onClick={onClose}
-        className="ml-2 text-[#B8D8D0] hover:text-[#E3EF26] p-1 rounded-[6px] transition-colors cursor-pointer"
+        className="ml-2 text-[#C8D6EA] hover:text-[#E89B00] p-1 rounded-[6px] transition-colors cursor-pointer"
         aria-label="Tutup notifikasi"
       >
         <X className="w-4 h-4" />

@@ -25,18 +25,18 @@ interface ScoreOcrUploaderProps {
 const confidenceConfig = {
   HIGH: {
     label: 'Kepercayaan Tinggi',
-    icon: <CheckCircle2 className="w-4 h-4 text-[#E3EF26] shrink-0" />,
-    cls: 'bg-[#061C18] border-[#E3EF26]/40 text-[#E3EF26]',
+    icon: <CheckCircle2 className="w-4 h-4 text-[#E89B00] shrink-0" />,
+    cls: 'bg-[#071121] border-[#E89B00]/40 text-[#E89B00]',
   },
   MEDIUM: {
     label: 'Perlu Diperiksa',
     icon: <AlertTriangle className="w-4 h-4 text-[#ffd166] shrink-0" />,
-    cls: 'bg-[#076653] border-[#ffd166]/40 text-[#ffd166]',
+    cls: 'bg-[#1E3A63] border-[#ffd166]/40 text-[#ffd166]',
   },
   LOW: {
     label: 'Banyak Nilai Meragukan',
-    icon: <XCircle className="w-4 h-4 text-[#E3EF26] shrink-0" />,
-    cls: 'bg-[#076653] border-[#E3EF26]/40 text-[#E3EF26]',
+    icon: <XCircle className="w-4 h-4 text-[#E89B00] shrink-0" />,
+    cls: 'bg-[#1E3A63] border-[#E89B00]/40 text-[#E89B00]',
   },
 };
 
@@ -132,20 +132,20 @@ export default function ScoreOcrUploader({ criteriaNames = [], onConfirm, onClos
           onClick={() => fileInputRef.current?.click()}
           className={`relative w-full rounded-[12px] border border-dashed cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-3 py-8 ${
             isDragging
-              ? 'border-[#E3EF26] bg-[#076653]/30'
-              : 'border-[#076653] hover:border-[#B8D8D0] bg-[#061C18]'
+              ? 'border-[#E89B00] bg-[#1E3A63]/30'
+              : 'border-[#1E3A63] hover:border-[#C8D6EA] bg-[#071121]'
           }`}
         >
           {previewUrl ? (
             <img src={previewUrl} alt="Preview Lembar Nilai" className="max-h-64 rounded-[8px] object-contain" />
           ) : (
             <>
-              <div className="w-12 h-12 rounded-full bg-[#076653] border border-[#076653] flex items-center justify-center text-[#E3EF26]">
+              <div className="w-12 h-12 rounded-full bg-[#1E3A63] border border-[#1E3A63] flex items-center justify-center text-[#E89B00]">
                 <Camera className="w-5 h-5" />
               </div>
               <div className="text-center">
                 <p className="text-sm font-medium text-[#ffffff]">Klik atau seret foto lembar nilai ke sini</p>
-                <p className="text-xs font-mono text-[#7AA89C] mt-1">JPG, PNG, WEBP (maks. 10 MB)</p>
+                <p className="text-xs font-mono text-[#8EA4C4] mt-1">JPG, PNG, WEBP (maks. 10 MB)</p>
               </div>
             </>
           )}
@@ -170,7 +170,7 @@ export default function ScoreOcrUploader({ criteriaNames = [], onConfirm, onClos
               setEditedScores([]);
               setError(null);
             }}
-            className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-mono text-[#E3EF26] hover:underline cursor-pointer"
+            className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-mono text-[#E89B00] hover:underline cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" /> Hapus &amp; Unggah Ulang
           </button>
@@ -181,7 +181,7 @@ export default function ScoreOcrUploader({ criteriaNames = [], onConfirm, onClos
         <motion.div
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-3.5 rounded-[8px] bg-[#076653] border border-[#E3EF26]/40 text-[#E3EF26] text-xs font-medium"
+          className="p-3.5 rounded-[8px] bg-[#1E3A63] border border-[#E89B00]/40 text-[#E89B00] text-xs font-medium"
         >
           {error}
         </motion.div>
@@ -225,7 +225,7 @@ export default function ScoreOcrUploader({ criteriaNames = [], onConfirm, onClos
             )}
 
             {ocrResult.notes && (
-              <p className="text-xs text-[#B8D8D0] bg-[#061C18] rounded-[8px] px-3.5 py-2.5 border border-[#076653]">
+              <p className="text-xs text-[#C8D6EA] bg-[#071121] rounded-[8px] px-3.5 py-2.5 border border-[#1E3A63]">
                 Catatan AI: {ocrResult.notes}
               </p>
             )}
@@ -234,7 +234,7 @@ export default function ScoreOcrUploader({ criteriaNames = [], onConfirm, onClos
               {editedScores.map((score, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-3 p-2.5 rounded-[8px] bg-[#061C18] border border-[#076653]"
+                  className="flex items-center gap-3 p-2.5 rounded-[8px] bg-[#071121] border border-[#1E3A63]"
                 >
                   <span className="flex-1 text-xs font-medium text-[#ffffff] truncate">{score.criteriaName}</span>
                   <input
@@ -243,13 +243,13 @@ export default function ScoreOcrUploader({ criteriaNames = [], onConfirm, onClos
                     max={100}
                     value={score.value}
                     onChange={(e) => handleScoreEdit(idx, e.target.value)}
-                    className="w-20 text-center px-2 py-1.5 rounded-[6px] bg-[#082620] border border-[#076653] focus:border-[#E3EF26] outline-none text-[#ffffff] text-sm font-mono font-bold"
+                    className="w-20 text-center px-2 py-1.5 rounded-[6px] bg-[#112340] border border-[#1E3A63] focus:border-[#E89B00] outline-none text-[#ffffff] text-sm font-mono font-bold"
                   />
                 </div>
               ))}
             </div>
 
-            <div className="flex gap-3 pt-3 border-t border-[#076653]">
+            <div className="flex gap-3 pt-3 border-t border-[#1E3A63]">
               <Button variant="outline" size="sm" onClick={onClose} className="flex-1">
                 Batal
               </Button>

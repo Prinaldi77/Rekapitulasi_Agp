@@ -465,7 +465,7 @@ export default function ParticipantsManagementPage() {
       key: 'participant_no',
       label: 'No Dada / Regu',
       render: (p: Participant) => (
-        <span className="font-mono text-[#E3EF26] text-xs px-2.5 py-1 rounded-md bg-[#061C18] border border-white/[0.08]">
+        <span className="font-mono text-[#E89B00] text-xs px-2.5 py-1 rounded-md bg-[#071121] border border-white/[0.08]">
           {p.participant_no}
         </span>
       ),
@@ -479,7 +479,7 @@ export default function ParticipantsManagementPage() {
           <div className="flex flex-col">
             <span className="font-medium text-white text-sm">{p.school_name}</span>
             {type === 'PRAMUKA_REGU' && p.team_name && p.team_name !== p.school_name && (
-              <span className="text-xs font-mono text-[#E3EF26]">{p.team_name}</span>
+              <span className="text-xs font-mono text-[#E89B00]">{p.team_name}</span>
             )}
           </div>
         );
@@ -503,7 +503,7 @@ export default function ParticipantsManagementPage() {
                 ? 'REGU PRAMUKA'
                 : 'KONTINGEN SEKOLAH'}
             </Badge>
-            <span className="text-xs font-mono text-[#B8D8D0]">
+            <span className="text-xs font-mono text-[#C8D6EA]">
               [{p.category?.level || 'SMA'}] {p.category?.competition_name || 'LKBB UTAMA'}
             </span>
           </div>
@@ -516,7 +516,7 @@ export default function ParticipantsManagementPage() {
       render: (p: Participant) => {
         const type = getParticipantCompType(p);
         if (type !== 'PRAMUKA_REGU') {
-          return <span className="text-xs text-[#B8D8D0] font-mono">SEKOLAH / PASUKAN</span>;
+          return <span className="text-xs text-[#C8D6EA] font-mono">SEKOLAH / PASUKAN</span>;
         }
         return (
           <Badge
@@ -541,7 +541,7 @@ export default function ParticipantsManagementPage() {
           <button
             type="button"
             onClick={() => handleOpenEditModal(p)}
-            className="p-1.5 rounded-lg bg-[#061C18] hover:bg-white/[0.06] text-[#B8D8D0] hover:text-white transition-colors cursor-pointer border border-white/[0.08]"
+            className="p-1.5 rounded-lg bg-[#071121] hover:bg-white/[0.06] text-[#C8D6EA] hover:text-white transition-colors cursor-pointer border border-white/[0.08]"
             title="Edit Peserta"
           >
             <Pencil className="w-3.5 h-3.5" />
@@ -552,7 +552,7 @@ export default function ParticipantsManagementPage() {
               setDeleteTarget(p);
               setIsDeleteModalOpen(true);
             }}
-            className="p-1.5 rounded-lg bg-[#061C18] hover:bg-[#076653]/40 text-[#B8D8D0] hover:text-[#E3EF26] transition-colors cursor-pointer border border-white/[0.08]"
+            className="p-1.5 rounded-lg bg-[#071121] hover:bg-[#1E3A63]/40 text-[#C8D6EA] hover:text-[#E89B00] transition-colors cursor-pointer border border-white/[0.08]"
             title="Hapus Peserta"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -574,7 +574,7 @@ export default function ParticipantsManagementPage() {
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Manajemen Peserta &amp; Kuota 50 Basis (CRUD)
           </h1>
-          <p className="text-xs sm:text-sm text-[#B8D8D0]">
+          <p className="text-xs sm:text-sm text-[#C8D6EA]">
             Kelola data kontingen Lomba LKBB (16 Orang/Basis termasuk Danton), Regu Pramuka PA/PI (8 Orang/Regu), serta Lomba Basis (Administrasi, Foto, Fashion Show, Kebersihan).
           </p>
         </div>
@@ -613,31 +613,31 @@ export default function ParticipantsManagementPage() {
       {/* Ringkasan Kuota 50 Basis & Ketentuan Peserta Juklak AGP-III */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4 space-y-1" hoverGlow={false}>
-          <span className="text-xs font-mono uppercase text-[#7AA89C]">KUOTA BASIS SE-JAWA BARAT OPEN</span>
-          <div className="text-xl font-mono font-bold text-[#E3EF26]">
+          <span className="text-xs font-mono uppercase text-[#8EA4C4]">KUOTA BASIS SE-JAWA BARAT OPEN</span>
+          <div className="text-xl font-mono font-bold text-[#E89B00]">
             {new Set(participants.map((p) => p.school_name.trim().toUpperCase())).size} / 50{' '}
-            <span className="text-xs font-normal text-[#B8D8D0]">Basis</span>
+            <span className="text-xs font-normal text-[#C8D6EA]">Basis</span>
           </div>
           <span className="text-xs text-[#94B8AE] block">Biaya Pendaftaran: Rp 350.000 / Basis</span>
         </Card>
         <Card className="p-4 space-y-1" hoverGlow={false}>
-          <span className="text-xs font-mono uppercase text-[#7AA89C]">KOMPOSISI REGU KEPRAMUKAAN</span>
+          <span className="text-xs font-mono uppercase text-[#8EA4C4]">KOMPOSISI REGU KEPRAMUKAAN</span>
           <div className="text-xl font-mono font-bold text-white">
-            8 Orang <span className="text-xs font-normal text-[#B8D8D0]">/ Regu (PA/PI)</span>
+            8 Orang <span className="text-xs font-normal text-[#C8D6EA]">/ Regu (PA/PI)</span>
           </div>
           <span className="text-xs text-[#94B8AE] block">5 Bank Soal • 1 Semaphore • 1 Morse • 1 Pionering</span>
         </Card>
         <Card className="p-4 space-y-1" hoverGlow={false}>
-          <span className="text-xs font-mono uppercase text-[#7AA89C]">PASUKAN LKBB (PERPANG TNI 58/2018)</span>
+          <span className="text-xs font-mono uppercase text-[#8EA4C4]">PASUKAN LKBB (PERPANG TNI 58/2018)</span>
           <div className="text-xl font-mono font-bold text-white">
-            16 Orang <span className="text-xs font-normal text-[#B8D8D0]">/ Basis</span>
+            16 Orang <span className="text-xs font-normal text-[#C8D6EA]">/ Basis</span>
           </div>
           <span className="text-xs text-[#94B8AE] block">Termasuk 1 Danton • Lapangan 20 x 12 m (8 Menit)</span>
         </Card>
         <Card className="p-4 space-y-1" hoverGlow={false}>
-          <span className="text-xs font-mono uppercase text-[#7AA89C]">TOTAL TERDAFTAR SAAT INI</span>
+          <span className="text-xs font-mono uppercase text-[#8EA4C4]">TOTAL TERDAFTAR SAAT INI</span>
           <div className="text-xl font-mono font-bold text-[#56c2ff]">
-            {participants.length} <span className="text-xs font-normal text-[#B8D8D0]">Entri Kontingen</span>
+            {participants.length} <span className="text-xs font-normal text-[#C8D6EA]">Entri Kontingen</span>
           </div>
           <span className="text-xs text-[#94B8AE] block">Golongan A (SD), B (SMP), C (SMA/SMK/MA)</span>
         </Card>
@@ -687,8 +687,8 @@ export default function ParticipantsManagementPage() {
             }}
             className={`px-4 py-2 rounded-lg text-xs font-mono uppercase transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               selectedBidang === tab.key
-                ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                : 'bg-[#082620] text-[#B8D8D0] border border-white/[0.06] hover:text-white'
+                ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                : 'bg-[#112340] text-[#C8D6EA] border border-white/[0.06] hover:text-white'
             }`}
           >
             {tab.label}
@@ -698,7 +698,7 @@ export default function ParticipantsManagementPage() {
 
       <Card className="p-6">
         <div className="flex justify-between items-center mb-6 gap-4 flex-wrap">
-          <h3 className="text-xs font-mono uppercase text-[#B8D8D0] tracking-wider">
+          <h3 className="text-xs font-mono uppercase text-[#C8D6EA] tracking-wider">
             Database Kontingen Peserta ({filteredParticipants.length})
           </h3>
           <div className="w-full sm:w-80">
@@ -710,7 +710,7 @@ export default function ParticipantsManagementPage() {
                 setCurrentPage(1);
               }}
               className="py-2 text-xs"
-              icon={<Search className="w-3.5 h-3.5 text-[#7AA89C]" />}
+              icon={<Search className="w-3.5 h-3.5 text-[#8EA4C4]" />}
             />
           </div>
         </div>
@@ -744,8 +744,8 @@ export default function ParticipantsManagementPage() {
       >
         <form onSubmit={handleSaveParticipant} className="space-y-4 pt-2">
           {/* Format Selector Bar */}
-          <div className="p-3 rounded-xl bg-[#061C18] border border-white/[0.06] space-y-2">
-            <span className="text-xs font-mono text-[#B8D8D0] uppercase tracking-wider block">
+          <div className="p-3 rounded-xl bg-[#071121] border border-white/[0.06] space-y-2">
+            <span className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider block">
               Pilih Bidang &amp; Format Lomba:
             </span>
             <div className="grid grid-cols-3 gap-2">
@@ -757,8 +757,8 @@ export default function ParticipantsManagementPage() {
                 }}
                 className={`px-2.5 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer text-center ${
                   compType === 'LKBB'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'bg-[#082620] text-[#B8D8D0] border border-white/[0.06] hover:text-white'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'bg-[#112340] text-[#C8D6EA] border border-white/[0.06] hover:text-white'
                 }`}
               >
                 LKBB (Sekolah)
@@ -772,8 +772,8 @@ export default function ParticipantsManagementPage() {
                 }}
                 className={`px-2.5 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer text-center ${
                   compType === 'PRAMUKA_REGU'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'bg-[#082620] text-[#B8D8D0] border border-white/[0.06] hover:text-white'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'bg-[#112340] text-[#C8D6EA] border border-white/[0.06] hover:text-white'
                 }`}
               >
                 Regu Pramuka
@@ -787,8 +787,8 @@ export default function ParticipantsManagementPage() {
                 }}
                 className={`px-2.5 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer text-center ${
                   compType === 'LOMBA_SEKOLAH'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'bg-[#082620] text-[#B8D8D0] border border-white/[0.06] hover:text-white'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'bg-[#112340] text-[#C8D6EA] border border-white/[0.06] hover:text-white'
                 }`}
               >
                 Lomba Sekolah
@@ -844,13 +844,13 @@ export default function ParticipantsManagementPage() {
               />
 
               <div className="space-y-1.5">
-                <label className="text-xs font-mono text-[#B8D8D0] uppercase tracking-wider">
+                <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider">
                   Satuan Gender Regu *
                 </label>
                 <select
                   value={gender}
                   onChange={(e) => setGender(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#061C18] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
                 >
                   <option value="PI">REGU PUTERI (PI)</option>
                   <option value="PA">REGU PUTERA (PA)</option>
@@ -862,13 +862,13 @@ export default function ParticipantsManagementPage() {
 
           {/* Single Unified Category & Competition Name Dropdown */}
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-[#B8D8D0] uppercase tracking-wider">
+            <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider">
               Kategori &amp; Mata Lomba *
             </label>
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#061C18] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
             >
               {filteredCategoryOptions.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -902,9 +902,9 @@ export default function ParticipantsManagementPage() {
         size="sm"
       >
         <div className="space-y-4 pt-2">
-          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#061C18] border border-white/[0.06]">
-            <AlertTriangle className="w-5 h-5 text-[#E3EF26] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#B8D8D0] leading-relaxed">
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#071121] border border-white/[0.06]">
+            <AlertTriangle className="w-5 h-5 text-[#E89B00] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#C8D6EA] leading-relaxed">
               Apakah Anda yakin ingin menghapus data kontingen{' '}
               <strong className="font-medium text-white">{deleteTarget?.school_name}</strong> (
               {deleteTarget?.participant_no}) dari database?

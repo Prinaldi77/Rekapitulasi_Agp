@@ -52,7 +52,7 @@ export default function ProfilePage() {
         <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
           Profil Pengguna
         </h1>
-        <p className="text-xs sm:text-sm text-[#B8D8D0]">
+        <p className="text-xs sm:text-sm text-[#C8D6EA]">
           Rincian informasi akun panitia terhubung dalam sesi saat ini.
         </p>
       </div>
@@ -66,7 +66,7 @@ export default function ProfilePage() {
             <h2 className="text-lg font-medium text-white font-mono">
               @{username || 'operator'}
             </h2>
-            <p className="text-xs text-[#B8D8D0]">{email}</p>
+            <p className="text-xs text-[#C8D6EA]">{email}</p>
             <div className="pt-2 flex justify-center">
               <Badge variant="primary" className="font-mono uppercase gap-1.5">
                 <ShieldCheck className="w-3 h-3" />

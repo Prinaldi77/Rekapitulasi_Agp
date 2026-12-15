@@ -77,14 +77,14 @@ export default function AuditLogsPage() {
       key: 'timestamp',
       label: 'Waktu Aktivitas',
       render: (a: AuditLog) => (
-        <span className="font-mono text-xs text-[#B8D8D0]">{a.timestamp}</span>
+        <span className="font-mono text-xs text-[#C8D6EA]">{a.timestamp}</span>
       ),
     },
     {
       key: 'user',
       label: 'Pelaku (Actor)',
       render: (a: AuditLog) => (
-        <span className="font-mono text-[#E3EF26] text-xs">@{a.user}</span>
+        <span className="font-mono text-[#E89B00] text-xs">@{a.user}</span>
       ),
     },
     {
@@ -125,7 +125,7 @@ export default function AuditLogsPage() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-8 space-y-8 animate-in fade-in duration-300">
-      <div className="pb-6 border-b border-[#076653] space-y-2">
+      <div className="pb-6 border-b border-[#1E3A63] space-y-2">
         <Badge variant="primary" className="gap-1.5">
           <Activity className="w-3 h-3" />
           LOG MONITORING
@@ -133,7 +133,7 @@ export default function AuditLogsPage() {
         <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
           Audit Logs Sistem
         </h1>
-        <p className="text-xs sm:text-sm text-[#B8D8D0]">
+        <p className="text-xs sm:text-sm text-[#C8D6EA]">
           Riwayat jejak audit aktivitas panitia dan sistem secara realtime.
         </p>
       </div>
@@ -159,7 +159,7 @@ export default function AuditLogsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="py-2 text-xs"
-              icon={<Search className="w-3.5 h-3.5 text-[#7AA89C]" />}
+              icon={<Search className="w-3.5 h-3.5 text-[#8EA4C4]" />}
             />
           </div>
         </div>

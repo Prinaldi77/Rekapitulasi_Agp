@@ -306,7 +306,7 @@ export default function ScheduleManagePage() {
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Urutan Tampil Realtime
           </h1>
-          <p className="text-xs sm:text-sm text-[#B8D8D0]">
+          <p className="text-xs sm:text-sm text-[#C8D6EA]">
             {assignedJenjang
               ? `Anda bertindak sebagai Operator Divisi LKBB ${assignedJenjang}. Mengelola urutan panggung peserta secara live.`
               : 'Ganti status panggung (NOW PERFORMING / STANDBY / NEXT) secara live per Jenjang (SD, SMP, SMA).'}
@@ -315,7 +315,7 @@ export default function ScheduleManagePage() {
 
         <div className="flex flex-wrap items-center gap-3">
           {/* View Mode Controller */}
-          <div className="flex bg-[#082620] border border-white/[0.06] p-1 rounded-xl key-card">
+          <div className="flex bg-[#112340] border border-white/[0.06] p-1 rounded-xl key-card">
             {[
               { mode: 'AGENDA' as const, label: 'Agenda', icon: ListOrdered },
               { mode: 'TIMELINE' as const, label: 'Timeline', icon: GitCommitHorizontal },
@@ -326,8 +326,8 @@ export default function ScheduleManagePage() {
                 onClick={() => setViewMode(mode)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono uppercase transition-all cursor-pointer ${
                   viewMode === mode
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white'
                 }`}
               >
                 <IconComponent className="w-3.5 h-3.5" />
@@ -359,7 +359,7 @@ export default function ScheduleManagePage() {
       )}
 
       {/* MASTER TIMER CONTROL ARENA (KONTROL ADMIN) */}
-      <Card className="p-6 border-[#E3EF26]/30 bg-gradient-to-r from-[#076653]/35 via-[#082620] to-[#082620]">
+      <Card className="p-6 border-[#E89B00]/30 bg-gradient-to-r from-[#1E3A63]/35 via-[#112340] to-[#112340]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -368,8 +368,8 @@ export default function ScheduleManagePage() {
                 CONTROL TIMER ARENA
               </Badge>
               {isTimerRunning && (
-                <span className="flex items-center gap-1.5 text-xs text-[#E3EF26] font-mono">
-                  <span className="w-2 h-2 rounded-full bg-[#E3EF26] animate-ping" />
+                <span className="flex items-center gap-1.5 text-xs text-[#E89B00] font-mono">
+                  <span className="w-2 h-2 rounded-full bg-[#E89B00] animate-ping" />
                   COUNTDOWN AKTIF
                 </span>
               )}
@@ -378,10 +378,10 @@ export default function ScheduleManagePage() {
               {currentlyPerformingTeam ? (
                 <span>
                   Sedang Tampil:{' '}
-                  <strong className="text-[#E3EF26] font-semibold">
+                  <strong className="text-[#E89B00] font-semibold">
                     {currentlyPerformingTeam.teamName}
                   </strong>{' '}
-                  <span className="font-mono text-sm text-[#B8D8D0]">
+                  <span className="font-mono text-sm text-[#C8D6EA]">
                     ({currentlyPerformingTeam.participantNo})
                   </span>
                 </span>
@@ -389,15 +389,15 @@ export default function ScheduleManagePage() {
                 <span>Stopwatch Timer Penampilan LKBB Arena</span>
               )}
             </h3>
-            <p className="text-xs text-[#B8D8D0]">
+            <p className="text-xs text-[#C8D6EA]">
               Durasi resmi LKBB Juklak AGP-III: <strong className="text-white">8 Menit</strong> di Lapangan <strong className="text-white">20 x 12 Meter</strong> (Penalti -5 poin / 10 detik jika melebihi waktu). Pemanggilan Daerah Persiapan (DP) maksimal 3x berturut-turut.
             </p>
           </div>
 
           {/* Timer Display & Action Buttons */}
-          <div className="flex flex-wrap items-center gap-4 bg-[#061C18] p-4 rounded-xl border border-white/[0.08]">
+          <div className="flex flex-wrap items-center gap-4 bg-[#071121] p-4 rounded-xl border border-white/[0.08]">
             <div className="text-center font-mono pr-4 border-r border-white/[0.08]">
-              <div className="text-xs uppercase tracking-wider text-[#7AA89C]">
+              <div className="text-xs uppercase tracking-wider text-[#8EA4C4]">
                 Waktu Arena
               </div>
               <div className="text-3xl sm:text-4xl font-semibold text-white tracking-widest leading-none mt-1">
@@ -429,14 +429,14 @@ export default function ScheduleManagePage() {
               )}
 
               {/* Set Preset Durasi Menit Sesuai Juklak AGP-III */}
-              <div className="flex items-center gap-1 bg-[#082620] p-1 rounded-lg border border-white/[0.06] flex-wrap">
+              <div className="flex items-center gap-1 bg-[#112340] p-1 rounded-lg border border-white/[0.06] flex-wrap">
                 <button
                   type="button"
                   onClick={() => handleResetTimer(8)}
                   className={`px-2.5 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${
                     allocatedMinutes === 8
-                      ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                      : 'text-[#B8D8D0] hover:text-white'
+                      ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                      : 'text-[#C8D6EA] hover:text-white'
                   }`}
                 >
                   8M (LKBB)
@@ -446,8 +446,8 @@ export default function ScheduleManagePage() {
                   onClick={() => handleResetTimer(10)}
                   className={`px-2.5 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${
                     allocatedMinutes === 10
-                      ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                      : 'text-[#B8D8D0] hover:text-white'
+                      ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                      : 'text-[#C8D6EA] hover:text-white'
                   }`}
                 >
                   10M (Pionering)
@@ -457,8 +457,8 @@ export default function ScheduleManagePage() {
                   onClick={() => handleResetTimer(15)}
                   className={`px-2.5 py-1 text-xs font-mono rounded-md transition-all cursor-pointer ${
                     allocatedMinutes === 15
-                      ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                      : 'text-[#B8D8D0] hover:text-white'
+                      ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                      : 'text-[#C8D6EA] hover:text-white'
                   }`}
                 >
                   15M (Bank Soal)
@@ -510,7 +510,7 @@ export default function ScheduleManagePage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="py-2 text-xs"
-            icon={<Search className="w-3.5 h-3.5 text-[#7AA89C]" />}
+            icon={<Search className="w-3.5 h-3.5 text-[#8EA4C4]" />}
           />
         </div>
       </div>
@@ -540,15 +540,15 @@ export default function ScheduleManagePage() {
                 key={item.id}
                 className={`p-5 transition-all duration-200 ${
                   isPerforming
-                    ? 'border-[#E3EF26]/50 bg-gradient-to-r from-[#076653]/30 to-[#082620]'
+                    ? 'border-[#E89B00]/50 bg-gradient-to-r from-[#1E3A63]/30 to-[#112340]'
                     : isStandby
-                    ? 'border-[#56c2ff]/40 bg-[#082620]'
-                    : 'border-white/[0.06] bg-[#082620]'
+                    ? 'border-[#56c2ff]/40 bg-[#112340]'
+                    : 'border-white/[0.06] bg-[#112340]'
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#061C18] border border-white/[0.08] flex items-center justify-center font-mono font-semibold text-white text-lg shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-[#071121] border border-white/[0.08] flex items-center justify-center font-mono font-semibold text-white text-lg shrink-0">
                       {item.noTampil}
                     </div>
 
@@ -557,14 +557,14 @@ export default function ScheduleManagePage() {
                         <Badge variant="primary" className="text-xs">
                           {item.jenjang}
                         </Badge>
-                        <span className="px-2 py-0.5 rounded bg-[#061C18] border border-white/[0.08] font-mono text-xs text-[#E3EF26]">
+                        <span className="px-2 py-0.5 rounded bg-[#071121] border border-white/[0.08] font-mono text-xs text-[#E89B00]">
                           {item.participantNo}
                         </span>
-                        <span className="text-xs text-[#7AA89C] font-mono">{item.category}</span>
+                        <span className="text-xs text-[#8EA4C4] font-mono">{item.category}</span>
                       </div>
 
                       <h3 className="text-base font-medium text-white">{item.teamName}</h3>
-                      <p className="text-xs text-[#B8D8D0]">{item.schoolName}</p>
+                      <p className="text-xs text-[#C8D6EA]">{item.schoolName}</p>
                     </div>
                   </div>
 
@@ -609,14 +609,14 @@ export default function ScheduleManagePage() {
                       </Button>
                       <button
                         onClick={() => handleDeleteTrigger(item.id, item.teamName)}
-                        className="p-2 rounded-lg bg-[#061C18] text-[#B8D8D0] hover:text-[#E3EF26] hover:border-[#E3EF26]/40 transition-colors border border-white/[0.08] cursor-pointer"
+                        className="p-2 rounded-lg bg-[#071121] text-[#C8D6EA] hover:text-[#E89B00] hover:border-[#E89B00]/40 transition-colors border border-white/[0.08] cursor-pointer"
                         title="Hapus Jadwal"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <span className="text-xs font-mono text-[#7AA89C]">
+                    <span className="text-xs font-mono text-[#8EA4C4]">
                       Est. Jam: <strong className="text-[#ffffff]">{item.timeSlot}</strong>
                     </span>
                   </div>
@@ -629,27 +629,27 @@ export default function ScheduleManagePage() {
         /* TIMELINE VIEW */
         <Card className="p-6">
           <div className="space-y-6">
-            <h3 className="text-xs font-mono uppercase text-[#B8D8D0] tracking-wider">
+            <h3 className="text-xs font-mono uppercase text-[#C8D6EA] tracking-wider">
               Timeline Alur Tampil Lapangan
             </h3>
             <div className="relative border-l border-white/[0.1] ml-4 space-y-5 pl-6">
               {filteredSchedules.map((item, idx) => (
                 <div key={item.id} className="relative">
                   <div
-                    className={`absolute -left-[30px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-[#0C342C] ${
-                      item.status === 'NOW PERFORMING' ? 'bg-[#E3EF26]' : 'bg-[#56c2ff]'
+                    className={`absolute -left-[30px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-[#0B1930] ${
+                      item.status === 'NOW PERFORMING' ? 'bg-[#E89B00]' : 'bg-[#56c2ff]'
                     }`}
                   />
-                  <div className="p-4 rounded-xl border border-white/[0.06] bg-[#061C18]">
+                  <div className="p-4 rounded-xl border border-white/[0.06] bg-[#071121]">
                     <div className="flex justify-between items-start gap-4">
                       <div>
-                        <span className="text-xs font-mono text-[#7AA89C]">
+                        <span className="text-xs font-mono text-[#8EA4C4]">
                           Urutan #{idx + 1} &bull; {item.timeSlot}
                         </span>
                         <h4 className="text-sm font-medium text-white mt-0.5">
-                          {item.teamName} <span className="font-mono text-[#E3EF26]">({item.participantNo})</span>
+                          {item.teamName} <span className="font-mono text-[#E89B00]">({item.participantNo})</span>
                         </h4>
-                        <p className="text-xs text-[#B8D8D0]">
+                        <p className="text-xs text-[#C8D6EA]">
                           {item.schoolName} &bull; {item.jenjang}
                         </p>
                       </div>
@@ -667,14 +667,14 @@ export default function ScheduleManagePage() {
         /* CALENDAR VIEW */
         <Card className="p-6">
           <div className="space-y-4">
-            <h3 className="text-xs font-mono uppercase text-[#B8D8D0] tracking-wider">
+            <h3 className="text-xs font-mono uppercase text-[#C8D6EA] tracking-wider">
               Kalender Slot Jam Lapangan
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {filteredSchedules.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-xl border border-white/[0.06] bg-[#061C18] space-y-2"
+                  className="p-4 rounded-xl border border-white/[0.06] bg-[#071121] space-y-2"
                 >
                   <div className="flex justify-between items-center">
                     <span className="text-xs font-mono text-[#ffffff]">{item.timeSlot}</span>
@@ -683,7 +683,7 @@ export default function ScheduleManagePage() {
                     </Badge>
                   </div>
                   <h4 className="font-medium text-sm text-white truncate">{item.teamName}</h4>
-                  <p className="text-xs text-[#B8D8D0] truncate">{item.schoolName}</p>
+                  <p className="text-xs text-[#C8D6EA] truncate">{item.schoolName}</p>
                 </div>
               ))}
             </div>
@@ -728,13 +728,13 @@ export default function ScheduleManagePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-[#B8D8D0] uppercase tracking-wider">
+              <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider">
                 Jenjang Sekolah *
               </label>
               <select
                 value={jenjang}
                 onChange={(e) => setJenjang(e.target.value as SchoolLevel)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#061C18] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
               >
                 <option value="SD">SD / MI</option>
                 <option value="SMP">SMP / MTs</option>
@@ -776,9 +776,9 @@ export default function ScheduleManagePage() {
         size="sm"
       >
         <div className="space-y-4 pt-2">
-          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#061C18] border border-white/[0.06]">
-            <AlertTriangle className="w-5 h-5 text-[#E3EF26] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#B8D8D0] leading-relaxed">
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#071121] border border-white/[0.06]">
+            <AlertTriangle className="w-5 h-5 text-[#E89B00] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#C8D6EA] leading-relaxed">
               Apakah Anda yakin ingin menghapus peserta{' '}
               <strong className="font-medium text-white">{deleteTargetName}</strong> dari urutan
               tampil arena?

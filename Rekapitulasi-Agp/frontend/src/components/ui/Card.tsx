@@ -25,7 +25,7 @@ export const Card: React.FC<CardProps> = ({
       onClick={onClick}
       whileHover={shouldReduceMotion || !hoverGlow ? {} : { y: -1 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
-      className={`bg-[#082620] rounded-[16px] p-6 key-card text-[#ffffff] ${clickableStyle} ${glowStyle} ${className}`}
+      className={`bg-[#112340] rounded-[16px] p-6 key-card text-[#ffffff] ${clickableStyle} ${glowStyle} ${className}`}
     >
       {children}
     </motion.div>

@@ -25,7 +25,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
       initial={{ opacity: 0.7 }}
       animate={shouldReduceMotion ? {} : { opacity: 0.3 }}
       transition={{ duration: 0.9, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
-      className={`bg-[#076653]/50 border border-[#076653] ${variants[variant]} ${className}`}
+      className={`bg-[#1E3A63]/50 border border-[#1E3A63] ${variants[variant]} ${className}`}
     />
   );
 };

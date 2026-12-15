@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { Card, Button, Input, Badge, Modal, DataTable, Skeleton, Toast } from '@/components/ui';
 
 const JUKLAK_PRESET_COMPETITIONS = [
-  'LKBB PRAMUKA AGP-III (70% PBB, 20% VAFOR, 10% DANTON)',
+  'LKBB PRAMUKA AGP IV 2027 (70% PBB, 20% VAFOR, 10% DANTON)',
   'PERIODE I - ADMINISTRASI REGU (AMPLOP AIRMAIL NO. 310)',
   'PERIODE I - LOMBA FOTO KREASI (@KIRANICREW_OFFICIAL)',
   'PERIODE II - BANK SOAL (5 ORANG/REGU - 100 PG)',
@@ -204,7 +204,7 @@ export default function CategoriesManagementPage() {
               setDeleteTarget(c);
               setIsDeleteModalOpen(true);
             }}
-            className="p-1.5 rounded-lg bg-[#061C18] hover:bg-[#076653]/40 text-[#B8D8D0] hover:text-[#E3EF26] transition-colors cursor-pointer border border-white/[0.08]"
+            className="p-1.5 rounded-lg bg-[#071121] hover:bg-[#1E3A63]/40 text-[#C8D6EA] hover:text-[#E89B00] transition-colors cursor-pointer border border-white/[0.08]"
             title="Hapus Kategori"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -225,7 +225,7 @@ export default function CategoriesManagementPage() {
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Kategori Penilaian Periode I – IV (CRUD)
           </h1>
-          <p className="text-xs sm:text-sm text-[#B8D8D0]">
+          <p className="text-xs sm:text-sm text-[#C8D6EA]">
             Kelola skema kategori Golongan A (SD/MI), Golongan B (SMP/MTs), dan Golongan C (SMA/SMK/MA) sesuai Juklak AGP-III SMKN 1 Soreang.
           </p>
         </div>
@@ -245,7 +245,7 @@ export default function CategoriesManagementPage() {
         <Card className="p-5 space-y-1.5" hoverGlow={false}>
           <div className="flex items-center justify-between">
             <Badge variant="success">GOLONGAN A</Badge>
-            <span className="text-xs font-mono text-[#E3EF26]">27 Aba-Aba PBB</span>
+            <span className="text-xs font-mono text-[#E89B00]">27 Aba-Aba PBB</span>
           </div>
           <h3 className="text-sm font-semibold text-white">Penggalang SD / MI Sederajat</h3>
           <p className="text-xs text-[#94B8AE]">
@@ -255,7 +255,7 @@ export default function CategoriesManagementPage() {
         <Card className="p-5 space-y-1.5" hoverGlow={false}>
           <div className="flex items-center justify-between">
             <Badge variant="info">GOLONGAN B</Badge>
-            <span className="text-xs font-mono text-[#E3EF26]">28 Aba-Aba PBB</span>
+            <span className="text-xs font-mono text-[#E89B00]">28 Aba-Aba PBB</span>
           </div>
           <h3 className="text-sm font-semibold text-white">Penggalang SMP / MTs Sederajat</h3>
           <p className="text-xs text-[#94B8AE]">
@@ -265,7 +265,7 @@ export default function CategoriesManagementPage() {
         <Card className="p-5 space-y-1.5" hoverGlow={false}>
           <div className="flex items-center justify-between">
             <Badge variant="primary">GOLONGAN C</Badge>
-            <span className="text-xs font-mono text-[#E3EF26]">28 Aba-Aba PBB</span>
+            <span className="text-xs font-mono text-[#E89B00]">28 Aba-Aba PBB</span>
           </div>
           <h3 className="text-sm font-semibold text-white">Penegak SMA / SMK / MA Sederajat</h3>
           <p className="text-xs text-[#94B8AE]">
@@ -285,7 +285,7 @@ export default function CategoriesManagementPage() {
       )}
 
       <Card className="p-6">
-        <h3 className="text-xs font-mono uppercase text-[#B8D8D0] tracking-wider mb-6">
+        <h3 className="text-xs font-mono uppercase text-[#C8D6EA] tracking-wider mb-6">
           Skema Kategori Aktif ({categories.length})
         </h3>
 
@@ -313,13 +313,13 @@ export default function CategoriesManagementPage() {
       >
         <form onSubmit={handleSaveCategory} className="space-y-4 pt-2">
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-[#B8D8D0] uppercase tracking-wider">
+            <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider">
               Golongan &amp; Jenjang Sekolah *
             </label>
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#061C18] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
             >
               <option value="SD">Golongan A (Penggalang SD / MI Sederajat)</option>
               <option value="SMP">Golongan B (Penggalang SMP / MTs Sederajat)</option>
@@ -328,8 +328,8 @@ export default function CategoriesManagementPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-[#B8D8D0] uppercase tracking-wider flex items-center gap-1.5">
-              <Bookmark className="w-3 h-3 text-[#E3EF26]" />
+            <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider flex items-center gap-1.5">
+              <Bookmark className="w-3 h-3 text-[#E89B00]" />
               Pilih Cepat Template Juklak AGP-III
             </label>
             <select
@@ -337,7 +337,7 @@ export default function CategoriesManagementPage() {
               onChange={(e) => {
                 if (e.target.value) setCompetitionName(e.target.value);
               }}
-              className="w-full px-3.5 py-2 rounded-lg border border-[#076653] bg-[#082620] text-xs font-mono text-[#E3EF26] outline-none"
+              className="w-full px-3.5 py-2 rounded-lg border border-[#1E3A63] bg-[#112340] text-xs font-mono text-[#E89B00] outline-none"
             >
               <option value="">-- Pilih Mata Lomba Sesuai Juklak AGP-III --</option>
               {JUKLAK_PRESET_COMPETITIONS.map((preset) => (
@@ -382,9 +382,9 @@ export default function CategoriesManagementPage() {
         size="sm"
       >
         <div className="space-y-4 pt-2">
-          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#061C18] border border-white/[0.06]">
-            <AlertTriangle className="w-5 h-5 text-[#E3EF26] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#B8D8D0] leading-relaxed">
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#071121] border border-white/[0.06]">
+            <AlertTriangle className="w-5 h-5 text-[#E89B00] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#C8D6EA] leading-relaxed">
               Apakah Anda yakin ingin menghapus kategori{' '}
               <strong className="font-medium text-white">{deleteTarget?.competition_name}</strong> (
               {deleteTarget?.level}) dari database?

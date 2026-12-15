@@ -22,7 +22,7 @@ const Hero: React.FC<HeroProps> = ({ isPublished }) => {
           className="font-bold text-xs sm:text-xs uppercase tracking-[0.2em] py-1.5 px-4 bg-green-50 text-green-700 border border-green-200/50 shadow-sm rounded-full"
         >
           <span className="flex items-center gap-1.5">
-            <Trophy className="w-3.5 h-3.5" /> Portal Informasi &amp; Papan Nilai AGP 2026
+            <Trophy className="w-3.5 h-3.5" /> Portal Informasi &amp; Papan Nilai AGP IV 2027
           </span>
         </Badge>
       </div>

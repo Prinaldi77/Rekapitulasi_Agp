@@ -299,25 +299,25 @@ export default function AdminDashboard() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: EASE_AWWWARDS }}
-        className="rounded-2xl bg-[#0A2620] border border-[#1E564A] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm"
+        className="rounded-2xl bg-[#162E52] border border-[#25487A] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm"
       >
         <div className="flex items-start sm:items-center gap-5 max-w-2xl">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#0E332B] border border-[#1E564A] flex items-center justify-center shrink-0">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#162E52] border border-[#25487A] flex items-center justify-center shrink-0 p-1.5">
             <img
-              src="/kirani.svg"
-              alt="Logo Kirani AGP"
-              className="w-10 h-10 sm:w-11 sm:h-11 object-contain"
+              src="/images/agp-iv-2027-logo.png"
+              alt="Logo Resmi AGP IV 2027"
+              className="w-full h-full object-contain"
             />
           </div>
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0E332B] border border-[#1E564A] text-xs font-mono uppercase tracking-wider text-[#E3EF26]">
-              <span className="w-2 h-2 rounded-full bg-[#E3EF26]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#162E52] border border-[#25487A] text-xs font-mono uppercase tracking-wider text-[#E89B00]">
+              <span className="w-2 h-2 rounded-full bg-[#E89B00]" />
               <span>KIRANI AGP • SMKN 1 SOREANG (04.105–04.106)</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Selamat Datang, <span className="text-[#E3EF26]">{userName || 'Panitia AGP'}</span>
+              Selamat Datang, <span className="text-[#E89B00]">{userName || 'Panitia AGP'}</span>
             </h1>
-            <p className="text-[#C5E0D8] text-xs sm:text-sm leading-relaxed">
+            <p className="text-[#C8D6EA] text-xs sm:text-sm leading-relaxed">
               {userRole === 'SUPER_ADMIN'
                 ? 'Wewenang Sekretaris Utama untuk memvalidasi rekapitulasi nilai 106 piala, menerbitkan SK penetapan juara resmi, dan mengelola konfigurasi sistem.'
                 : userRole === 'ADMIN'
@@ -332,9 +332,9 @@ export default function AdminDashboard() {
         <div className="flex flex-col sm:items-end gap-3">
           <div className="flex items-center gap-2 self-start sm:self-end">
             <a
-              href="/Juklak_AGP_IV_SMKN1_Soreang.pdf"
-              download="Juklak_Resmi_AGP_IV_SMKN1_Soreang.pdf"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#07201B] border border-[#1E564A] text-xs font-mono font-bold text-[#E3EF26] hover:bg-[#0E332B] hover:border-[#E3EF26] transition-colors"
+              href="/Juklak_AGP_III_SMKN1_Soreang.pdf"
+              download="Juklak_Resmi_AGP_SMKN1_Soreang.pdf"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0B1930] border border-[#25487A] text-xs font-mono font-bold text-[#E89B00] hover:bg-[#162E52] hover:border-[#E89B00] transition-colors"
             >
               <FileText className="w-4 h-4" />
               <span>Unduh Juklak PDF</span>
@@ -347,7 +347,7 @@ export default function AdminDashboard() {
 
           {/* Role Switcher Pill (khusus Super Admin untuk simulasi tampilan) */}
           {actualRole === 'SUPER_ADMIN' && (
-            <div className="inline-flex items-center gap-1 rounded-lg bg-[#07201B] p-1 border border-[#1E564A]">
+            <div className="inline-flex items-center gap-1 rounded-lg bg-[#0B1930] p-1 border border-[#25487A]">
               {(['SUPER_ADMIN', 'ADMIN', 'OPERATOR_REKAP', 'REVIEWER'] as const).map((r) => {
                 const active = userRole === r;
                 return (
@@ -356,14 +356,14 @@ export default function AdminDashboard() {
                     type="button"
                     onClick={() => handleRoleSwitch(r)}
                     className={`relative px-3.5 py-1.5 rounded-md text-xs font-mono font-bold transition-colors cursor-pointer ${
-                      active ? 'text-[#0C342C]' : 'text-[#A7C7BE] hover:text-white'
+                      active ? 'text-[#0B1930]' : 'text-[#8EA4C4] hover:text-white'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="admin-role-pill"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 rounded-md bg-[#E3EF26]"
+                        className="absolute inset-0 rounded-md bg-[#E89B00]"
                       />
                     )}
                     <span className="relative z-10">
@@ -424,52 +424,52 @@ export default function AdminDashboard() {
                 transition={{ duration: 0.5, delay: idx * 0.05, ease: EASE_AWWWARDS }}
                 className={`rounded-xl p-5 sm:p-6 border ${
                   item.highlight
-                    ? 'bg-[#0E332B] border-[#E3EF26]'
-                    : 'bg-[#0A2620] border-[#1E564A]'
+                    ? 'bg-[#162E52] border-[#E89B00]'
+                    : 'bg-[#162E52] border-[#25487A]'
                 }`}
               >
-                <div className="text-xs font-mono text-[#A7C7BE] uppercase tracking-wider mb-2">
+                <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider mb-2">
                   {item.label}
                 </div>
                 <div className="text-2xl sm:text-3xl font-mono font-black text-white">
-                  <span className={item.highlight ? 'text-[#E3EF26]' : 'text-white'}>
+                  <span className={item.highlight ? 'text-[#E89B00]' : 'text-white'}>
                     {item.val}
                   </span>{' '}
-                  <span className="text-xs font-normal text-[#C5E0D8]">{item.sub}</span>
+                  <span className="text-xs font-normal text-[#C8D6EA]">{item.sub}</span>
                 </div>
-                <p className="text-xs text-[#A7C7BE] mt-1.5">{item.desc}</p>
+                <p className="text-xs text-[#8EA4C4] mt-1.5">{item.desc}</p>
               </motion.div>
             ))}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-6">
-              <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
+              <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
                     Progres Rekapitulasi Lomba
                   </h3>
                   <Badge variant="success">{stats.progressOverall}% SELESAI</Badge>
                 </div>
-                <div className="w-full h-3 rounded-full bg-[#07201B] border border-[#123E34] overflow-hidden mb-2.5">
+                <div className="w-full h-3 rounded-full bg-[#0B1930] border border-[#1E3A63] overflow-hidden mb-2.5">
                   <div
-                    className="h-full rounded-full bg-[#E3EF26] transition-all duration-700"
+                    className="h-full rounded-full bg-[#E89B00] transition-all duration-700"
                     style={{ width: `${stats.progressOverall}%` }}
                   />
                 </div>
-                <p className="text-xs text-[#C5E0D8]">
+                <p className="text-xs text-[#C8D6EA]">
                   Rasio kontingen pangkalan yang telah memiliki rekapitulasi nilai dewan juri.
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
-                <div className="flex justify-between items-center mb-5 pb-3 border-b border-[#123E34]">
+              <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6">
+                <div className="flex justify-between items-center mb-5 pb-3 border-b border-[#1E3A63]">
                   <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
                     Peringkat 5 Teratas Sementara
                   </h3>
                   <Link
                     href="/admin/leaderboard"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E3EF26] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E89B00] hover:underline"
                   >
                     <span>Buka Master Leaderboard</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -484,18 +484,18 @@ export default function AdminDashboard() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-[#123E34] text-xs font-mono uppercase text-[#A7C7BE]">
+                        <tr className="border-b border-[#1E3A63] text-xs font-mono uppercase text-[#8EA4C4]">
                           <th className="py-2.5">Regu</th>
                           <th className="py-2.5">Pangkalan</th>
                           <th className="py-2.5 text-right">Total Skor</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#123E34] text-xs">
+                      <tbody className="divide-y divide-[#1E3A63] text-xs">
                         {leaderboardPreview.map((item) => (
-                          <tr key={item.id} className="hover:bg-[#07201B] transition-colors">
+                          <tr key={item.id} className="hover:bg-[#0B1930] transition-colors">
                             <td className="py-3 font-bold text-white text-sm">{item.teamName}</td>
-                            <td className="py-3 text-[#C5E0D8]">{item.schoolName}</td>
-                            <td className="py-3 text-right font-mono font-bold text-sm text-[#E3EF26]">
+                            <td className="py-3 text-[#C8D6EA]">{item.schoolName}</td>
+                            <td className="py-3 text-right font-mono font-bold text-sm text-[#E89B00]">
                               {item.score} PTS
                             </td>
                           </tr>
@@ -508,7 +508,7 @@ export default function AdminDashboard() {
             </div>
 
             <div className="space-y-6">
-              <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
+              <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6">
                 <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-4">
                   Pintasan Kendali Grand Master
                 </h3>
@@ -520,7 +520,7 @@ export default function AdminDashboard() {
                   </Link>
                   <Link href="/admin/leaderboard">
                     <Button variant="secondary" className="w-full justify-start gap-2.5">
-                      <Trophy className="w-4 h-4 text-[#E3EF26]" /> Rekap Master &amp; Cetak SK PDF
+                      <Trophy className="w-4 h-4 text-[#E89B00]" /> Rekap Master &amp; Cetak SK PDF
                     </Button>
                   </Link>
                   <Link href="/admin/users">
@@ -548,24 +548,24 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
+              <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <ShieldAlert className="w-4 h-4 text-[#E3EF26]" />
+                  <ShieldAlert className="w-4 h-4 text-[#E89B00]" />
                   <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
                     Catatan Audit Sistem
                   </h3>
                 </div>
                 {auditLogs.length === 0 ? (
-                  <p className="text-xs text-[#A7C7BE]">Belum ada aktivitas audit sistem yang tercatat.</p>
+                  <p className="text-xs text-[#8EA4C4]">Belum ada aktivitas audit sistem yang tercatat.</p>
                 ) : (
                   <div className="flex flex-col gap-3">
                     {auditLogs.map((log) => (
                       <div
                         key={log.id}
-                        className="p-3.5 rounded-lg bg-[#07201B] border border-[#123E34] text-xs"
+                        className="p-3.5 rounded-lg bg-[#0B1930] border border-[#1E3A63] text-xs"
                       >
                         <p className="text-white leading-relaxed">{log.message}</p>
-                        <span className="text-xs font-mono text-[#E3EF26] mt-1 block">
+                        <span className="text-xs font-mono text-[#E89B00] mt-1 block">
                           {log.time}
                         </span>
                       </div>
@@ -582,56 +582,56 @@ export default function AdminDashboard() {
       {userRole === 'ADMIN' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5">
-              <div className="text-xs font-mono text-[#A7C7BE] uppercase mb-2">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
+              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
                 TOTAL PESERTA
               </div>
               <div className="text-2xl font-mono font-black text-white">
                 {stats.totalParticipants} Regu
               </div>
             </div>
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5">
-              <div className="text-xs font-mono text-[#A7C7BE] uppercase mb-2">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
+              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
                 RUANG BARAK
               </div>
-              <div className="text-2xl font-mono font-black text-[#E3EF26]">
+              <div className="text-2xl font-mono font-black text-[#E89B00]">
                 {stats.totalBaracks} Ruang
               </div>
             </div>
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5">
-              <div className="text-xs font-mono text-[#A7C7BE] uppercase mb-2">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
+              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
                 JADWAL ARENA
               </div>
               <div className="text-2xl font-mono font-black text-white">
                 {stats.totalSchedules} Slot
               </div>
             </div>
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5">
-              <div className="text-xs font-mono text-[#A7C7BE] uppercase mb-2">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
+              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
                 NILAI MASUK
               </div>
-              <div className="text-2xl font-mono font-black text-[#E3EF26]">
+              <div className="text-2xl font-mono font-black text-[#E89B00]">
                 {stats.totalScoresEntered}
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
+            <div className="lg:col-span-2 rounded-xl bg-[#162E52] border border-[#25487A] p-6">
               <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-4">
                 Aktivitas Operasional Lapangan
               </h3>
               {activities.length === 0 ? (
-                <p className="text-xs text-[#A7C7BE]">Belum ada aktivitas operasional lapangan.</p>
+                <p className="text-xs text-[#8EA4C4]">Belum ada aktivitas operasional lapangan.</p>
               ) : (
                 <div className="space-y-3">
                   {activities.map((act) => (
                     <div
                       key={act.id}
-                      className="p-4 rounded-lg bg-[#07201B] border border-[#123E34] text-xs flex justify-between items-center gap-4"
+                      className="p-4 rounded-lg bg-[#0B1930] border border-[#1E3A63] text-xs flex justify-between items-center gap-4"
                     >
                       <span className="text-white">{act.message}</span>
-                      <span className="text-xs font-mono text-[#E3EF26] shrink-0">
+                      <span className="text-xs font-mono text-[#E89B00] shrink-0">
                         {act.time}
                       </span>
                     </div>
@@ -640,7 +640,7 @@ export default function AdminDashboard() {
               )}
             </div>
 
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6">
               <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-4">
                 Pintasan Operasional
               </h3>
@@ -652,7 +652,7 @@ export default function AdminDashboard() {
                 </Link>
                 <Link href="/admin/barack-manage">
                   <Button variant="secondary" className="w-full justify-start gap-2">
-                    <Tent className="w-4 h-4 text-[#E3EF26]" /> Kelola Lokasi Barak
+                    <Tent className="w-4 h-4 text-[#E89B00]" /> Kelola Lokasi Barak
                   </Button>
                 </Link>
                 <Link href="/admin/participants">
@@ -675,49 +675,49 @@ export default function AdminDashboard() {
       {userRole === 'OPERATOR_REKAP' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5">
-              <div className="text-xs font-mono text-[#A7C7BE] uppercase mb-2">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
+              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
                 SUDAH DIINPUT
               </div>
-              <div className="text-2xl font-mono font-black text-[#E3EF26]">
+              <div className="text-2xl font-mono font-black text-[#E89B00]">
                 {stats.sheetsEntered} Item
               </div>
             </div>
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5">
-              <div className="text-xs font-mono text-[#A7C7BE] uppercase mb-2">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
+              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
                 BELUM DIINPUT
               </div>
               <div className="text-2xl font-mono font-black text-white">
                 {stats.sheetsPending} Lembar
               </div>
             </div>
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5">
-              <div className="text-xs font-mono text-[#A7C7BE] uppercase mb-2">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
+              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
                 PESERTA DINILAI
               </div>
               <div className="text-2xl font-mono font-black text-white">
                 {stats.participantsGraded} Tim
               </div>
             </div>
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5">
-              <div className="text-xs font-mono text-[#A7C7BE] uppercase mb-2">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
+              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
                 PROGRES REKAP
               </div>
-              <div className="text-2xl font-mono font-black text-[#E3EF26]">
+              <div className="text-2xl font-mono font-black text-[#E89B00]">
                 {stats.progressOverall}%
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
-              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#123E34]">
+            <div className="lg:col-span-2 rounded-xl bg-[#162E52] border border-[#25487A] p-6">
+              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#1E3A63]">
                 <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
                   Peringkat Sementara
                 </h3>
                 <Link
                   href="/admin/leaderboard"
-                  className="text-xs font-bold text-[#E3EF26] hover:underline"
+                  className="text-xs font-bold text-[#E89B00] hover:underline"
                 >
                   Buka Semua Rekap
                 </Link>
@@ -732,18 +732,18 @@ export default function AdminDashboard() {
                   {leaderboardPreview.map((item, index) => (
                     <div
                       key={item.id}
-                      className="p-4 rounded-lg bg-[#07201B] border border-[#123E34] flex items-center justify-between"
+                      className="p-4 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex items-center justify-between"
                     >
                       <div>
-                        <span className="text-xs font-mono text-[#E3EF26] font-bold mr-2.5">
+                        <span className="text-xs font-mono text-[#E89B00] font-bold mr-2.5">
                           #{index + 1}
                         </span>
                         <span className="text-sm font-bold text-white">{item.teamName}</span>
-                        <span className="text-xs text-[#C5E0D8] block mt-0.5">
+                        <span className="text-xs text-[#C8D6EA] block mt-0.5">
                           {item.schoolName}
                         </span>
                       </div>
-                      <span className="font-mono font-bold text-sm text-[#E3EF26]">
+                      <span className="font-mono font-bold text-sm text-[#E89B00]">
                         {item.score} PTS
                       </span>
                     </div>
@@ -752,7 +752,7 @@ export default function AdminDashboard() {
               )}
             </div>
 
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6">
               <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-4">
                 Aksi Cepat Operator Rekap
               </h3>
@@ -814,32 +814,32 @@ export default function AdminDashboard() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-5 flex flex-col justify-between gap-2"
+                className="rounded-xl bg-[#162E52] border border-[#25487A] p-5 flex flex-col justify-between gap-2"
               >
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#A7C7BE]">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#8EA4C4]">
                   {item.label}
                 </span>
                 <div
                   className={`text-3xl font-mono font-black ${
-                    item.highlight ? 'text-[#E3EF26]' : 'text-white'
+                    item.highlight ? 'text-[#E89B00]' : 'text-white'
                   }`}
                 >
                   {item.val}
                 </div>
-                <span className="text-xs text-[#C5E0D8]">{item.desc}</span>
+                <span className="text-xs text-[#C8D6EA]">{item.desc}</span>
               </div>
             ))}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
-              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#123E34]">
+            <div className="lg:col-span-2 rounded-xl bg-[#162E52] border border-[#25487A] p-6">
+              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#1E3A63]">
                 <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
                   Pratinjau Klasemen Sementara (Read-Only)
                 </h3>
                 <Link
                   href="/admin/leaderboard"
-                  className="text-xs font-bold text-[#E3EF26] hover:underline"
+                  className="text-xs font-bold text-[#E89B00] hover:underline"
                 >
                   Buka Master Rekap
                 </Link>
@@ -854,18 +854,18 @@ export default function AdminDashboard() {
                   {leaderboardPreview.map((item, index) => (
                     <div
                       key={item.id}
-                      className="p-4 rounded-lg bg-[#07201B] border border-[#123E34] flex items-center justify-between"
+                      className="p-4 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex items-center justify-between"
                     >
                       <div>
-                        <span className="text-xs font-mono text-[#E3EF26] font-bold mr-2.5">
+                        <span className="text-xs font-mono text-[#E89B00] font-bold mr-2.5">
                           #{index + 1}
                         </span>
                         <span className="text-sm font-bold text-white">{item.teamName}</span>
-                        <span className="text-xs text-[#C5E0D8] block mt-0.5">
+                        <span className="text-xs text-[#C8D6EA] block mt-0.5">
                           {item.schoolName}
                         </span>
                       </div>
-                      <span className="font-mono font-bold text-sm text-[#E3EF26]">
+                      <span className="font-mono font-bold text-sm text-[#E89B00]">
                         {item.score} PTS
                       </span>
                     </div>
@@ -874,7 +874,7 @@ export default function AdminDashboard() {
               )}
             </div>
 
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6 flex flex-col justify-between gap-5">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6 flex flex-col justify-between gap-5">
               <div>
                 <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-4">
                   Menu Inspeksi Reviewer
@@ -892,33 +892,33 @@ export default function AdminDashboard() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#07201B] border border-[#123E34] hover:border-[#E3EF26]/60 text-xs font-medium text-[#C5E0D8] hover:text-white transition-colors"
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#0B1930] border border-[#1E3A63] hover:border-[#E89B00]/60 text-xs font-medium text-[#C8D6EA] hover:text-white transition-colors"
                     >
                       <span className="flex items-center gap-2.5">
-                        <span className="text-[#E3EF26]">{link.icon}</span>
+                        <span className="text-[#E89B00]">{link.icon}</span>
                         <span>{link.label}</span>
                       </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#A7C7BE]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#8EA4C4]" />
                     </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-lg bg-[#07201B] border border-[#1E564A] p-3.5 text-xs text-[#A7C7BE] leading-relaxed">
+              <div className="rounded-lg bg-[#0B1930] border border-[#25487A] p-3.5 text-xs text-[#8EA4C4] leading-relaxed">
                 Seluruh aksi modifikasi data diblokir pada antarmuka, middleware server, API Express, dan kebijakan Row Level Security (RLS) PostgreSQL.
               </div>
             </div>
           </div>
 
           {auditLogs.length > 0 && (
-            <div className="rounded-xl bg-[#0A2620] border border-[#1E564A] p-6">
-              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#123E34]">
+            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6">
+              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#1E3A63]">
                 <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
                   Cuplikan Audit Log Terbaru
                 </h3>
                 <Link
                   href="/admin/audit-logs"
-                  className="text-xs font-bold text-[#E3EF26] hover:underline"
+                  className="text-xs font-bold text-[#E89B00] hover:underline"
                 >
                   Lihat Semua Log
                 </Link>
@@ -927,10 +927,10 @@ export default function AdminDashboard() {
                 {auditLogs.map((log) => (
                   <div
                     key={log.id}
-                    className="px-4 py-2.5 rounded-lg bg-[#07201B] border border-[#123E34] flex items-center justify-between gap-4 text-xs"
+                    className="px-4 py-2.5 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex items-center justify-between gap-4 text-xs"
                   >
-                    <span className="text-[#C5E0D8]">{log.message}</span>
-                    <span className="font-mono text-[#A7C7BE] shrink-0">{log.time}</span>
+                    <span className="text-[#C8D6EA]">{log.message}</span>
+                    <span className="font-mono text-[#8EA4C4] shrink-0">{log.time}</span>
                   </div>
                 ))}
               </div>

@@ -42,7 +42,7 @@ export default function SystemSettingsPage() {
 
   return (
     <main className="max-w-3xl mx-auto px-4 py-8 space-y-8 animate-in fade-in duration-300">
-      <div className="pb-6 border-b border-[#076653] space-y-2">
+      <div className="pb-6 border-b border-[#1E3A63] space-y-2">
         <Badge variant="primary" className="gap-1.5">
           <Settings className="w-3 h-3" />
           CONFIG SISTEM
@@ -50,7 +50,7 @@ export default function SystemSettingsPage() {
         <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
           Pengaturan Sistem
         </h1>
-        <p className="text-xs sm:text-sm text-[#B8D8D0]">
+        <p className="text-xs sm:text-sm text-[#C8D6EA]">
           Konfigurasi nama kejuaraan, batasan operasional, dan parameter sistem.
         </p>
       </div>
@@ -68,7 +68,7 @@ export default function SystemSettingsPage() {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="settings-lock"
-              className="text-xs font-mono text-[#B8D8D0] tracking-wider uppercase"
+              className="text-xs font-mono text-[#C8D6EA] tracking-wider uppercase"
             >
               Kunci Akses Input Nilai
             </label>
@@ -76,14 +76,14 @@ export default function SystemSettingsPage() {
               id="settings-lock"
               value={String(isInputLocked)}
               onChange={(e) => setIsInputLocked(e.target.value === 'true')}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#061C18] border border-[#076653] focus:border-[#E3EF26] outline-none text-white text-xs font-medium transition-all"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#071121] border border-[#1E3A63] focus:border-[#E89B00] outline-none text-white text-xs font-medium transition-all"
             >
               <option value="false">Buka Sesi Input (Dapat Dimodifikasi)</option>
               <option value="true">Kunci Sesi Input (Read-Only Seluruh Operator)</option>
             </select>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-[#076653]">
+          <div className="flex justify-end gap-3 pt-4 border-t border-[#1E3A63]">
             <Button
               variant="primary"
               size="sm"

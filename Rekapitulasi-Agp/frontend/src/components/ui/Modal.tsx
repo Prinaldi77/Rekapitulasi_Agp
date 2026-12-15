@@ -49,7 +49,7 @@ export const Modal: React.FC<ModalProps> = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.18 }}
-        className="fixed inset-0 bg-[#0C342C]/85 backdrop-blur-md"
+        className="fixed inset-0 bg-[#0B1930]/85 backdrop-blur-md"
         onClick={onClose}
       />
 
@@ -58,18 +58,18 @@ export const Modal: React.FC<ModalProps> = ({
         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        className={`relative w-full ${sizes[size]} bg-[#082620] rounded-[16px] key-card flex flex-col overflow-hidden z-10 my-auto max-h-[90vh]`}
+        className={`relative w-full ${sizes[size]} bg-[#112340] rounded-[16px] key-card flex flex-col overflow-hidden z-10 my-auto max-h-[90vh]`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#076653] bg-[#061C18]/80">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1E3A63] bg-[#071121]/80">
           {title ? (
-            <h3 className="text-sm font-semibold text-[#E3EF26] uppercase tracking-wider">{title}</h3>
+            <h3 className="text-sm font-semibold text-[#E89B00] uppercase tracking-wider">{title}</h3>
           ) : (
             <div />
           )}
           <button
             onClick={onClose}
-            className="text-[#B8D8D0] hover:text-[#E3EF26] hover:bg-[#076653] p-1.5 rounded-[8px] transition-colors cursor-pointer"
+            className="text-[#C8D6EA] hover:text-[#E89B00] hover:bg-[#1E3A63] p-1.5 rounded-[8px] transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -85,7 +85,7 @@ export const Modal: React.FC<ModalProps> = ({
 
         {/* Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#076653] bg-[#061C18]/60">
+          <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#1E3A63] bg-[#071121]/60">
             {footer}
           </div>
         )}

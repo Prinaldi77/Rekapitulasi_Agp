@@ -188,7 +188,7 @@ export function printSuratKeputusanPDF(competitionName: string, leaderboard: any
       <!-- YELLOW BANNER HEADER EXACTLY LIKE PDF PAGE 4 -->
       <div class="banner-header">
         <h1>REKAPITULASI NILAI LKBB ${competitionName}</h1>
-        <h2>LOMBA AKTIVITAS GERAKAN PRAMUKA KE-III (AGP-III) SE-JAWA BARAT OPEN</h2>
+        <h2>LOMBA AKTIVITAS GERAKAN PRAMUKA KE-IV (AGP IV 2027) SE-JAWA BARAT OPEN</h2>
         <p>AMBALAN KI HAJAR DEWANTARA &amp; R.A KARTINI (04.105–04.106) • SMK NEGERI 1 SOREANG KAB. BANDUNG</p>
       </div>
 
@@ -225,10 +225,10 @@ export function printSuratKeputusanPDF(competitionName: string, leaderboard: any
 
         <div class="bottom-right">
           <p>Soreang, Kab. Bandung, ${currentDate}</p>
-          <p><strong>SANGGA KERJA AGP-III SMKN 1 SOREANG</strong></p>
+          <p><strong>SANGGA KERJA AGP IV 2027 SMKN 1 SOREANG</strong></p>
           <p><strong>KOORDINATOR DEWAN JURI &amp; REKAPITULASI</strong></p>
           <div class="signature-space"></div>
-          <p><strong><u>DEWAN KEHORMATAN &amp; JURI AGP-III</u></strong></p>
+          <p><strong><u>DEWAN KEHORMATAN &amp; JURI AGP IV 2027</u></strong></p>
         </div>
       </div>
 
@@ -323,7 +323,7 @@ export function printMateriLombaRecapPDF(jenjang: string, participants: any[]) {
 
       <div class="banner">
         <h1>REKAPITULASI KEJUARAAN MATERI TINGKAT ${jenjang === 'SD' ? 'SD/MI' : jenjang === 'SMP' ? 'SMP/MTS' : 'SMA/SMK/MA'}</h1>
-        <p>AKTIVITAS GERAKAN PRAMUKA III SE JAWA BARAT - SMKN 1 SOREANG KAB.BANDUNG 2026</p>
+        <p>AKTIVITAS GERAKAN PRAMUKA IV SE-JAWA BARAT - SMKN 1 SOREANG KAB. BANDUNG 2027</p>
       </div>
 
       <!-- PUTERA TABLE -->
@@ -534,7 +534,7 @@ export function printLembarPenilaianDetailPDF(sheetData: {
       <table class="excel-header">
         <tr>
           <td class="logo-box" rowspan="2">
-            <div style="font-size: 13px; font-weight: 900; color: #047857;">KIRANI AGP-III</div>
+            <div style="font-size: 13px; font-weight: 900; color: #0B1930;">AGP IV 2027</div>
             <div style="font-size: 7.5px; color: #334155; font-weight: bold;">SMKN 1 SOREANG</div>
             <div style="font-size: 7px; color: #475569;">GUDEP 04.105–04.106</div>
           </td>

@@ -23,18 +23,18 @@ export const Button: React.FC<ButtonProps> = ({
     'inline-flex items-center justify-center font-medium rounded-[8px] transition-all duration-200 active:scale-[0.98] focus:outline-none disabled:opacity-45 disabled:pointer-events-none cursor-pointer';
 
   const variants = {
-    // Electric Lime (#E3EF26) primary CTA with Deep Forest (#0C342C) text (14.2:1 AAA contrast)
+    // Golden Amber (#E89B00) primary CTA with Deep Navy (#0B1930) text
     primary:
-      'bg-[#E3EF26] hover:bg-[#eef842] text-[#0C342C] shadow-key-btn border border-[#E3EF26] font-bold',
-    // Rich Emerald (#076653) surface with inset highlight
+      'bg-[#E89B00] hover:bg-[#F5AE18] text-[#0B1930] shadow-key-btn border border-[#E89B00] font-bold',
+    // Navy (#1E3A63) surface with inset highlight
     secondary:
-      'bg-[#076653] hover:bg-[#097b64] text-[#ffffff] border border-[#E3EF26]/25 shadow-[rgba(227,239,38,0.08)_0px_1px_0px_0px_inset]',
+      'bg-[#1E3A63] hover:bg-[#25487A] text-[#ffffff] border border-[#E89B00]/25 shadow-[rgba(232,155,0,0.08)_0px_1px_0px_0px_inset]',
     // Ghost / Hairline border button on forest surface
     outline:
-      'bg-transparent hover:bg-[#076653]/50 text-[#B8D8D0] hover:text-[#E3EF26] border border-[#076653]',
+      'bg-transparent hover:bg-[#1E3A63]/50 text-[#C8D6EA] hover:text-[#E89B00] border border-[#1E3A63]',
     // Destructive action
     danger:
-      'bg-rose-950/70 hover:bg-rose-500 text-rose-300 hover:text-[#0C342C] border border-rose-500/40 font-semibold',
+      'bg-rose-950/70 hover:bg-rose-500 text-rose-300 hover:text-[#0B1930] border border-rose-500/40 font-semibold',
   };
 
   const sizes = {

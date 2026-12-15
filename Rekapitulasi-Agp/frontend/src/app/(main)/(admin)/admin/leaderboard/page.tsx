@@ -15,6 +15,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { generateSkPdf, printMateriLombaRecapPDF } from '@/lib/pdf';
+import { exportMasterRekapExcel } from '@/lib/excelExport';
 import { SchoolLevel } from '@/lib/dynamicStore';
 import { fetchLeaderboardFromApi, togglePublishStatusApi } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
@@ -29,6 +30,7 @@ interface ParticipantRecap {
   lkbbPbb: number;
   lkbbFavor: number;
   lkbbDanton: number;
+  penaltyTotal?: number;
   lkbbTotal: number;
   bankSoal: number | null;
   semaphore: number | null;
@@ -37,13 +39,14 @@ interface ParticipantRecap {
   kebersihan: number | null;
   fashionShow: number | null;
   administrasi: number | null;
+  fotoEkspresi?: number | null;
   materiTotal: number;
 }
 
 function getLkbbTierBadge(rank: number): { label: string; className: string } {
-  if (rank === 1) return { label: 'JUARA UTAMA 1 + UMUM', className: 'bg-[#E3EF26] text-[#0C342C] font-bold' };
-  if (rank === 2) return { label: 'JUARA UTAMA 2', className: 'bg-[#E3EF26] text-[#0C342C] font-bold' };
-  if (rank === 3) return { label: 'JUARA UTAMA 3', className: 'bg-[#E3EF26] text-[#0C342C] font-bold' };
+  if (rank === 1) return { label: 'JUARA UTAMA 1 + UMUM', className: 'bg-[#E89B00] text-[#0B1930] font-bold' };
+  if (rank === 2) return { label: 'JUARA UTAMA 2', className: 'bg-[#E89B00] text-[#0B1930] font-bold' };
+  if (rank === 3) return { label: 'JUARA UTAMA 3', className: 'bg-[#E89B00] text-[#0B1930] font-bold' };
   if (rank <= 6) return { label: `HARAPAN UTAMA ${rank - 3}`, className: 'bg-amber-400/20 text-amber-300 border border-amber-400/40' };
   if (rank <= 9) return { label: `JUARA MADYA ${rank - 6}`, className: 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40' };
   if (rank <= 12) return { label: `JUARA BINA ${rank - 9}`, className: 'bg-sky-400/20 text-sky-300 border border-sky-400/40' };
@@ -98,6 +101,7 @@ export default function GrandMasterLeaderboardPage() {
             lkbbPbb: item.pbbTotal || 0,
             lkbbFavor: item.variasiTotal || 0,
             lkbbDanton: item.dantonTotal || 0,
+            penaltyTotal: item.penaltyTotal || 0,
             lkbbTotal: item.grandTotal || 0,
             bankSoal: item.bankSoal ?? null,
             semaphore: item.semaphore ?? null,
@@ -106,6 +110,7 @@ export default function GrandMasterLeaderboardPage() {
             kebersihan: item.kebersihan ?? null,
             fashionShow: item.fashionShow ?? null,
             administrasi: item.administrasi ?? null,
+            fotoEkspresi: item.fotoEkspresi ?? null,
             materiTotal: item.materiTotal || 0,
           }));
           setParticipantsData(mapped);
@@ -173,7 +178,7 @@ export default function GrandMasterLeaderboardPage() {
       totalScore: activeTab === 'LKBB' ? p.lkbbTotal : p.materiTotal,
     }));
 
-    generateSkPdf(`LKBB REKAPITULASI RESMI AGP-III SMKN 1 SOREANG (${selectedJenjang})`, winnerData);
+    generateSkPdf(`LKBB REKAPITULASI RESMI AGP IV 2027 SMKN 1 SOREANG (${selectedJenjang})`, winnerData);
   };
 
   const getActiveScore = (p: ParticipantRecap) => {
@@ -229,7 +234,7 @@ export default function GrandMasterLeaderboardPage() {
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Rekapitulasi Nilai &amp; SK Juara
           </h1>
-          <p className="text-xs sm:text-sm text-[#B8D8D0]">
+          <p className="text-xs sm:text-sm text-[#C8D6EA]">
             Kalkulasi akumulasi nilai juri, cetak SK Penetapan Juara resmi PDF, dan kelola publish portal publik.
           </p>
         </div>
@@ -257,6 +262,17 @@ export default function GrandMasterLeaderboardPage() {
           <Button
             variant="outline"
             size="sm"
+            onClick={() => exportMasterRekapExcel(selectedJenjang, sortedParticipants)}
+            className="gap-2"
+            disabled={sortedParticipants.length === 0}
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            Export Excel (.xlsx)
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
             onClick={handlePrintLeaderboardPdf}
             className="gap-2"
             disabled={sortedParticipants.length === 0}
@@ -268,7 +284,7 @@ export default function GrandMasterLeaderboardPage() {
       </div>
 
       {/* Selector Tabs */}
-      <div className="flex flex-wrap gap-2 bg-[#082620] border border-white/[0.06] p-1.5 rounded-xl key-card">
+      <div className="flex flex-wrap gap-2 bg-[#112340] border border-white/[0.06] p-1.5 rounded-xl key-card">
         {[
           { key: 'LKBB', label: 'REKAP LKBB (21 PIALA)', icon: Target },
           { key: 'MATERI_LOMBA', label: 'REKAP MATERI PRAMUKA A-E (PA/PI)', icon: Award },
@@ -283,8 +299,8 @@ export default function GrandMasterLeaderboardPage() {
               onClick={() => setActiveTab(tab.key as any)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono tracking-wider uppercase transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30 shadow-sm'
-                  : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                  ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30 shadow-sm'
+                  : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
               }`}
             >
               <IconComponent className="w-3.5 h-3.5" />
@@ -316,7 +332,7 @@ export default function GrandMasterLeaderboardPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="py-2 text-xs"
-            icon={<Search className="w-3.5 h-3.5 text-[#7AA89C]" />}
+            icon={<Search className="w-3.5 h-3.5 text-[#8EA4C4]" />}
           />
         </div>
       </div>
@@ -324,27 +340,27 @@ export default function GrandMasterLeaderboardPage() {
       {/* Quick Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="p-5">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#7AA89C] block mb-1.5">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#8EA4C4] block mb-1.5">
             TOTAL REGU / TIM ({selectedJenjang})
           </span>
           <span className="text-2xl font-semibold text-white font-mono">
-            {totalTeams} <span className="text-xs font-normal text-[#B8D8D0]">Tim</span>
+            {totalTeams} <span className="text-xs font-normal text-[#C8D6EA]">Tim</span>
           </span>
         </Card>
         <Card className="p-5">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#7AA89C] block mb-1.5">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#8EA4C4] block mb-1.5">
             SKOR TERTINGGI (TOP 1)
           </span>
-          <span className="text-2xl font-semibold text-[#E3EF26] font-mono">
-            {highestScore} <span className="text-xs font-normal text-[#B8D8D0]">Pts</span>
+          <span className="text-2xl font-semibold text-[#E89B00] font-mono">
+            {highestScore} <span className="text-xs font-normal text-[#C8D6EA]">Pts</span>
           </span>
         </Card>
         <Card className="p-5">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#7AA89C] block mb-1.5">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#8EA4C4] block mb-1.5">
             RATA-RATA SKOR JENJANG
           </span>
           <span className="text-2xl font-semibold text-[#56c2ff] font-mono">
-            {averageScore} <span className="text-xs font-normal text-[#B8D8D0]">Pts</span>
+            {averageScore} <span className="text-xs font-normal text-[#C8D6EA]">Pts</span>
           </span>
         </Card>
       </div>
@@ -371,14 +387,14 @@ export default function GrandMasterLeaderboardPage() {
                     <Medal className="w-3 h-3" />
                     JUARA 2
                   </Badge>
-                  <span className="text-xs font-mono text-[#7AA89C]">{secondPlace.noTampil}</span>
+                  <span className="text-xs font-mono text-[#8EA4C4]">{secondPlace.noTampil}</span>
                 </div>
                 <div className="space-y-1 mb-4">
                   <div className="font-medium text-base text-white truncate">{secondPlace.teamName}</div>
-                  <div className="text-xs text-[#B8D8D0] truncate">{secondPlace.schoolName}</div>
+                  <div className="text-xs text-[#C8D6EA] truncate">{secondPlace.schoolName}</div>
                 </div>
                 <div className="pt-3 border-t border-white/[0.06] flex items-baseline justify-between">
-                  <span className="text-xs font-mono uppercase text-[#7AA89C]">TOTAL SKOR</span>
+                  <span className="text-xs font-mono uppercase text-[#8EA4C4]">TOTAL SKOR</span>
                   <span className="text-lg font-mono font-semibold text-[#56c2ff]">
                     {getActiveScore(secondPlace)} pts
                   </span>
@@ -388,21 +404,21 @@ export default function GrandMasterLeaderboardPage() {
 
             {/* 1st Place Champion Podium */}
             {firstPlace && (
-              <Card className="p-6 border-[#E3EF26]/40 bg-gradient-to-b from-[#076653]/30 to-[#082620] flex flex-col justify-between order-1 md:order-2">
+              <Card className="p-6 border-[#E89B00]/40 bg-gradient-to-b from-[#1E3A63]/30 to-[#112340] flex flex-col justify-between order-1 md:order-2">
                 <div className="flex items-center justify-between mb-3">
                   <Badge variant="primary" className="gap-1">
                     <Trophy className="w-3 h-3" />
                     JUARA 1 / CHAMPION
                   </Badge>
-                  <span className="text-xs font-mono text-[#E3EF26]">{firstPlace.noTampil}</span>
+                  <span className="text-xs font-mono text-[#E89B00]">{firstPlace.noTampil}</span>
                 </div>
                 <div className="space-y-1 mb-5">
                   <div className="font-semibold text-lg text-white truncate">{firstPlace.teamName}</div>
                   <div className="text-xs text-[#ffffff] truncate">{firstPlace.schoolName}</div>
                 </div>
                 <div className="pt-3 border-t border-white/[0.08] flex items-baseline justify-between">
-                  <span className="text-xs font-mono uppercase text-[#B8D8D0]">TOTAL SKOR</span>
-                  <span className="text-xl font-mono font-semibold text-[#E3EF26]">
+                  <span className="text-xs font-mono uppercase text-[#C8D6EA]">TOTAL SKOR</span>
+                  <span className="text-xl font-mono font-semibold text-[#E89B00]">
                     {getActiveScore(firstPlace)} pts
                   </span>
                 </div>
@@ -417,15 +433,15 @@ export default function GrandMasterLeaderboardPage() {
                     <Medal className="w-3 h-3" />
                     JUARA 3
                   </Badge>
-                  <span className="text-xs font-mono text-[#7AA89C]">{thirdPlace.noTampil}</span>
+                  <span className="text-xs font-mono text-[#8EA4C4]">{thirdPlace.noTampil}</span>
                 </div>
                 <div className="space-y-1 mb-4">
                   <div className="font-medium text-base text-white truncate">{thirdPlace.teamName}</div>
-                  <div className="text-xs text-[#B8D8D0] truncate">{thirdPlace.schoolName}</div>
+                  <div className="text-xs text-[#C8D6EA] truncate">{thirdPlace.schoolName}</div>
                 </div>
                 <div className="pt-3 border-t border-white/[0.06] flex items-baseline justify-between">
-                  <span className="text-xs font-mono uppercase text-[#7AA89C]">TOTAL SKOR</span>
-                  <span className="text-lg font-mono font-semibold text-[#E3EF26]">
+                  <span className="text-xs font-mono uppercase text-[#8EA4C4]">TOTAL SKOR</span>
+                  <span className="text-lg font-mono font-semibold text-[#E89B00]">
                     {getActiveScore(thirdPlace)} pts
                   </span>
                 </div>
@@ -440,7 +456,7 @@ export default function GrandMasterLeaderboardPage() {
                 /* LKBB Table List */
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#7AA89C] tracking-wider bg-[#061C18]">
+                    <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#8EA4C4] tracking-wider bg-[#071121]">
                       <th className="py-3.5 px-4">Rank</th>
                       <th className="py-3.5 px-4">Dada</th>
                       <th className="py-3.5 px-4">Basis Sekolah</th>
@@ -469,10 +485,10 @@ export default function GrandMasterLeaderboardPage() {
                                 #{rank}
                               </Badge>
                             ) : (
-                              <span className="text-[#7AA89C]">#{rank}</span>
+                              <span className="text-[#8EA4C4]">#{rank}</span>
                             )}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-[#E3EF26]">{item.noTampil}</td>
+                          <td className="py-3.5 px-4 font-mono text-[#E89B00]">{item.noTampil}</td>
                           <td className="py-3.5 px-4 font-medium text-white text-sm">
                             {item.schoolName}
                           </td>
@@ -502,7 +518,7 @@ export default function GrandMasterLeaderboardPage() {
                 /* Akumulasi Piala Bergilir Juara Umum (106 Piala) */
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#7AA89C] tracking-wider bg-[#061C18]">
+                    <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#8EA4C4] tracking-wider bg-[#071121]">
                       <th className="py-3.5 px-4">Rank</th>
                       <th className="py-3.5 px-4">Dada</th>
                       <th className="py-3.5 px-4">Basis / Pangkalan Sekolah</th>
@@ -522,18 +538,18 @@ export default function GrandMasterLeaderboardPage() {
                             {idx === 0 ? (
                               <Badge variant="primary" className="font-mono">JUARA UMUM</Badge>
                             ) : (
-                              <span className="text-[#7AA89C]">#{idx + 1}</span>
+                              <span className="text-[#8EA4C4]">#{idx + 1}</span>
                             )}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-[#E3EF26]">{item.noTampil}</td>
+                          <td className="py-3.5 px-4 font-mono text-[#E89B00]">{item.noTampil}</td>
                           <td className="py-3.5 px-4">
                             <div className="font-medium text-white text-sm">{item.schoolName}</div>
-                            <div className="text-xs text-[#7AA89C]">{item.teamName} ({item.gender})</div>
+                            <div className="text-xs text-[#8EA4C4]">{item.teamName} ({item.gender})</div>
                           </td>
                           <td className="py-3.5 px-4 text-center font-mono text-white">{item.lkbbTotal} pts</td>
                           <td className="py-3.5 px-4 text-center font-mono text-white">{item.materiTotal} pts</td>
                           <td className="py-3.5 px-4 text-center font-mono text-white">{khusus} pts</td>
-                          <td className="py-3.5 px-4 text-right font-mono font-bold text-[#E3EF26] text-sm">
+                          <td className="py-3.5 px-4 text-right font-mono font-bold text-[#E89B00] text-sm">
                             {grand} pts
                           </td>
                         </tr>
@@ -545,7 +561,7 @@ export default function GrandMasterLeaderboardPage() {
                 /* Materi Lomba Table list */
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#7AA89C] tracking-wider bg-[#061C18]">
+                    <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#8EA4C4] tracking-wider bg-[#071121]">
                       <th className="py-3.5 px-4">Rank</th>
                       <th className="py-3.5 px-4">Dada</th>
                       <th className="py-3.5 px-4">Nama Regu</th>
@@ -574,10 +590,10 @@ export default function GrandMasterLeaderboardPage() {
                               #{idx + 1}
                             </Badge>
                           ) : (
-                            <span className="text-[#7AA89C]">#{idx + 1}</span>
+                            <span className="text-[#8EA4C4]">#{idx + 1}</span>
                           )}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-[#E3EF26]">{item.noTampil}</td>
+                        <td className="py-3.5 px-4 font-mono text-[#E89B00]">{item.noTampil}</td>
                         <td className="py-3.5 px-4 font-medium text-white text-sm">
                           {item.teamName}
                         </td>
@@ -586,7 +602,7 @@ export default function GrandMasterLeaderboardPage() {
                             {item.gender}
                           </Badge>
                         </td>
-                        <td className="py-3.5 px-4 text-[#B8D8D0]">{item.schoolName}</td>
+                        <td className="py-3.5 px-4 text-[#C8D6EA]">{item.schoolName}</td>
                         <td className="py-3.5 px-4 text-center font-mono text-[#ffffff]">
                           {item.bankSoal !== null ? (
                             item.bankSoal
@@ -643,7 +659,7 @@ export default function GrandMasterLeaderboardPage() {
                 /* Khusus Table list */
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#7AA89C] tracking-wider bg-[#061C18]">
+                    <tr className="border-b border-white/[0.06] text-xs font-mono uppercase text-[#8EA4C4] tracking-wider bg-[#071121]">
                       <th className="py-3.5 px-4">Rank</th>
                       <th className="py-3.5 px-4">Dada</th>
                       <th className="py-3.5 px-4">Nama Regu / Pangkalan</th>
@@ -667,13 +683,13 @@ export default function GrandMasterLeaderboardPage() {
                               #{idx + 1}
                             </Badge>
                           ) : (
-                            <span className="text-[#7AA89C]">#{idx + 1}</span>
+                            <span className="text-[#8EA4C4]">#{idx + 1}</span>
                           )}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-[#E3EF26]">{item.noTampil}</td>
+                        <td className="py-3.5 px-4 font-mono text-[#E89B00]">{item.noTampil}</td>
                         <td className="py-3.5 px-4">
                           <h3 className="font-medium text-white text-sm">{item.teamName}</h3>
-                          <p className="text-[#B8D8D0] text-xs">
+                          <p className="text-[#C8D6EA] text-xs">
                             {item.schoolName} ({item.gender})
                           </p>
                         </td>
@@ -736,9 +752,9 @@ export default function GrandMasterLeaderboardPage() {
         }
       >
         <div className="space-y-3">
-          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#061C18] border border-white/[0.06]">
-            <AlertTriangle className="w-5 h-5 text-[#E3EF26] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#B8D8D0] leading-relaxed">
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#071121] border border-white/[0.06]">
+            <AlertTriangle className="w-5 h-5 text-[#E89B00] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#C8D6EA] leading-relaxed">
               {isPublished
                 ? `Menyembunyikan papan skor jenjang ${selectedJenjang} akan menutup akses publik pada halaman Pengumuman Juara (/live-score).`
                 : `Mempublikasikan hasil jenjang ${selectedJenjang} akan membuka seluruh peringkat dan skor resmi kepada publik di halaman Pengumuman Juara (/live-score).`}

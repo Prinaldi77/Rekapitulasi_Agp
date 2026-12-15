@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { generateSkPdf, printMateriLombaRecapPDF } from '@/lib/pdf';
 import { SchoolLevel } from '@/lib/dynamicStore';
@@ -26,22 +25,10 @@ import {
 
 const EASE_AWWWARDS: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const TrophyShowcaseCanvas = dynamic(
-  () => import('@/components/three/TrophyShowcaseCanvas'),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-[280px] sm:h-[320px] bg-[#061A15] flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-[#17483D] border-t-[#E3EF26] animate-spin" />
-      </div>
-    ),
-  }
-);
-
 function getOfficialLkbbTier(rank: number): { title: string; pillClass: string } {
-  if (rank === 1) return { title: 'JUARA UTAMA 1 + UMUM', pillClass: 'bg-[#E3EF26] text-[#0C342C] font-black' };
-  if (rank === 2) return { title: 'JUARA UTAMA 2', pillClass: 'bg-[#E3EF26] text-[#0C342C] font-bold' };
-  if (rank === 3) return { title: 'JUARA UTAMA 3', pillClass: 'bg-[#E3EF26] text-[#0C342C] font-bold' };
+  if (rank === 1) return { title: 'JUARA UTAMA 1 + UMUM', pillClass: 'bg-[#E89B00] text-[#0B1930] font-black' };
+  if (rank === 2) return { title: 'JUARA UTAMA 2', pillClass: 'bg-[#E89B00] text-[#0B1930] font-bold' };
+  if (rank === 3) return { title: 'JUARA UTAMA 3', pillClass: 'bg-[#E89B00] text-[#0B1930] font-bold' };
   if (rank <= 6) return { title: `HARAPAN UTAMA ${rank - 3}`, pillClass: 'bg-amber-400/20 text-amber-300 border border-amber-400/40 font-semibold' };
   if (rank <= 9) return { title: `JUARA MADYA ${rank - 6}`, pillClass: 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 font-semibold' };
   if (rank <= 12) return { title: `JUARA BINA ${rank - 9}`, pillClass: 'bg-sky-400/20 text-sky-300 border border-sky-400/40 font-semibold' };
@@ -225,7 +212,7 @@ export default function WinnerAnnouncementPage() {
     return w.totalScore;
   };
 
-  const categoryTitle = `LKBB RESMI AGP-III SMKN 1 SOREANG (JENJANG ${selectedJenjang})`;
+  const categoryTitle = `LKBB RESMI AGP IV 2027 SMKN 1 SOREANG (JENJANG ${selectedJenjang})`;
 
   const handleDownloadPdf = () => {
     if (activeCategoryTab === 'MATERI') {
@@ -265,13 +252,13 @@ export default function WinnerAnnouncementPage() {
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header Section */}
-      <div className="pb-6 border-b border-[#123E34] flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+      <div className="pb-6 border-b border-[#1E3A63] flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_AWWWARDS }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#0A2620] border border-[#1E564A] text-xs font-mono font-semibold tracking-wider text-[#E3EF26] mb-3"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#162E52] border border-[#25487A] text-xs font-mono font-semibold tracking-wider text-[#E89B00] mb-3"
           >
             <Trophy className="w-4 h-4" />
             <span>
@@ -286,11 +273,11 @@ export default function WinnerAnnouncementPage() {
               transition={{ duration: 0.75, ease: EASE_AWWWARDS }}
               className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight"
             >
-              Pengumuman Juara <span className="text-[#E3EF26]">&amp; SK Resmi.</span>
+              Pengumuman Juara <span className="text-[#E89B00]">&amp; SK Resmi.</span>
             </motion.h1>
           </div>
-          <p className="text-xs sm:text-sm text-[#C5E0D8] mt-2 max-w-xl leading-relaxed">
-            Daftar pemenang resmi terverifikasi Dewan Juri AGP-III SMKN 1 Soreang (total 106 kategori
+          <p className="text-xs sm:text-sm text-[#C8D6EA] mt-2 max-w-xl leading-relaxed">
+            Daftar pemenang resmi terverifikasi Dewan Juri AGP IV 2027 SMKN 1 Soreang (total 106 kategori
             piala kejuaraan umum) beserta unduhan Surat Keputusan (SK) Penetapan Juara.
           </p>
         </div>
@@ -305,8 +292,8 @@ export default function WinnerAnnouncementPage() {
           <span
             className={`px-4 py-2 rounded-lg text-xs font-mono font-bold border flex items-center gap-2 ${
               isPublished
-                ? 'bg-[#E3EF26] text-[#0C342C] border-[#E3EF26] shadow-sm'
-                : 'bg-[#0A2620] text-[#E3EF26] border-[#1E564A]'
+                ? 'bg-[#E89B00] text-[#0B1930] border-[#E89B00] shadow-sm'
+                : 'bg-[#162E52] text-[#E89B00] border-[#25487A]'
             }`}
           >
             {isPublished ? <Unlock className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
@@ -330,7 +317,7 @@ export default function WinnerAnnouncementPage() {
 
       {/* Filter Jenjang & Category Switcher */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#0A2620] border border-[#1E564A] overflow-x-auto max-w-full">
+        <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#162E52] border border-[#25487A] overflow-x-auto max-w-full">
           {(['SD', 'SMP', 'SMA'] as const).map((lvl) => {
             const active = selectedJenjang === lvl;
             const golLabel =
@@ -345,14 +332,14 @@ export default function WinnerAnnouncementPage() {
                 type="button"
                 onClick={() => setSelectedJenjang(lvl)}
                 className={`relative px-4 py-2 rounded-lg text-xs font-mono font-bold tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
-                  active ? 'text-[#0C342C]' : 'text-[#C5E0D8] hover:text-white'
+                  active ? 'text-[#0B1930]' : 'text-[#C8D6EA] hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="score-jenjang-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-[#E3EF26]"
+                    className="absolute inset-0 rounded-lg bg-[#E89B00]"
                   />
                 )}
                 <span className="relative z-10">{golLabel}</span>
@@ -361,7 +348,7 @@ export default function WinnerAnnouncementPage() {
           })}
         </div>
 
-        <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#0A2620] border border-[#1E564A] overflow-x-auto max-w-full">
+        <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#162E52] border border-[#25487A] overflow-x-auto max-w-full">
           {[
             { key: 'LKBB', label: 'LKBB (21 PIALA)', icon: Target },
             { key: 'MATERI', label: 'MATERI KEPRAMUKAAN (PA/PI)', icon: Award },
@@ -376,8 +363,8 @@ export default function WinnerAnnouncementPage() {
                 onClick={() => setActiveCategoryTab(tab.key as any)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-[#0E332B] text-[#E3EF26] border border-[#E3EF26]/50'
-                    : 'text-[#C5E0D8] hover:text-white'
+                    ? 'bg-[#162E52] text-[#E89B00] border border-[#E89B00]/50'
+                    : 'text-[#C8D6EA] hover:text-white'
                 }`}
               >
                 <IconComp className="w-4 h-4" />
@@ -394,33 +381,42 @@ export default function WinnerAnnouncementPage() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE_AWWWARDS }}
-          className="rounded-3xl bg-[#08231D] border border-[#17483D] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12"
+          className="rounded-3xl bg-[#112340] border border-[#1E3A63] overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12"
         >
-          {/* Interactive 3D Sealed Trophy Vault */}
-          <div className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-[#123E34]">
-            <TrophyShowcaseCanvas mode="sealed" jenjangLabel={selectedJenjang} />
+          {/* Trophy Showcase Card */}
+          <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] bg-[#071121] overflow-hidden border-b lg:border-b-0 lg:border-r border-[#1E3A63]">
+            <img
+              src="/images/landing/card-trophy.jpg"
+              alt="Piala Kejuaraan AGP IV 2027"
+              className="h-full w-full object-cover object-center opacity-85"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0B1930]/60 via-transparent to-[#112340]" />
+            <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0B1930]/90 border border-[#E89B00]/50 text-xs font-mono uppercase tracking-wider text-[#E89B00]">
+              <Lock className="w-3.5 h-3.5" />
+              <span>ENCRYPTED SCOREBOARD</span>
+            </div>
           </div>
 
           {/* Official Sealed Notice */}
           <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#0E332B] border border-[#1E564A] text-xs font-mono uppercase tracking-wider text-[#E3EF26] w-fit">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#162E52] border border-[#25487A] text-xs font-mono uppercase tracking-wider text-[#E89B00] w-fit">
               <ShieldCheck className="w-4 h-4" />
               <span>REKAPITULASI PENILAIAN RAHASIA</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
-              Pengumuman Juara Jenjang <span className="text-[#E3EF26]">{selectedJenjang}</span>{' '}
+              Pengumuman Juara Jenjang <span className="text-[#E89B00]">{selectedJenjang}</span>{' '}
               Masih Disegel.
             </h2>
 
-            <p className="text-sm text-[#C5E0D8] leading-relaxed">
+            <p className="text-sm text-[#C8D6EA] leading-relaxed">
               Seluruh akumulasi nilai juri dan perolehan juara jenjang{' '}
               <strong className="text-white">{selectedJenjang}</strong> saat ini sedang dalam
               proses verifikasi oleh Dewan Juri &amp; Grand Master Rekapitulasi.
             </p>
 
-            <div className="p-4 rounded-xl bg-[#07201B] border border-[#123E34] text-xs text-[#A7C7BE] space-y-1">
-              <div className="font-mono font-bold text-[#E3EF26] uppercase tracking-wider text-xs">
+            <div className="p-4 rounded-xl bg-[#0B1930] border border-[#1E3A63] text-xs text-[#8EA4C4] space-y-1">
+              <div className="font-mono font-bold text-[#E89B00] uppercase tracking-wider text-xs">
                 JADWAL BUKA SEGEL OTOMATIS
               </div>
               <p className="leading-relaxed">
@@ -436,11 +432,11 @@ export default function WinnerAnnouncementPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Admin Preview Banner */}
           {!isPublished && user && (
-            <div className="lg:col-span-12 p-4 sm:px-6 rounded-xl bg-[#0A2620] border border-[#E3EF26]/50 text-white text-xs flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div className="lg:col-span-12 p-4 sm:px-6 rounded-xl bg-[#162E52] border border-[#E89B00]/50 text-white text-xs flex flex-wrap items-center justify-between gap-3 shadow-sm">
               <div className="flex items-center gap-2.5">
-                <Eye className="w-4 h-4 text-[#E3EF26] shrink-0" />
+                <Eye className="w-4 h-4 text-[#E89B00] shrink-0" />
                 <span>
-                  <strong className="text-[#E3EF26] font-mono">
+                  <strong className="text-[#E89B00] font-mono">
                     MODE PRATINJAU PANITIA (LOCKED):
                   </strong>{' '}
                   Halaman ini masih terkunci bagi pengunjung umum sampai Grand Master mengaktifkan
@@ -457,10 +453,10 @@ export default function WinnerAnnouncementPage() {
 
           {/* Left 8 Cols: Standings Leaderboard */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-2xl bg-[#08231D] border border-[#17483D] p-6 sm:p-7 shadow-sm">
-              <div className="border-b border-[#123E34] pb-4 mb-6 flex justify-between items-center gap-3 flex-wrap">
+            <div className="rounded-2xl bg-[#112340] border border-[#1E3A63] p-6 sm:p-7 shadow-sm">
+              <div className="border-b border-[#1E3A63] pb-4 mb-6 flex justify-between items-center gap-3 flex-wrap">
                 <div className="flex items-center gap-2.5">
-                  <Trophy className="w-4 h-4 text-[#E3EF26]" />
+                  <Trophy className="w-4 h-4 text-[#E89B00]" />
                   <h3 className="text-sm font-bold uppercase text-white tracking-wider">
                     {isPublished
                       ? `Klasemen Akhir Juara (${selectedJenjang})`
@@ -487,54 +483,54 @@ export default function WinnerAnnouncementPage() {
                 <div className="space-y-6">
                   {/* Visual Podium Showcase */}
                   {currentWinners.length >= 3 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 border-b border-[#123E34] items-end">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 border-b border-[#1E3A63] items-end">
                       {/* 2nd Place */}
-                      <div className="p-5 rounded-xl bg-[#07201B] border border-[#1E564A] flex flex-col items-center text-center order-2 sm:order-1">
+                      <div className="p-5 rounded-xl bg-[#0B1930] border border-[#25487A] flex flex-col items-center text-center order-2 sm:order-1">
                         <Medal className="w-6 h-6 text-white mb-2" />
-                        <span className="text-xs font-mono uppercase text-[#A7C7BE]">
+                        <span className="text-xs font-mono uppercase text-[#8EA4C4]">
                           {currentWinners[1]?.badgeTitle || 'JUARA 2'}
                         </span>
                         <div className="font-bold text-sm text-white truncate max-w-full mt-1">
                           {currentWinners[1]?.teamName}
                         </div>
-                        <div className="text-xs text-[#A7C7BE] truncate max-w-full mb-3">
+                        <div className="text-xs text-[#8EA4C4] truncate max-w-full mb-3">
                           {currentWinners[1]?.schoolName}
                         </div>
-                        <span className="px-3 py-1 rounded-md bg-[#0E332B] font-mono text-xs font-bold text-white border border-[#1E564A]">
+                        <span className="px-3 py-1 rounded-md bg-[#162E52] font-mono text-xs font-bold text-white border border-[#25487A]">
                           {getDisplayedScore(currentWinners[1])} PTS
                         </span>
                       </div>
 
                       {/* 1st Place */}
-                      <div className="p-6 rounded-xl bg-[#0E332B] border border-[#E3EF26] flex flex-col items-center text-center order-1 sm:order-2 shadow-sm">
-                        <Crown className="w-8 h-8 text-[#E3EF26] mb-2" />
-                        <span className="text-xs font-mono font-bold uppercase text-[#E3EF26]">
+                      <div className="p-6 rounded-xl bg-[#162E52] border border-[#E89B00] flex flex-col items-center text-center order-1 sm:order-2 shadow-sm">
+                        <Crown className="w-8 h-8 text-[#E89B00] mb-2" />
+                        <span className="text-xs font-mono font-bold uppercase text-[#E89B00]">
                           {currentWinners[0]?.badgeTitle || 'JUARA 1 UTAMA'}
                         </span>
                         <div className="font-black text-base text-white truncate max-w-full mt-1">
                           {currentWinners[0]?.teamName}
                         </div>
-                        <div className="text-xs text-[#C5E0D8] truncate max-w-full mb-3">
+                        <div className="text-xs text-[#C8D6EA] truncate max-w-full mb-3">
                           {currentWinners[0]?.schoolName}
                         </div>
-                        <span className="px-3.5 py-1.5 rounded-md bg-[#E3EF26] font-mono text-xs font-black text-[#0C342C]">
+                        <span className="px-3.5 py-1.5 rounded-md bg-[#E89B00] font-mono text-xs font-black text-[#0B1930]">
                           {getDisplayedScore(currentWinners[0])} PTS
                         </span>
                       </div>
 
                       {/* 3rd Place */}
-                      <div className="p-5 rounded-xl bg-[#07201B] border border-[#1E564A] flex flex-col items-center text-center order-3">
-                        <Award className="w-6 h-6 text-[#C5E0D8] mb-2" />
-                        <span className="text-xs font-mono uppercase text-[#A7C7BE]">
+                      <div className="p-5 rounded-xl bg-[#0B1930] border border-[#25487A] flex flex-col items-center text-center order-3">
+                        <Award className="w-6 h-6 text-[#C8D6EA] mb-2" />
+                        <span className="text-xs font-mono uppercase text-[#8EA4C4]">
                           {currentWinners[2]?.badgeTitle || 'JUARA 3'}
                         </span>
                         <div className="font-bold text-sm text-white truncate max-w-full mt-1">
                           {currentWinners[2]?.teamName}
                         </div>
-                        <div className="text-xs text-[#A7C7BE] truncate max-w-full mb-3">
+                        <div className="text-xs text-[#8EA4C4] truncate max-w-full mb-3">
                           {currentWinners[2]?.schoolName}
                         </div>
-                        <span className="px-3 py-1 rounded-md bg-[#0E332B] font-mono text-xs font-bold text-white border border-[#1E564A]">
+                        <span className="px-3 py-1 rounded-md bg-[#162E52] font-mono text-xs font-bold text-white border border-[#25487A]">
                           {getDisplayedScore(currentWinners[2])} PTS
                         </span>
                       </div>
@@ -553,16 +549,16 @@ export default function WinnerAnnouncementPage() {
                           transition={{ duration: 0.4, delay: idx * 0.02, ease: EASE_AWWWARDS }}
                           className={`p-4 sm:p-5 rounded-xl border transition-all flex items-center justify-between gap-4 ${
                             winner.rank === 1
-                              ? 'bg-[#0E332B] border-[#E3EF26]'
-                              : 'bg-[#07201B] border-[#1E564A] hover:border-[#1E564A]'
+                              ? 'bg-[#162E52] border-[#E89B00]'
+                              : 'bg-[#0B1930] border-[#25487A] hover:border-[#25487A]'
                           }`}
                         >
                           <div className="flex items-center gap-3.5 min-w-0">
                             <div
                               className={`w-11 h-11 rounded-lg flex items-center justify-center font-mono font-black text-sm shrink-0 ${
                                 winner.rank === 1 || winner.rank === 2
-                                  ? 'bg-[#E3EF26] text-[#0C342C]'
-                                  : 'bg-[#0A2620] text-white border border-[#1E564A]'
+                                  ? 'bg-[#E89B00] text-[#0B1930]'
+                                  : 'bg-[#162E52] text-white border border-[#25487A]'
                               }`}
                             >
                               #{winner.rank}
@@ -572,18 +568,18 @@ export default function WinnerAnnouncementPage() {
                                 <h4 className="text-sm sm:text-base font-bold text-white truncate">
                                   {winner.teamName}
                                 </h4>
-                                <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#0A2620] text-[#E3EF26] border border-[#1E564A]">
+                                <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#162E52] text-[#E89B00] border border-[#25487A]">
                                   {winner.noTampil}
                                 </span>
                                 <span className={`text-xs font-mono px-2.5 py-0.5 rounded ${winner.badgeBg}`}>
                                   {winner.badgeTitle}
                                 </span>
                               </div>
-                              <p className="text-xs text-[#A7C7BE] truncate mt-0.5">
+                              <p className="text-xs text-[#8EA4C4] truncate mt-0.5">
                                 {winner.schoolName}
                               </p>
                               {activeCategoryTab === 'LKBB' && (
-                                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#C5E0D8] mt-1">
+                                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#C8D6EA] mt-1">
                                   <span>PBB: <strong className="text-white">{winner.pbbTotal}</strong></span>
                                   <span>•</span>
                                   <span>Vafor: <strong className="text-white">{winner.variasiTotal}</strong></span>
@@ -598,7 +594,7 @@ export default function WinnerAnnouncementPage() {
                             <div className="text-lg font-black text-white">
                               {getDisplayedScore(winner)}
                             </div>
-                            <div className="text-xs text-[#E3EF26] uppercase tracking-wider font-bold">
+                            <div className="text-xs text-[#E89B00] uppercase tracking-wider font-bold">
                               TOTAL SKOR
                             </div>
                           </div>
@@ -613,9 +609,18 @@ export default function WinnerAnnouncementPage() {
 
           {/* Right 4 Cols: 106 Piala Breakdown & Live Activity Feed */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="rounded-2xl bg-[#08231D] border border-[#17483D] overflow-hidden shadow-sm">
-              <div className="border-b border-[#123E34]">
-                <TrophyShowcaseCanvas mode="unlocked" jenjangLabel={selectedJenjang} compact />
+            <div className="rounded-2xl bg-[#112340] border border-[#1E3A63] overflow-hidden shadow-sm">
+              <div className="relative h-44 w-full bg-[#071121] border-b border-[#1E3A63]">
+                <img
+                  src="/images/landing/card-trophy.jpg"
+                  alt="Piala AGP IV 2027"
+                  className="h-full w-full object-cover object-center opacity-85"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#112340] via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#0B1930]/90 border border-[#E89B00]/50 text-xs font-mono font-bold text-[#E89B00]">
+                  <Crown className="w-3.5 h-3.5" />
+                  <span>106 PIALA JUKLAK RESMI</span>
+                </div>
               </div>
               <div className="p-5 space-y-4">
                 <div className="space-y-2 text-xs">
@@ -623,43 +628,43 @@ export default function WinnerAnnouncementPage() {
                     Struktur Kejuaraan Resmi AGP
                   </h4>
                   <div className="grid grid-cols-1 gap-2">
-                    <div className="p-2.5 rounded-lg bg-[#07201B] border border-[#123E34] flex justify-between items-center">
-                      <span className="text-[#C5E0D8]">LKBB (Utama s/d Caraka)</span>
-                      <span className="font-mono font-bold text-[#E3EF26]">21 Piala/Gol</span>
+                    <div className="p-2.5 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex justify-between items-center">
+                      <span className="text-[#C8D6EA]">LKBB (Utama s/d Caraka)</span>
+                      <span className="font-mono font-bold text-[#E89B00]">21 Piala/Gol</span>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-[#07201B] border border-[#123E34] flex justify-between items-center">
-                      <span className="text-[#C5E0D8]">PBB, Vafor &amp; Danton Terbaik</span>
-                      <span className="font-mono font-bold text-[#E3EF26]">9 Piala/Gol</span>
+                    <div className="p-2.5 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex justify-between items-center">
+                      <span className="text-[#C8D6EA]">PBB, Vafor &amp; Danton Terbaik</span>
+                      <span className="font-mono font-bold text-[#E89B00]">9 Piala/Gol</span>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-[#07201B] border border-[#123E34] flex justify-between items-center">
-                      <span className="text-[#C5E0D8]">Materi Pramuka PA &amp; PI (1-3)</span>
-                      <span className="font-mono font-bold text-[#E3EF26]">24 Piala/Gol</span>
+                    <div className="p-2.5 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex justify-between items-center">
+                      <span className="text-[#C8D6EA]">Materi Pramuka PA &amp; PI (1-3)</span>
+                      <span className="font-mono font-bold text-[#E89B00]">24 Piala/Gol</span>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-[#07201B] border border-[#123E34] flex justify-between items-center">
-                      <span className="text-[#C5E0D8]">Admin, Fashion, Barak &amp; Foto</span>
-                      <span className="font-mono font-bold text-[#E3EF26]">Piala Tetap</span>
+                    <div className="p-2.5 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex justify-between items-center">
+                      <span className="text-[#C8D6EA]">Admin, Fashion, Barak &amp; Foto</span>
+                      <span className="font-mono font-bold text-[#E89B00]">Piala Tetap</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="border-t border-[#123E34] pt-4">
+                <div className="border-t border-[#1E3A63] pt-4">
                   <div className="pb-3 flex items-center gap-2">
-                    <Radio className="w-4 h-4 text-[#E3EF26]" />
+                    <Radio className="w-4 h-4 text-[#E89B00]" />
                     <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
                       Aktivitas Arena Live
                     </h3>
                   </div>
                   {feed.length === 0 ? (
-                    <p className="text-xs text-[#A7C7BE]">Belum ada aktivitas arena terbaru.</p>
+                    <p className="text-xs text-[#8EA4C4]">Belum ada aktivitas arena terbaru.</p>
                   ) : (
                     <div className="space-y-2.5">
                       {feed.map((item) => (
                         <div
                           key={item.id}
-                          className="p-3 rounded-lg bg-[#07201B] border border-[#123E34] text-xs text-white"
+                          className="p-3 rounded-lg bg-[#0B1930] border border-[#1E3A63] text-xs text-white"
                         >
                           <p className="leading-relaxed">{item.message}</p>
-                          <span className="text-xs font-mono text-[#E3EF26] mt-1 block">
+                          <span className="text-xs font-mono text-[#E89B00] mt-1 block">
                             {item.time}
                           </span>
                         </div>

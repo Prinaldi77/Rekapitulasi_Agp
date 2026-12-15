@@ -119,7 +119,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="border-b border-white/[0.06] bg-[#0C342C]/90 backdrop-blur-md sticky top-0 z-50 text-white font-sans">
+    <header className="border-b border-white/[0.06] bg-[#0B1930]/90 backdrop-blur-md sticky top-0 z-50 text-white font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         {/* Brand & Logo */}
         <div className="flex items-center space-x-3">
@@ -133,14 +133,16 @@ export default function Navbar() {
             }
             className="flex items-center space-x-3 group"
           >
-            <div className="w-9 h-9 rounded-lg bg-[#061C18] border border-white/[0.08] flex items-center justify-center text-[#E3EF26] font-mono font-bold text-sm">
-              AGP
-            </div>
+            <img
+              src="/images/agp-iv-2027-logo.png"
+              alt="Logo Resmi AGP IV 2027"
+              className="h-9 w-auto object-contain shrink-0"
+            />
             <div>
               <h1 className="text-sm font-medium text-white tracking-wide flex items-center gap-2">
-                AGP COMPETITION SYSTEM
+                AGP IV 2027 SYSTEM
                 {isAdminRoute && (
-                  <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-mono uppercase tracking-wider rounded bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30">
+                  <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 text-xs font-mono uppercase tracking-wider rounded bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30">
                     {isGrandMaster ? (
                       <>
                         <Crown className="w-3 h-3" /> GRAND MASTER
@@ -153,7 +155,7 @@ export default function Navbar() {
                   </span>
                 )}
               </h1>
-              <p className="text-xs text-[#B8D8D0] font-mono">
+              <p className="text-xs text-[#C8D6EA] font-mono">
                 {isAdminRoute
                   ? isGrandMaster
                     ? 'Sekretaris Utama & Master Control'
@@ -172,8 +174,8 @@ export default function Navbar() {
                 href="/live-score"
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                   pathname === '/live-score' || pathname === '/'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <Trophy className="w-3.5 h-3.5" />
@@ -183,8 +185,8 @@ export default function Navbar() {
                 href="/schedule"
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                   pathname === '/schedule'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <Clock className="w-3.5 h-3.5" />
@@ -194,8 +196,8 @@ export default function Navbar() {
                 href="/barack"
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                   pathname === '/barack'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <Building2 className="w-3.5 h-3.5" />
@@ -208,8 +210,8 @@ export default function Navbar() {
                 href="/admin/score-entry"
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                   pathname === '/admin/score-entry'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <ClipboardEdit className="w-3.5 h-3.5" />
@@ -219,8 +221,8 @@ export default function Navbar() {
                 href="/admin/leaderboard"
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                   pathname === '/admin/leaderboard'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <BarChart3 className="w-3.5 h-3.5" />
@@ -230,8 +232,8 @@ export default function Navbar() {
                 href="/admin/users"
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                   pathname === '/admin/users'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <Users className="w-3.5 h-3.5" />
@@ -244,8 +246,8 @@ export default function Navbar() {
                 href="/admin/schedule-manage"
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                   pathname === '/admin/schedule-manage'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <Radio className="w-3.5 h-3.5" />
@@ -255,8 +257,8 @@ export default function Navbar() {
                 href="/admin/barack-manage"
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors ${
                   pathname === '/admin/barack-manage'
-                    ? 'bg-[#076653] text-[#E3EF26] border border-[#E3EF26]/30'
-                    : 'text-[#B8D8D0] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
+                    : 'text-[#C8D6EA] hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <Building2 className="w-3.5 h-3.5" />
@@ -268,8 +270,8 @@ export default function Navbar() {
 
         {/* User Badges & Action Buttons */}
         <div className="flex items-center space-x-3">
-          <span className="hidden lg:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono bg-[#061C18] text-[#E3EF26] border border-white/[0.08]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E3EF26] animate-ping mr-1.5" />
+          <span className="hidden lg:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono bg-[#071121] text-[#E89B00] border border-white/[0.08]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E89B00] animate-ping mr-1.5" />
             SERVER ONLINE
           </span>
 
@@ -279,13 +281,13 @@ export default function Navbar() {
                 <span className="text-xs font-medium text-white">
                   {profile?.full_name || profile?.username || user.email?.split('@')[0]}
                 </span>
-                <span className="text-xs font-mono tracking-wider uppercase text-[#E3EF26]">
+                <span className="text-xs font-mono tracking-wider uppercase text-[#E89B00]">
                   {profile?.role || 'OPERATOR'}
                 </span>
               </div>
               <button
                 onClick={handleLogout}
-                className="px-3 py-1.5 bg-[#076653] hover:bg-[#076653]/80 text-[#E3EF26] border border-[#E3EF26]/30 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5"
+                className="px-3 py-1.5 bg-[#1E3A63] hover:bg-[#1E3A63]/80 text-[#E89B00] border border-[#E89B00]/30 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5"
                 title="Keluar dari Admin Portal"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -297,7 +299,7 @@ export default function Navbar() {
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg bg-[#061C18] border border-white/[0.08] text-[#B8D8D0] hover:text-white"
+            className="md:hidden p-2 rounded-lg bg-[#071121] border border-white/[0.08] text-[#C8D6EA] hover:text-white"
             aria-label="Toggle Navigation Menu"
           >
             {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -307,7 +309,7 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-white/[0.06] bg-[#082620] px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-white/[0.06] bg-[#112340] px-4 py-4 space-y-2">
           {!isAdminRoute ? (
             <>
               <Link
@@ -315,7 +317,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#ffffff] hover:bg-white/[0.04]"
               >
-                <Trophy className="w-4 h-4 text-[#E3EF26]" />
+                <Trophy className="w-4 h-4 text-[#E89B00]" />
                 Hasil &amp; SK Juara
               </Link>
               <Link
@@ -323,7 +325,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#ffffff] hover:bg-white/[0.04]"
               >
-                <Clock className="w-4 h-4 text-[#E3EF26]" />
+                <Clock className="w-4 h-4 text-[#E89B00]" />
                 Urutan Tampil Lapangan
               </Link>
               <Link
@@ -331,7 +333,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#ffffff] hover:bg-white/[0.04]"
               >
-                <Building2 className="w-4 h-4 text-[#E3EF26]" />
+                <Building2 className="w-4 h-4 text-[#E89B00]" />
                 Ruang Transit Barak
               </Link>
             </>
@@ -342,7 +344,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#ffffff] hover:bg-white/[0.04]"
               >
-                <ClipboardEdit className="w-4 h-4 text-[#E3EF26]" />
+                <ClipboardEdit className="w-4 h-4 text-[#E89B00]" />
                 Input Nilai Juri
               </Link>
               <Link
@@ -350,7 +352,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#ffffff] hover:bg-white/[0.04]"
               >
-                <BarChart3 className="w-4 h-4 text-[#E3EF26]" />
+                <BarChart3 className="w-4 h-4 text-[#E89B00]" />
                 Master Recap &amp; SK
               </Link>
               <Link
@@ -358,7 +360,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#ffffff] hover:bg-white/[0.04]"
               >
-                <Users className="w-4 h-4 text-[#E3EF26]" />
+                <Users className="w-4 h-4 text-[#E89B00]" />
                 Kelola User Panitia
               </Link>
             </>
@@ -369,7 +371,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#ffffff] hover:bg-white/[0.04]"
               >
-                <Radio className="w-4 h-4 text-[#E3EF26]" />
+                <Radio className="w-4 h-4 text-[#E89B00]" />
                 Kelola Urutan Tampil Arena
               </Link>
               <Link
@@ -377,7 +379,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#ffffff] hover:bg-white/[0.04]"
               >
-                <Building2 className="w-4 h-4 text-[#E3EF26]" />
+                <Building2 className="w-4 h-4 text-[#E89B00]" />
                 Kelola Ruang Barak
               </Link>
             </>

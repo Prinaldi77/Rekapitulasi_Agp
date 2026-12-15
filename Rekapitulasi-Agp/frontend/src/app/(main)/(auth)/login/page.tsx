@@ -133,10 +133,10 @@ function LoginForm() {
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="w-full max-w-md rounded-2xl bg-[#09221C] border border-[#0E3D32] p-8 text-center space-y-5 shadow-2xl shadow-black/50"
+        className="w-full max-w-md rounded-2xl bg-[#112340] border border-[#1E3A63] p-8 text-center space-y-5 shadow-2xl shadow-black/50"
       >
-        <div className="w-14 h-14 rounded-xl bg-[#0C342C] border border-[#E3EF26]/40 flex items-center justify-center mx-auto shadow-sm">
-          <ShieldCheck className="w-7 h-7 text-[#E3EF26]" />
+        <div className="w-14 h-14 rounded-xl bg-[#0B1930] border border-[#E89B00]/40 flex items-center justify-center mx-auto shadow-sm">
+          <ShieldCheck className="w-7 h-7 text-[#E89B00]" />
         </div>
         <div className="space-y-1.5">
           <h2 className="text-xl font-bold text-white tracking-tight">
@@ -147,7 +147,7 @@ function LoginForm() {
           </p>
         </div>
         <div className="flex justify-center pt-2">
-          <span className="w-2 h-2 rounded-full bg-[#E3EF26] animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-[#E89B00] animate-ping" />
         </div>
       </motion.div>
     );
@@ -164,32 +164,27 @@ function LoginForm() {
       <div className="text-center mb-8">
         <Link
           href="/"
-          className="inline-flex items-center justify-center gap-3 group mb-4 focus:outline-none"
+          className="inline-flex flex-col items-center justify-center gap-2.5 group mb-4 focus:outline-none"
         >
           <img
-            src="/kirani.svg"
-            alt="Logo KIRANI AGP"
-            className="w-12 h-12 object-contain group-hover:opacity-90 transition-opacity"
+            src="/images/agp-iv-2027-logo.png"
+            alt="Logo Resmi AGP IV 2027"
+            className="h-20 w-auto object-contain group-hover:opacity-90 transition-opacity"
           />
-          <div className="text-left">
-            <div className="text-base font-extrabold tracking-tight text-white leading-none">
-              KIRANI <span className="text-[#E3EF26]">AGP-III</span>
-            </div>
-            <div className="text-xs font-mono tracking-wider text-[#94B8AE] uppercase mt-1">
-              Rekapitulasi Nilai
-            </div>
+          <div className="text-xs font-mono tracking-wider text-[#E89B00] uppercase">
+            AGP IV 2027 • Rekapitulasi Nilai SMKN 1 Soreang
           </div>
         </Link>
         <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Masuk ke Portal Panitia
         </h1>
-        <p className="text-xs sm:text-sm text-[#8DAEA4] mt-1.5">
+        <p className="text-xs sm:text-sm text-[#8EA4C4] mt-1.5">
           Gunakan akun resmi panitia untuk mengakses ruang kendali.
         </p>
       </div>
 
       {/* Main Authentication Card */}
-      <div className="rounded-2xl bg-[#09221C] border border-[#0E3D32] p-6 sm:p-8 shadow-2xl shadow-black/40">
+      <div className="rounded-2xl bg-[#112340] border border-[#1E3A63] p-6 sm:p-8 shadow-2xl shadow-black/40">
         {errorMessage && (
           <div
             role="alert"
@@ -204,7 +199,7 @@ function LoginForm() {
           <div>
             <label
               htmlFor="identifier-input"
-              className="block text-xs font-mono font-medium text-[#B8D8D0] tracking-[0.06em] uppercase mb-1.5"
+              className="block text-xs font-mono font-medium text-[#C8D6EA] tracking-[0.06em] uppercase mb-1.5"
             >
               Email atau Username
             </label>
@@ -219,7 +214,7 @@ function LoginForm() {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               required
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#061C18] border border-[#076653] focus:border-[#E3EF26] focus:bg-[#082620] outline-none text-white placeholder-[#5D8479] text-sm transition-all duration-200"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#071121] border border-[#1E3A63] focus:border-[#E89B00] focus:bg-[#112340] outline-none text-white placeholder-[#5D8479] text-sm transition-all duration-200"
             />
           </div>
 
@@ -227,7 +222,7 @@ function LoginForm() {
             <div className="flex items-center justify-between mb-1.5">
               <label
                 htmlFor="password-input"
-                className="block text-xs font-mono font-medium text-[#B8D8D0] tracking-[0.06em] uppercase"
+                className="block text-xs font-mono font-medium text-[#C8D6EA] tracking-[0.06em] uppercase"
               >
                 Kata Sandi
               </label>
@@ -241,12 +236,12 @@ function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full pl-3.5 pr-10 py-2.5 rounded-lg bg-[#061C18] border border-[#076653] focus:border-[#E3EF26] focus:bg-[#082620] outline-none text-white placeholder-[#5D8479] text-sm transition-all duration-200"
+                className="w-full pl-3.5 pr-10 py-2.5 rounded-lg bg-[#071121] border border-[#1E3A63] focus:border-[#E89B00] focus:bg-[#112340] outline-none text-white placeholder-[#5D8479] text-sm transition-all duration-200"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7AA89C] hover:text-white transition-colors cursor-pointer p-0.5"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8EA4C4] hover:text-white transition-colors cursor-pointer p-0.5"
                 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
               >
                 {showPassword ? (
@@ -264,7 +259,7 @@ function LoginForm() {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded bg-[#061C18] border-[#076653] accent-[#E3EF26]"
+                className="w-4 h-4 rounded bg-[#071121] border-[#1E3A63] accent-[#E89B00]"
               />
               <span>Ingat saya di perangkat ini</span>
             </label>
@@ -280,17 +275,17 @@ function LoginForm() {
           </Button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-[#0E3D32] flex items-center justify-between text-xs text-[#7AA89C]">
+        <div className="mt-6 pt-5 border-t border-[#1E3A63] flex items-center justify-between text-xs text-[#8EA4C4]">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[#94B8AE] hover:text-[#E3EF26] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#8EA4C4] hover:text-[#E89B00] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Kembali ke Beranda</span>
           </Link>
           <Link
             href="/schedule"
-            className="text-[#94B8AE] hover:text-[#E3EF26] transition-colors"
+            className="text-[#8EA4C4] hover:text-[#E89B00] transition-colors"
           >
             Portal Publik
           </Link>
@@ -299,12 +294,12 @@ function LoginForm() {
 
       {/* Institutional Security Notice */}
       <div className="mt-6 text-center space-y-2">
-        <p className="text-xs text-[#698E84] flex items-center justify-center gap-1.5">
-          <Lock className="w-3 h-3 text-[#E3EF26]/80" />
-          <span>Akses terenkripsi khusus panitia &amp; operator resmi AGP</span>
+        <p className="text-xs text-[#8EA4C4] flex items-center justify-center gap-1.5">
+          <Lock className="w-3 h-3 text-[#E89B00]/80" />
+          <span>Akses terenkripsi khusus panitia &amp; operator resmi AGP IV 2027</span>
         </p>
-        <p className="text-xs text-[#4E7067]">
-          &copy; {new Date().getFullYear()} KIRANI AGP-III &bull; Seluruh Hak Cipta Dilindungi
+        <p className="text-xs text-[#8EA4C4]/75">
+          &copy; 2027 AGP IV SMKN 1 Soreang &bull; Seluruh Hak Cipta Dilindungi
         </p>
       </div>
     </motion.div>
@@ -313,7 +308,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#051814] text-[#F4F9F7] selection:bg-[#E3EF26] selection:text-[#0C342C]">
+    <main className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#071121] text-[#F4F9F7] selection:bg-[#E89B00] selection:text-[#0B1930]">
       <div className="w-full flex justify-center">
         <Suspense
           fallback={

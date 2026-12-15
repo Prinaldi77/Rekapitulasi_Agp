@@ -22,12 +22,12 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'AGP-IV - Aktivitas Gerakan Pramuka SMKN 1 Soreang',
-  description: 'Landing Page Resmi Kompetisi AGP • Pantau Jadwal Tampil, Lokasi Barak, dan Pengumuman Juara.',
+  title: 'AGP IV 2027 - Aktivitas Gerakan Pramuka SMKN 1 Soreang',
+  description: 'Landing Page Resmi Kompetisi AGP IV 2027 • Pantau Jadwal Tampil, Lokasi Barak, dan Pengumuman Juara.',
 };
 
 export const viewport: Viewport = {
-  themeColor: '#07201B',
+  themeColor: '#0B1930',
 };
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
@@ -35,7 +35,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
     <html lang="id" suppressHydrationWarning className="scroll-smooth dark">
       <body
         suppressHydrationWarning
-        className={`${sans.variable} ${bebas.variable} ${mono.variable} font-sans antialiased min-h-screen bg-[#07201B] text-[#FFFFFF] selection:bg-[#E3EF26] selection:text-[#0C342C]`}
+        className={`${sans.variable} ${bebas.variable} ${mono.variable} font-sans antialiased min-h-screen bg-[#0B1930] text-[#FFFFFF] selection:bg-[#E89B00] selection:text-[#0B1930]`}
       >
         {children}
       </body>

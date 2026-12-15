@@ -103,7 +103,7 @@ export default function BackupDatabasePage() {
       label: 'Nama File Snapshot',
       render: (b: BackupItem) => (
         <div className="flex items-center gap-2">
-          <FileJson className="w-4 h-4 text-[#E3EF26] shrink-0" />
+          <FileJson className="w-4 h-4 text-[#E89B00] shrink-0" />
           <span className="font-mono text-xs text-white font-medium">{b.filename}</span>
         </div>
       ),
@@ -121,7 +121,7 @@ export default function BackupDatabasePage() {
       key: 'date',
       label: 'Tanggal Backup',
       render: (b: BackupItem) => (
-        <span className="text-[#B8D8D0] font-mono text-xs">{b.date}</span>
+        <span className="text-[#C8D6EA] font-mono text-xs">{b.date}</span>
       ),
     },
     {
@@ -143,7 +143,7 @@ export default function BackupDatabasePage() {
             )
           }
         >
-          <Download className="w-3.5 h-3.5 text-[#E3EF26]" />
+          <Download className="w-3.5 h-3.5 text-[#E89B00]" />
           Unduh JSON
         </Button>
       ),
@@ -152,7 +152,7 @@ export default function BackupDatabasePage() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-8 space-y-8 animate-in fade-in duration-300">
-      <div className="pb-6 border-b border-[#076653] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-6 border-b border-[#1E3A63] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-2">
           <Badge variant="primary" className="gap-1.5">
             <DatabaseBackup className="w-3 h-3" />
@@ -161,7 +161,7 @@ export default function BackupDatabasePage() {
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Backup Database
           </h1>
-          <p className="text-xs sm:text-sm text-[#B8D8D0]">
+          <p className="text-xs sm:text-sm text-[#C8D6EA]">
             Ekspor seluruh tabel database sistem (Peserta, Skor, Jadwal, Barak, Kategori) ke berkas snapshot JSON.
           </p>
         </div>
@@ -178,7 +178,7 @@ export default function BackupDatabasePage() {
       </div>
 
       <Card className="p-6">
-        <h3 className="text-xs font-mono uppercase text-[#B8D8D0] tracking-wider mb-6">
+        <h3 className="text-xs font-mono uppercase text-[#C8D6EA] tracking-wider mb-6">
           Berkas Cadangan Tersimpan ({backups.length})
         </h3>
         <DataTable

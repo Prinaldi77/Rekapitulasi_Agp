@@ -1,0 +1,233 @@
+import { SchoolLevel } from './dynamicStore';
+
+export type MateriLombaType =
+  | 'LKBB'
+  | 'BANK_SOAL'
+  | 'SEMAPHORE'
+  | 'MORSE'
+  | 'MINI_PIONERING'
+  | 'KEBERSIHAN'
+  | 'FASHION_SHOW'
+  | 'ADMINISTRASI'
+  | 'FOTO_EKSPRESI';
+
+export type JudgeNumber = 1 | 2 | 3;
+
+export interface PenaltyRule {
+  id: string;
+  label: string;
+  description: string;
+  pointsPerUnit: number;
+  unitLabel: string;
+  maxUnits: number;
+}
+
+export interface ScoreCriterion {
+  id: string;
+  categoryGroup: 'PBB_DASAR' | 'VARIASI_FORMASI' | 'DANTON';
+  subGroup?: string;
+  no: number;
+  name: string;
+  minScore: number;
+  maxScore: number;
+}
+
+export const LKBB_PENALTY_RULES: PenaltyRule[] = [
+  {
+    id: 'pen_dp',
+    label: '1. Terlambat Masuk Daerah Persiapan (DP)',
+    description: 'Tidak masuk DP setelah pemanggilan 3 kali berturut-turut (-100 poin)',
+    pointsPerUnit: 100,
+    unitLabel: 'Pelanggaran (0/1)',
+    maxUnits: 1,
+  },
+  {
+    id: 'pen_personel',
+    label: '2. Pasukan Tampil Tidak Lengkap (< 16 Orang)',
+    description: 'Jumlah anggota kurang dari 16 orang termasuk Danton (-150 poin / orang)',
+    pointsPerUnit: 150,
+    unitLabel: 'Orang Kurang',
+    maxUnits: 15,
+  },
+  {
+    id: 'pen_waktu',
+    label: '3. Melebihi Batas Waktu Tampil (> 8 Menit)',
+    description: 'Kelebihan durasi tampil di atas 8 menit (-5 poin / 10 detik)',
+    pointsPerUnit: 5,
+    unitLabel: 'Kelipatan 10 Detik',
+    maxUnits: 30,
+  },
+  {
+    id: 'pen_garis',
+    label: '4. Melewati / Menginjak Garis Lapangan (20 x 12 m)',
+    description: 'Anggota menginjak atau keluar garis batas kavling (-5 poin / orang)',
+    pointsPerUnit: 5,
+    unitLabel: 'Orang / Kejadian',
+    maxUnits: 30,
+  },
+  {
+    id: 'pen_bantuan',
+    label: '5. Pembina / Pihak Lain Memberi Tahu Aba-Aba',
+    description: 'Intervensi aba-aba dari luar lapangan saat tampil (-50 poin)',
+    pointsPerUnit: 50,
+    unitLabel: 'Pelanggaran (0/1)',
+    maxUnits: 5,
+  },
+];
+
+export const ADMIN_RUBRIC_ITEMS = [
+  { id: 'adm_formulir', label: '1. Formulir Pendaftaran', points: 15 },
+  { id: 'adm_kwitansi', label: '2. Fotokopi Kwitansi Pembayaran', points: 20 },
+  { id: 'adm_kta', label: '3. Fotokopi KTA Pramuka', points: 15 },
+  { id: 'adm_bpjs', label: '4. Fotokopi Kartu Pelajar / BPJS', points: 15 },
+  { id: 'adm_mandat', label: '5. Surat Mandat Gugus Depan', points: 10 },
+  { id: 'adm_izin', label: '6. Surat Izin Orang Tua', points: 10 },
+  { id: 'adm_bumbung', label: '7. Bumbung Kemanusiaan', points: 15 },
+];
+
+export const SINGLE_MATERI_OPTIONS: { key: Exclude<MateriLombaType, 'LKBB'>; label: string; maxScore: number }[] = [
+  { key: 'BANK_SOAL', label: 'BANK SOAL (Google Form)', maxScore: 500 },
+  { key: 'SEMAPHORE', label: 'SEMAPHORE', maxScore: 100 },
+  { key: 'MORSE', label: 'MORSE', maxScore: 100 },
+  { key: 'MINI_PIONERING', label: 'MINI PIONERING', maxScore: 100 },
+  { key: 'KEBERSIHAN', label: 'KEBERSIHAN', maxScore: 100 },
+  { key: 'FASHION_SHOW', label: 'FASHION SHOW', maxScore: 100 },
+  { key: 'ADMINISTRASI', label: 'ADMINISTRASI', maxScore: 100 },
+  { key: 'FOTO_EKSPRESI', label: 'FOTO KREASI', maxScore: 100 },
+];
+
+export const CRITERIA_SD: ScoreCriterion[] = [
+  { id: 'sd_1', categoryGroup: 'PBB_DASAR', subGroup: 'A. GERAKAN BERKUMPUL', no: 1, name: 'BERSAF KUMPUL', minScore: 15, maxScore: 25 },
+  { id: 'sd_2', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 2, name: 'SIKAP SEMPURNA', minScore: 8, maxScore: 18 },
+  { id: 'sd_3', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 3, name: 'ISTIRAHAT DI TEMPAT', minScore: 8, maxScore: 18 },
+  { id: 'sd_4', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 4, name: 'PARADE PERIKSA KERAPIHAN', minScore: 15, maxScore: 25 },
+  { id: 'sd_5', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 5, name: 'BERHITUNG', minScore: 8, maxScore: 18 },
+  { id: 'sd_6', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 6, name: 'HORMAT', minScore: 8, maxScore: 18 },
+  { id: 'sd_7', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 7, name: '1/2 LENGAN LENCANG KANAN', minScore: 8, maxScore: 18 },
+  { id: 'sd_8', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 8, name: 'LENCANG KANAN', minScore: 8, maxScore: 18 },
+  { id: 'sd_9', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 9, name: 'HADAP SERONG KANAN', minScore: 8, maxScore: 18 },
+  { id: 'sd_10', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 10, name: 'HADAP SERONG KIRI', minScore: 8, maxScore: 18 },
+  { id: 'sd_11', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 11, name: 'BALIK KANAN', minScore: 8, maxScore: 18 },
+  { id: 'sd_12', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 12, name: 'HADAP KANAN', minScore: 8, maxScore: 18 },
+  { id: 'sd_13', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 13, name: 'LENCANG DEPAN', minScore: 8, maxScore: 18 },
+  { id: 'sd_14', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 14, name: 'JALAN DI TEMPAT', minScore: 8, maxScore: 18 },
+  { id: 'sd_15', categoryGroup: 'PBB_DASAR', subGroup: 'C. GERAKAN PINDAH TEMPAT', no: 15, name: '4 LANGKAH KE BELAKANG', minScore: 16, maxScore: 26 },
+  { id: 'sd_16', categoryGroup: 'PBB_DASAR', subGroup: 'C. GERAKAN PINDAH TEMPAT', no: 16, name: '3 LANGKAH KE DEPAN', minScore: 16, maxScore: 26 },
+  { id: 'sd_17', categoryGroup: 'PBB_DASAR', subGroup: 'C. GERAKAN PINDAH TEMPAT', no: 17, name: '4 LANGKAH KE KIRI', minScore: 16, maxScore: 26 },
+  { id: 'sd_18', categoryGroup: 'PBB_DASAR', subGroup: 'C. GERAKAN PINDAH TEMPAT', no: 18, name: '3 LANGKAH KE KANAN', minScore: 16, maxScore: 26 },
+  { id: 'sd_19', categoryGroup: 'PBB_DASAR', subGroup: 'D. GERAKAN BERHENTI KE BERJALAN', no: 19, name: 'LANGKAH PERLAHAN', minScore: 15, maxScore: 35 },
+  { id: 'sd_20', categoryGroup: 'PBB_DASAR', subGroup: 'D. GERAKAN BERHENTI KE BERJALAN', no: 20, name: 'LANGKAH BIASA', minScore: 15, maxScore: 35 },
+  { id: 'sd_21', categoryGroup: 'PBB_DASAR', subGroup: 'D. GERAKAN BERHENTI KE BERJALAN', no: 21, name: 'LANGKAH LARI', minScore: 15, maxScore: 35 },
+  { id: 'sd_22', categoryGroup: 'PBB_DASAR', subGroup: 'E. GERAKAN BERJALAN KE BERJALAN', no: 22, name: 'TIAP-TIAP BANJAR 2X BELOK KANAN', minScore: 10, maxScore: 40 },
+  { id: 'sd_23', categoryGroup: 'PBB_DASAR', subGroup: 'E. GERAKAN BERJALAN KE BERJALAN', no: 23, name: 'LANGKAH TEGAP', minScore: 10, maxScore: 40 },
+  { id: 'sd_24', categoryGroup: 'PBB_DASAR', subGroup: 'E. GERAKAN BERJALAN KE BERJALAN', no: 24, name: 'HORMAT KANAN', minScore: 10, maxScore: 40 },
+  { id: 'sd_25', categoryGroup: 'PBB_DASAR', subGroup: 'E. GERAKAN BERJALAN KE BERJALAN', no: 25, name: 'TIAP-TIAP BANJAR 2X BELOK KIRI', minScore: 10, maxScore: 40 },
+  { id: 'sd_26', categoryGroup: 'PBB_DASAR', subGroup: 'E. GERAKAN BERJALAN KE BERJALAN', no: 26, name: 'HADAP KANAN HENTI', minScore: 10, maxScore: 40 },
+  { id: 'sd_27', categoryGroup: 'PBB_DASAR', subGroup: 'F. GERAKAN BUBAR', no: 27, name: 'BUBAR JALAN', minScore: 15, maxScore: 25 },
+  { id: 'sd_v1', categoryGroup: 'VARIASI_FORMASI', subGroup: 'G. VARIASI FORMASI (20%)', no: 1, name: 'KEINDAHAN GERAKAN', minScore: 21, maxScore: 30 },
+  { id: 'sd_v2', categoryGroup: 'VARIASI_FORMASI', subGroup: 'G. VARIASI FORMASI (20%)', no: 2, name: 'KEKOMPAKAN', minScore: 21, maxScore: 30 },
+  { id: 'sd_v3', categoryGroup: 'VARIASI_FORMASI', subGroup: 'G. VARIASI FORMASI (20%)', no: 3, name: 'KESULITAN GERAKAN', minScore: 31, maxScore: 40 },
+  { id: 'sd_v4', categoryGroup: 'VARIASI_FORMASI', subGroup: 'G. VARIASI FORMASI (20%)', no: 4, name: 'UNSUR PBB MURNI', minScore: 31, maxScore: 40 },
+  { id: 'sd_v5', categoryGroup: 'VARIASI_FORMASI', subGroup: 'G. VARIASI FORMASI (20%)', no: 5, name: 'KEKREATIFAN', minScore: 21, maxScore: 30 },
+  { id: 'sd_v6', categoryGroup: 'VARIASI_FORMASI', subGroup: 'G. VARIASI FORMASI (20%)', no: 6, name: 'ETIKA', minScore: 21, maxScore: 30 },
+  { id: 'sd_d1', categoryGroup: 'DANTON', no: 1, name: 'SIKAP / POSTUR', minScore: 5, maxScore: 15 },
+  { id: 'sd_d2', categoryGroup: 'DANTON', no: 2, name: 'CARA MEMBERIKAN INSTRUKSI (LAGAM)', minScore: 10, maxScore: 20 },
+  { id: 'sd_d3', categoryGroup: 'DANTON', no: 3, name: 'KETEPATAN PEMBERIAN ABA-ABA', minScore: 15, maxScore: 25 },
+  { id: 'sd_d4', categoryGroup: 'DANTON', no: 4, name: 'PENGUASAAN LAPANGAN', minScore: 15, maxScore: 25 },
+  { id: 'sd_d5', categoryGroup: 'DANTON', no: 5, name: 'INTONASI / INTERVAL PEMBERIAN ABA-ABA', minScore: 5, maxScore: 15 },
+];
+
+export const CRITERIA_SMP_SMA: ScoreCriterion[] = [
+  { id: 'ss_1', categoryGroup: 'PBB_DASAR', subGroup: 'A. GERAKAN BERKUMPUL', no: 1, name: 'BERSAF KUMPUL', minScore: 15, maxScore: 25 },
+  { id: 'ss_2', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 2, name: 'SIKAP SEMPURNA', minScore: 8, maxScore: 18 },
+  { id: 'ss_3', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 3, name: 'ISTIRAHAT DI TEMPAT', minScore: 8, maxScore: 18 },
+  { id: 'ss_4', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 4, name: 'BERHITUNG', minScore: 8, maxScore: 18 },
+  { id: 'ss_5', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 5, name: 'HORMAT', minScore: 8, maxScore: 18 },
+  { id: 'ss_6', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 6, name: '1/2 LENGAN LENCANG KANAN', minScore: 8, maxScore: 18 },
+  { id: 'ss_7', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 7, name: 'LENCANG KIRI', minScore: 8, maxScore: 18 },
+  { id: 'ss_8', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 8, name: 'HADAP SERONG KANAN', minScore: 8, maxScore: 18 },
+  { id: 'ss_9', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 9, name: 'PARADE PERIKSA KERAPIHAN', minScore: 15, maxScore: 25 },
+  { id: 'ss_10', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 10, name: 'HADAP SERONG KIRI', minScore: 8, maxScore: 18 },
+  { id: 'ss_11', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 11, name: 'BALIK KANAN', minScore: 8, maxScore: 18 },
+  { id: 'ss_12', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 12, name: 'HADAP KANAN', minScore: 8, maxScore: 18 },
+  { id: 'ss_13', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 13, name: 'LENCANG DEPAN', minScore: 8, maxScore: 18 },
+  { id: 'ss_14', categoryGroup: 'PBB_DASAR', subGroup: 'B. GERAKAN DI TEMPAT', no: 14, name: 'JALAN DI TEMPAT', minScore: 8, maxScore: 18 },
+  { id: 'ss_15', categoryGroup: 'PBB_DASAR', subGroup: 'H. GERAKAN PINDAH TEMPAT', no: 15, name: '4 LANGKAH KE BELAKANG', minScore: 14, maxScore: 24 },
+  { id: 'ss_16', categoryGroup: 'PBB_DASAR', subGroup: 'H. GERAKAN PINDAH TEMPAT', no: 16, name: '3 LANGKAH KE DEPAN', minScore: 14, maxScore: 24 },
+  { id: 'ss_17', categoryGroup: 'PBB_DASAR', subGroup: 'I. GERAKAN BERHENTI KE BERJALAN', no: 17, name: 'LANGKAH PERLAHAN', minScore: 7, maxScore: 27 },
+  { id: 'ss_18', categoryGroup: 'PBB_DASAR', subGroup: 'I. GERAKAN BERHENTI KE BERJALAN', no: 18, name: 'LANGKAH BIASA', minScore: 7, maxScore: 27 },
+  { id: 'ss_19', categoryGroup: 'PBB_DASAR', subGroup: 'I. GERAKAN BERHENTI KE BERJALAN', no: 19, name: 'LANGKAH TEGAP', minScore: 7, maxScore: 27 },
+  { id: 'ss_20', categoryGroup: 'PBB_DASAR', subGroup: 'J. GERAKAN BERJALAN KE BERJALAN', no: 20, name: 'LANGKAH LARI', minScore: 15, maxScore: 35 },
+  { id: 'ss_21', categoryGroup: 'PBB_DASAR', subGroup: 'J. GERAKAN BERJALAN KE BERJALAN', no: 21, name: 'LANGKAH BIASA', minScore: 15, maxScore: 35 },
+  { id: 'ss_22', categoryGroup: 'PBB_DASAR', subGroup: 'J. GERAKAN BERJALAN KE BERJALAN', no: 22, name: 'BELOK KANAN', minScore: 15, maxScore: 35 },
+  { id: 'ss_23', categoryGroup: 'PBB_DASAR', subGroup: 'J. GERAKAN BERJALAN KE BERJALAN', no: 23, name: 'TIAP-TIAP BANJAR 2X BELOK KANAN', minScore: 15, maxScore: 35 },
+  { id: 'ss_24', categoryGroup: 'PBB_DASAR', subGroup: 'J. GERAKAN BERJALAN KE BERJALAN', no: 24, name: 'BELOK KIRI', minScore: 15, maxScore: 35 },
+  { id: 'ss_25', categoryGroup: 'PBB_DASAR', subGroup: 'J. GERAKAN BERJALAN KE BERJALAN', no: 25, name: 'HORMAT KANAN', minScore: 15, maxScore: 35 },
+  { id: 'ss_26', categoryGroup: 'PBB_DASAR', subGroup: 'J. GERAKAN BERJALAN KE BERJALAN', no: 26, name: 'MELINTANG KIRI / KANAN', minScore: 15, maxScore: 35 },
+  { id: 'ss_27', categoryGroup: 'PBB_DASAR', subGroup: 'J. GERAKAN BERJALAN KE BERJALAN', no: 27, name: 'HALUAN KANAN / KIRI', minScore: 15, maxScore: 35 },
+  { id: 'ss_28', categoryGroup: 'PBB_DASAR', subGroup: 'K. GERAKAN BUBAR', no: 28, name: 'BUBAR JALAN', minScore: 15, maxScore: 25 },
+  { id: 'ss_v1', categoryGroup: 'VARIASI_FORMASI', subGroup: 'L. VARIASI FORMASI (20%)', no: 1, name: 'KEINDAHAN GERAKAN', minScore: 21, maxScore: 30 },
+  { id: 'ss_v2', categoryGroup: 'VARIASI_FORMASI', subGroup: 'L. VARIASI FORMASI (20%)', no: 2, name: 'KEKOMPAKAN', minScore: 21, maxScore: 30 },
+  { id: 'ss_v3', categoryGroup: 'VARIASI_FORMASI', subGroup: 'L. VARIASI FORMASI (20%)', no: 3, name: 'KESULITAN GERAKAN', minScore: 31, maxScore: 40 },
+  { id: 'ss_v4', categoryGroup: 'VARIASI_FORMASI', subGroup: 'L. VARIASI FORMASI (20%)', no: 4, name: 'UNSUR PBB MURNI', minScore: 31, maxScore: 40 },
+  { id: 'ss_v5', categoryGroup: 'VARIASI_FORMASI', subGroup: 'L. VARIASI FORMASI (20%)', no: 5, name: 'KEKREATIFAN', minScore: 21, maxScore: 30 },
+  { id: 'ss_v6', categoryGroup: 'VARIASI_FORMASI', subGroup: 'L. VARIASI FORMASI (20%)', no: 6, name: 'ETIKA', minScore: 21, maxScore: 30 },
+  { id: 'ss_d1', categoryGroup: 'DANTON', no: 1, name: 'SIKAP / POSTUR', minScore: 5, maxScore: 15 },
+  { id: 'ss_d2', categoryGroup: 'DANTON', no: 2, name: 'CARA MEMBERIKAN INSTRUKSI (LAGAM)', minScore: 10, maxScore: 20 },
+  { id: 'ss_d3', categoryGroup: 'DANTON', no: 3, name: 'KETEPATAN PEMBERIAN ABA-ABA', minScore: 15, maxScore: 25 },
+  { id: 'ss_d4', categoryGroup: 'DANTON', no: 4, name: 'PENGUASAAN LAPANGAN', minScore: 15, maxScore: 25 },
+  { id: 'ss_d5', categoryGroup: 'DANTON', no: 5, name: 'INTONASI / INTERVAL PEMBERIAN ABA-ABA', minScore: 5, maxScore: 15 },
+];
+
+export function getCriteriaForLevel(level: SchoolLevel): ScoreCriterion[] {
+  return level === 'SD' ? CRITERIA_SD : CRITERIA_SMP_SMA;
+}
+
+const ALL_CRITERIA_MAP = new Map<string, ScoreCriterion>(
+  [...CRITERIA_SD, ...CRITERIA_SMP_SMA].map((c) => [c.id, c])
+);
+
+const PENALTY_MAP = new Map<string, PenaltyRule>(LKBB_PENALTY_RULES.map((p) => [p.id, p]));
+
+export function getCriterionMeta(criterionId: string): ScoreCriterion | undefined {
+  return ALL_CRITERIA_MAP.get(criterionId);
+}
+
+export function getPenaltyMeta(criterionId: string): PenaltyRule | undefined {
+  return PENALTY_MAP.get(criterionId);
+}
+
+export function calculatePenaltyPoints(penaltyUnits: Record<string, number>): number {
+  return LKBB_PENALTY_RULES.reduce(
+    (sum, rule) => sum + (penaltyUnits[rule.id] || 0) * rule.pointsPerUnit,
+    0
+  );
+}
+
+export function getJudgeSummary(
+  criteriaList: ScoreCriterion[],
+  judgeScores: Record<string, number>
+): { pbb: number; variasi: number; danton: number; rawTotal: number; filledCount: number } {
+  let pbb = 0;
+  let variasi = 0;
+  let danton = 0;
+  let filledCount = 0;
+
+  for (const c of criteriaList) {
+    const val = judgeScores[c.id];
+    if (typeof val === 'number' && !Number.isNaN(val) && val > 0) {
+      filledCount += 1;
+      if (c.categoryGroup === 'PBB_DASAR') pbb += val;
+      else if (c.categoryGroup === 'VARIASI_FORMASI') variasi += val;
+      else if (c.categoryGroup === 'DANTON') danton += val;
+    }
+  }
+
+  return {
+    pbb,
+    variasi,
+    danton,
+    rawTotal: pbb + variasi + danton,
+    filledCount,
+  };
+}

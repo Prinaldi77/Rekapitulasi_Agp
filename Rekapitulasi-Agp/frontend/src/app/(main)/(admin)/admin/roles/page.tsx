@@ -107,7 +107,7 @@ export default function RoleManagementPage() {
       key: 'description',
       label: 'Deskripsi Wewenang & Otoritas',
       render: (r: RolePermission) => (
-        <p className="text-xs text-[#B8D8D0] leading-relaxed max-w-xl">{r.description}</p>
+        <p className="text-xs text-[#C8D6EA] leading-relaxed max-w-xl">{r.description}</p>
       ),
     },
     {
@@ -131,13 +131,13 @@ export default function RoleManagementPage() {
         <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
           Role Management (RBAC)
         </h1>
-        <p className="text-xs sm:text-sm text-[#B8D8D0]">
+        <p className="text-xs sm:text-sm text-[#C8D6EA]">
           Daftar wewenang &amp; matriks otorisasi akses (Super Admin, Admin, Operator Rekap, dan Reviewer Read-Only).
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-xs font-mono uppercase text-[#B8D8D0] tracking-wider mb-6">
+        <h3 className="text-xs font-mono uppercase text-[#C8D6EA] tracking-wider mb-6">
           Matriks Otorisasi Pengguna
         </h3>
         <DataTable

@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { supabase } from '../config/supabase';
 import { ApiResponse, LeaderboardItemResponse, Participant, ParticipantScore, AssessmentItem } from '../types';
+import { inferCriterionGroup } from '../utils/scoringCriteria';
 
 /**
  * Controller: GET /api/leaderboard/:categoryId
@@ -131,34 +132,75 @@ export const getLeaderboard = async (
       scoresByParticipant.set(sc.participant_id, list);
     });
 
-    // 4. Hitung Total & Group Totals per Peserta
+    // 4. Hitung Total, Penalti & Materi per Peserta
     const rawLeaderboard: Omit<LeaderboardItemResponse, 'rank' | 'badge'>[] = participants.map((p) => {
       const pScores = scoresByParticipant.get(p.id) || [];
 
       let pbbTotal = 0;
       let variasiTotal = 0;
       let dantonTotal = 0;
+      let penaltyTotal = 0;
+      let bankSoal: number | null = null;
+      let semaphore: number | null = null;
+      let morse: number | null = null;
+      let miniPionering: number | null = null;
+      let kebersihan: number | null = null;
+      let fashionShow: number | null = null;
+      let administrasi: number | null = null;
+      let fotoEkspresi: number | null = null;
 
       pScores.forEach((sc) => {
         const val = sc.score_value || 0;
-        const group = itemGroupMap.get(sc.criterion_id);
+        const cid = String(sc.criterion_id || '');
+        const group = inferCriterionGroup(cid, itemGroupMap);
 
         if (group === 'PBB_DASAR') pbbTotal += val;
         else if (group === 'VARIASI_FORMASI') variasiTotal += val;
         else if (group === 'DANTON') dantonTotal += val;
+        else if (group === 'PENALTY') penaltyTotal += val;
+        else if (group === 'MATERI') {
+          if (cid === 'BANK_SOAL') bankSoal = val;
+          else if (cid === 'SEMAPHORE') semaphore = val;
+          else if (cid === 'MORSE') morse = val;
+          else if (cid === 'MINI_PIONERING') miniPionering = val;
+          else if (cid === 'KEBERSIHAN') kebersihan = val;
+          else if (cid === 'FASHION_SHOW') fashionShow = val;
+          else if (cid === 'ADMINISTRASI') administrasi = val;
+          else if (cid === 'FOTO_EKSPRESI') fotoEkspresi = val;
+        }
       });
 
-      const grandTotal = pbbTotal + variasiTotal + dantonTotal;
+      const grandTotal = Math.max(0, pbbTotal + variasiTotal + dantonTotal - penaltyTotal);
+      const materiTotal =
+        (bankSoal || 0) +
+        (semaphore || 0) +
+        (morse || 0) +
+        (miniPionering || 0) +
+        (kebersihan || 0);
+
+      const rawGender = String(p.gender || 'PUTERA').toUpperCase();
+      const gender: 'PUTERA' | 'PUTERI' = rawGender === 'PUTERI' || rawGender === 'PI' ? 'PUTERI' : 'PUTERA';
 
       return {
         participantId: p.id,
         participantNo: p.participant_no,
         teamName: p.team_name,
         schoolName: p.school_name,
+        gender,
         pbbTotal,
         variasiTotal,
         dantonTotal,
+        penaltyTotal,
         grandTotal,
+        bankSoal,
+        semaphore,
+        morse,
+        miniPionering,
+        kebersihan,
+        fashionShow,
+        administrasi,
+        fotoEkspresi,
+        materiTotal,
       };
     });
 

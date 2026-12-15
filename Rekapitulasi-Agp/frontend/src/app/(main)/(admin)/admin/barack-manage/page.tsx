@@ -276,7 +276,7 @@ export default function BarackManagePage() {
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Pengelola Ruang Transit / Barak (SMKN 1 Soreang)
           </h1>
-          <p className="text-xs sm:text-sm text-[#B8D8D0]">
+          <p className="text-xs sm:text-sm text-[#C8D6EA]">
             Kelola alokasi ruang kelas transit kontingen Golongan A (SD/MI), B (SMP/MTs), dan C (SMA/SMK/MA) serta pantau 2 tahap inspeksi kebersihan barak (Nilai Maksimal 100 Poin).
           </p>
         </div>
@@ -321,38 +321,38 @@ export default function BarackManagePage() {
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-5">
-          <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider mb-1">
+          <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider mb-1">
             Total Ruang Transit
           </div>
           <div className="text-2xl font-semibold text-white font-mono">{totalUniqueRooms}</div>
-          <p className="text-xs text-[#B8D8D0] mt-1">Ruangan aktif digunakan</p>
+          <p className="text-xs text-[#C8D6EA] mt-1">Ruangan aktif digunakan</p>
         </Card>
 
         <Card className="p-5">
-          <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider mb-1">
+          <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider mb-1">
             Tim Teralokasi
           </div>
           <div className="text-2xl font-semibold text-[#56c2ff] font-mono">
             {totalAllocatedTeams} tim
           </div>
-          <p className="text-xs text-[#B8D8D0] mt-1">Regu peserta yang terdaftar</p>
+          <p className="text-xs text-[#C8D6EA] mt-1">Regu peserta yang terdaftar</p>
         </Card>
 
         <Card className="p-5">
-          <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider mb-1">
+          <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider mb-1">
             Okupansi Barak
           </div>
-          <div className="text-2xl font-semibold text-[#E3EF26] font-mono">
+          <div className="text-2xl font-semibold text-[#E89B00] font-mono">
             {totalUniqueRooms > 0
               ? Math.round((totalAllocatedTeams / (totalUniqueRooms * maxCapacityPerRoom)) * 100)
               : 0}
             %
           </div>
-          <p className="text-xs text-[#B8D8D0] mt-1">Kapasitas maks. 4 tim / ruang</p>
+          <p className="text-xs text-[#C8D6EA] mt-1">Kapasitas maks. 4 tim / ruang</p>
         </Card>
 
         <Card className="p-5">
-          <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider mb-2">
+          <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider mb-2">
             Rincian Jenjang
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -392,7 +392,7 @@ export default function BarackManagePage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="py-2 text-xs"
-            icon={<Search className="w-3.5 h-3.5 text-[#7AA89C]" />}
+            icon={<Search className="w-3.5 h-3.5 text-[#8EA4C4]" />}
           />
         </div>
       </div>
@@ -441,8 +441,8 @@ export default function BarackManagePage() {
                       {currentOccupancy} / {maxCapacityPerRoom} Tim
                     </Badge>
                   </div>
-                  <p className="text-xs text-[#7AA89C] font-mono uppercase tracking-wider flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-[#E3EF26]" />
+                  <p className="text-xs text-[#8EA4C4] font-mono uppercase tracking-wider flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-[#E89B00]" />
                     Kampus SMKN 1 Soreang &bull; Periode IV Kebersihan Barak
                   </p>
                 </div>
@@ -458,12 +458,12 @@ export default function BarackManagePage() {
                         onClick={() => toggleInspectionStage(room.roomName, stg)}
                         className={`flex items-center justify-between px-3 py-2 rounded-lg border text-xs font-mono transition-all cursor-pointer ${
                           isChecked
-                            ? 'bg-[#076653]/40 border-[#E3EF26]/50 text-[#E3EF26]'
-                            : 'bg-[#061C18] border-white/[0.08] text-[#7AA89C] hover:text-white'
+                            ? 'bg-[#1E3A63]/40 border-[#E89B00]/50 text-[#E89B00]'
+                            : 'bg-[#071121] border-white/[0.08] text-[#8EA4C4] hover:text-white'
                         }`}
                       >
                         <span>INSPEKSI TAHAP {idx + 1}</span>
-                        <CheckCircle2 className={`w-3.5 h-3.5 ${isChecked ? 'text-[#E3EF26]' : 'text-[#7AA89C]/50'}`} />
+                        <CheckCircle2 className={`w-3.5 h-3.5 ${isChecked ? 'text-[#E89B00]' : 'text-[#8EA4C4]/50'}`} />
                       </button>
                     );
                   })}
@@ -471,21 +471,21 @@ export default function BarackManagePage() {
 
                 {/* Occupancy Progress Bar */}
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-xs font-mono text-[#B8D8D0]">
+                  <div className="flex justify-between text-xs font-mono text-[#C8D6EA]">
                     <span>Tingkat Kepadatan</span>
                     <span>{Math.round(occupancyPercentage)}%</span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-[#061C18] overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-[#071121] overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{
                         width: `${occupancyPercentage}%`,
                         backgroundColor:
                           occupancyPercentage >= 100
-                            ? '#E3EF26'
+                            ? '#E89B00'
                             : occupancyPercentage >= 75
                             ? '#56c2ff'
-                            : '#E3EF26',
+                            : '#E89B00',
                       }}
                     />
                   </div>
@@ -493,14 +493,14 @@ export default function BarackManagePage() {
 
                 {/* Member List (Detail Barack / Assigned Teams) */}
                 <div className="space-y-2.5 flex-1">
-                  <div className="text-xs font-mono text-[#7AA89C] uppercase tracking-wider">
+                  <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider">
                     Daftar Regu Terpeta ({currentOccupancy})
                   </div>
                   <div className="space-y-2">
                     {room.allocations.map((team) => (
                       <div
                         key={team.id}
-                        className="p-3 rounded-lg border border-white/[0.06] bg-[#061C18] hover:border-white/[0.12] transition-colors flex justify-between items-center"
+                        className="p-3 rounded-lg border border-white/[0.06] bg-[#071121] hover:border-white/[0.12] transition-colors flex justify-between items-center"
                       >
                         <div className="space-y-0.5 min-w-0 pr-2">
                           <div className="flex items-center gap-1.5">
@@ -520,21 +520,21 @@ export default function BarackManagePage() {
                               {team.teamName}
                             </span>
                           </div>
-                          <p className="text-xs text-[#B8D8D0] truncate">{team.schoolName}</p>
+                          <p className="text-xs text-[#C8D6EA] truncate">{team.schoolName}</p>
                         </div>
 
                         {/* Assign actions */}
                         <div className="flex gap-1.5 shrink-0">
                           <button
                             onClick={() => handleEditClick(team)}
-                            className="p-1.5 rounded-md text-[#B8D8D0] hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+                            className="p-1.5 rounded-md text-[#C8D6EA] hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
                             title="Edit Alokasi"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => handleDeleteTrigger(team.id, team.teamName)}
-                            className="p-1.5 rounded-md text-[#B8D8D0] hover:text-[#E3EF26] hover:bg-[#076653]/40 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-md text-[#C8D6EA] hover:text-[#E89B00] hover:bg-[#1E3A63]/40 transition-colors cursor-pointer"
                             title="Hapus Alokasi"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -562,13 +562,13 @@ export default function BarackManagePage() {
       >
         <form onSubmit={handleSaveBarack} className="space-y-4">
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-mono text-[#B8D8D0] tracking-wider uppercase">
+            <label className="text-xs font-mono text-[#C8D6EA] tracking-wider uppercase">
               Tingkat Jenjang Sekolah
             </label>
             <select
               value={jenjang}
               onChange={(e) => setJenjang(e.target.value as SchoolLevel)}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#061C18] border border-white/[0.08] focus:border-[#56c2ff] outline-none text-white text-xs font-medium transition-all"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#071121] border border-white/[0.08] focus:border-[#56c2ff] outline-none text-white text-xs font-medium transition-all"
             >
               <option value="SD">SD / MI (Sekolah Dasar)</option>
               <option value="SMP">SMP / MTs (Sekolah Menengah Pertama)</option>
@@ -638,9 +638,9 @@ export default function BarackManagePage() {
         size="sm"
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#061C18] border border-white/[0.06]">
-            <AlertTriangle className="w-5 h-5 text-[#E3EF26] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#B8D8D0] leading-relaxed">
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#071121] border border-white/[0.06]">
+            <AlertTriangle className="w-5 h-5 text-[#E89B00] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#C8D6EA] leading-relaxed">
               Apakah Anda yakin ingin menghapus alokasi barak untuk tim{' '}
               <strong className="text-white">&apos;{deleteTargetName}&apos;</strong>?
             </p>
@@ -669,9 +669,9 @@ export default function BarackManagePage() {
         size="sm"
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#061C18] border border-white/[0.06]">
-            <AlertTriangle className="w-5 h-5 text-[#E3EF26] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#B8D8D0] leading-relaxed">
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#071121] border border-white/[0.06]">
+            <AlertTriangle className="w-5 h-5 text-[#E89B00] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#C8D6EA] leading-relaxed">
               Apakah Anda yakin ingin <strong className="text-white">menghapus seluruh data barak</strong>? Tindakan ini tidak dapat dibatalkan.
             </p>
           </div>

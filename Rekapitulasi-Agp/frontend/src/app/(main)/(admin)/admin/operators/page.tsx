@@ -40,7 +40,7 @@ export default function OperatorsManagementPage() {
       key: 'username',
       label: 'Kredensial Login',
       render: (o: Profile) => (
-        <span className="font-mono text-[#E3EF26] text-xs">
+        <span className="font-mono text-[#E89B00] text-xs">
           @{o.username || o.id.slice(0, 8)}
         </span>
       ),
@@ -68,7 +68,7 @@ export default function OperatorsManagementPage() {
       key: 'created_at',
       label: 'Terdaftar Pada',
       render: (o: Profile) => (
-        <span className="text-xs text-[#7AA89C] font-mono">
+        <span className="text-xs text-[#8EA4C4] font-mono">
           {o.created_at ? new Date(o.created_at).toLocaleDateString('id-ID') : '-'}
         </span>
       ),
@@ -85,13 +85,13 @@ export default function OperatorsManagementPage() {
         <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
           Operator Rekap Management
         </h1>
-        <p className="text-xs sm:text-sm text-[#B8D8D0]">
+        <p className="text-xs sm:text-sm text-[#C8D6EA]">
           Daftar Penanggung Jawab (PJ) operator rekapitulasi nilai per divisi mata lomba.
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="text-xs font-mono uppercase text-[#B8D8D0] tracking-wider mb-6">
+        <h3 className="text-xs font-mono uppercase text-[#C8D6EA] tracking-wider mb-6">
           Petugas Operator Aktif ({operators.length})
         </h3>
 

@@ -6,33 +6,41 @@
 @layer base {
   :root {
     /* ============================================================
-     * DARK FOREST COMMAND CENTER (#0C342C, #076653, #E3EF26)
+     * AGP IV 2027 OFFICIAL BRAND PALETTE
+     * Deep Navy (#0B1930) | Forest Green (#09540C) | Crimson Red (#D61A13) | Golden Amber (#E89B00)
      * ============================================================ */
-    --color-void-black:    #0C342C;
-    --color-ink:           #082620;
-    --color-obsidian:      #061C18;
-    --color-graphite:      #076653;
-    --color-smoke:         #7AA89C;
-    --color-ash:           #B8D8D0;
-    --color-mist:          #E3EF26;
-    --color-iron:          #076653;
-    --color-slate:         #076653;
-    --color-border:        #0d7a64;
-    --color-pure-white:    #ffffff;
-    --color-coral-pulse:   #E3EF26;
-    --color-ember-hush:    #076653;
-    --color-electric-sky:  #38bdf8;
-    --color-cobalt-edge:   #076653;
-    --color-deep-space:    #061C18;
-    --color-info-blue:     #38bdf8;
-    --color-success-green: #E3EF26;
+    --color-void-black:    #0B1930;
+    --color-ink:           #112340;
+    --color-obsidian:      #071121;
+    --color-graphite:      #1B365D;
+    --color-smoke:         #8EA4C4;
+    --color-ash:           #C8D6EA;
+    --color-mist:          #E89B00;
+    --color-iron:          #1E3A63;
+    --color-slate:         #1B365D;
+    --color-border:        #25487A;
+    --color-pure-white:    #FFFFFF;
+    --color-coral-pulse:   #E89B00;
+    --color-ember-hush:    #162E52;
+    --color-electric-sky:  #38BDF8;
+    --color-cobalt-edge:   #1E3A63;
+    --color-deep-space:    #071121;
+    --color-info-blue:     #38BDF8;
+    --color-success-green: #22C55E;
+
+    /* Official AGP IV 2027 Brand Tokens */
+    --agp-navy:            #0B1930;
+    --agp-green:           #09540C;
+    --agp-red:             #D61A13;
+    --agp-amber:           #E89B00;
+    --agp-white:           #FFFFFF;
 
     /* Surface Hierarchy (Levels 0-4) */
-    --surface-canvas:      #0C342C;
-    --surface-card:        #082620;
-    --surface-recessed:    #061C18;
-    --surface-badge:       #076653;
-    --surface-accent-tint: #076653;
+    --surface-canvas:      #0B1930;
+    --surface-card:        #112340;
+    --surface-recessed:    #071121;
+    --surface-badge:       #162E52;
+    --surface-accent-tint: #1B365D;
 
     /* Typography — Font Families */
     --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -46,23 +54,23 @@
     --radius-inputs:     8px;
     --radius-buttons:    8px;
 
-    /* Signature "Keyboard Key" Shadows */
-    --shadow-subtle:   rgba(0, 0, 0, 0.4) 0px 1.5px 0.5px 2.5px, rgb(6, 28, 24) 0px 0px 0.5px 1px, rgba(0, 0, 0, 0.25) 0px 2px 1px 1px inset, rgba(227, 239, 38, 0.15) 0px 1px 1px 1px inset;
-    --shadow-subtle-2: rgb(7, 102, 83) 0px 0px 0px 1px, rgb(8, 38, 32) 0px 0px 0px 1px inset;
-    --shadow-subtle-3: rgba(227, 239, 38, 0.06) 0px 1px 0px 0px inset, rgba(7, 102, 83, 0.55) 0px 0px 0px 1px, rgba(0, 0, 0, 0.4) 0px -1px 0px 0px inset;
-    --shadow-subtle-4: rgba(0, 0, 0, 0.06) 0px 7px 3px 0px, rgba(0, 0, 0, 0.3) 0px 4px 4px 0px;
-    --shadow-xl:       rgba(0, 0, 0, 0.45) 0px 4px 40px 8px, rgba(7, 102, 83, 0.6) 0px 0px 0px 0.5px, rgba(227, 239, 38, 0.2) 0px 0.5px 0px 0px inset;
+    /* Signature "Keyboard Key" Shadows (Navy & Amber Accent) */
+    --shadow-subtle:   rgba(0, 0, 0, 0.45) 0px 1.5px 0.5px 2.5px, rgb(7, 17, 33) 0px 0px 0.5px 1px, rgba(0, 0, 0, 0.25) 0px 2px 1px 1px inset, rgba(232, 155, 0, 0.16) 0px 1px 1px 1px inset;
+    --shadow-subtle-2: rgb(30, 58, 99) 0px 0px 0px 1px, rgb(17, 35, 64) 0px 0px 0px 1px inset;
+    --shadow-subtle-3: rgba(232, 155, 0, 0.08) 0px 1px 0px 0px inset, rgba(37, 72, 122, 0.65) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px -1px 0px 0px inset;
+    --shadow-subtle-4: rgba(0, 0, 0, 0.08) 0px 7px 3px 0px, rgba(0, 0, 0, 0.35) 0px 4px 4px 0px;
+    --shadow-xl:       rgba(0, 0, 0, 0.5) 0px 4px 40px 8px, rgba(37, 72, 122, 0.65) 0px 0px 0px 0.5px, rgba(232, 155, 0, 0.22) 0px 0.5px 0px 0px inset;
 
     /* Landing & Root Semantic Mappings */
-    --background:    #0C342C;
-    --foreground:    #ffffff;
-    --surface:       #082620;
-    --border:        #076653;
-    --muted:         #B8D8D0;
-    --color-surface:  #082620;
-    --color-surface2: #076653;
-    --color-textMain: #ffffff;
-    --color-muted:    #B8D8D0;
+    --background:    #0B1930;
+    --foreground:    #FFFFFF;
+    --surface:       #112340;
+    --border:        #1E3A63;
+    --muted:         #C8D6EA;
+    --color-surface:  #112340;
+    --color-surface2: #162E52;
+    --color-textMain: #FFFFFF;
+    --color-muted:    #C8D6EA;
   }
 }
 
@@ -85,21 +93,26 @@ body {
 }
 
 .key-card-hover:hover {
-  box-shadow: rgba(227, 239, 38, 0.14) 0px 1px 0px 0px inset, rgba(227, 239, 38, 0.45) 0px 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px -1px 0px 0px inset;
+  box-shadow: rgba(232, 155, 0, 0.18) 0px 1px 0px 0px inset, rgba(232, 155, 0, 0.45) 0px 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px -1px 0px 0px inset;
 }
 
 .glass-nav-pill {
-  background: rgba(8, 38, 32, 0.85);
+  background: rgba(17, 35, 64, 0.88);
   backdrop-filter: blur(48px);
   -webkit-backdrop-filter: blur(48px);
-  border: 1px solid #076653;
+  border: 1px solid #1E3A63;
 }
 
 .glass-panel, .card-kirani {
   background: var(--surface-card);
-  border: 1px solid #076653;
+  border: 1px solid #1E3A63;
   border-radius: var(--radius-cards);
   box-shadow: var(--shadow-subtle-3);
+}
+
+/* AGP IV 2027 Brand Tri-Color Ribbon Accent */
+.agp-ribbon-bar {
+  background: linear-gradient(90deg, #D61A13 0%, #E89B00 50%, #09540C 100%);
 }
 
 /* Table Row Hover */
@@ -108,83 +121,60 @@ tr.hover-kirani-row {
 }
 
 tr.hover-kirani-row:hover {
-  background-color: #076653 !important;
+  background-color: #162E52 !important;
 }
 
 /* ====================================
- * CUSTOM SCROLLBAR (Minimalist Forest)
+ * CUSTOM SCROLLBAR (Deep Navy & Amber)
  * ==================================== */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0C342C;
+  background: #0B1930;
 }
 ::-webkit-scrollbar-thumb {
-  background: #076653;
+  background: #1E3A63;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #E3EF26;
+  background: #E89B00;
 }
 
 /* ====================================
- * HERO ATMOSPHERIC BACKDROP (Emerald & Lime Glow)
+ * HERO ATMOSPHERIC BACKDROP (Navy, Amber & Crimson Glow)
  * ==================================== */
 .bg-raycast-hero {
   background:
-    radial-gradient(ellipse 58% 48% at 50% 24%, rgba(7, 102, 83, 0.65) 0%, rgba(12, 52, 44, 0.3) 55%, transparent 80%),
-    radial-gradient(ellipse 35% 28% at 65% 28%, rgba(227, 239, 38, 0.16) 0%, transparent 70%),
-    #0C342C;
+    radial-gradient(ellipse 58% 48% at 50% 24%, rgba(22, 46, 82, 0.72) 0%, rgba(11, 25, 48, 0.35) 55%, transparent 80%),
+    radial-gradient(ellipse 35% 28% at 65% 28%, rgba(232, 155, 0, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 24% at 25% 32%, rgba(214, 26, 19, 0.10) 0%, transparent 70%),
+    #0B1930;
 }
 
 /* ====================================
  * ACCESSIBILITY & FOCUS VISIBLE (WCAG 2.1 AA)
  * ==================================== */
 *:focus-visible {
-  outline: 2px solid #E3EF26 !important;
+  outline: 2px solid #E89B00 !important;
   outline-offset: 2px !important;
 }
 
 .skip-to-content {
   position: absolute;
-  top: -100px;
-  left: 16px;
-  background: #E3EF26;
-  color: #0C342C;
-  padding: 8px 16px;
-  border-radius: var(--radius-buttons);
-  font-size: 13px;
+  left: -9999px;
+  z-index: 999;
+  padding: 0.75rem 1.25rem;
+  background-color: #E89B00;
+  color: #0B1930;
   font-weight: 700;
-  z-index: 99999;
-  transition: top 0.2s ease-out;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  text-decoration: none;
 }
 
 .skip-to-content:focus {
-  top: 16px;
-}
-
-/* ====================================
- * PUBLIC LANDING PAGE UTILITIES
- * ==================================== */
-.card-hover:hover {
-  border-color: #E3EF26;
-}
-
-.hero-split {
-  position: absolute;
-  top: 0; right: 0; bottom: 0;
-  width: 55%;
-  background-color: #082620;
-  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
-  z-index: 0;
-  border-left: 1px solid #076653;
-  background-image: radial-gradient(#076653 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.text-stroke {
-  -webkit-text-stroke: 1.5px rgba(227, 239, 38, 0.65);
-  color: transparent;
+  left: 1rem;
+  top: 1rem;
 }

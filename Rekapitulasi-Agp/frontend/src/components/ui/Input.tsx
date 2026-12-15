@@ -22,21 +22,21 @@ export const Input: React.FC<InputProps> = ({
       {label && (
         <label
           htmlFor={id}
-          className="text-xs font-mono font-medium text-[#B8D8D0] tracking-wider uppercase"
+          className="text-xs font-mono font-medium text-[#C8D6EA] tracking-wider uppercase"
         >
           {label}
         </label>
       )}
       <div className="relative">
         {icon && (
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#7AA89C] pointer-events-none">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8EA4C4] pointer-events-none">
             {icon}
           </div>
         )}
         <input
           id={id}
           type={type}
-          className={`w-full ${icon ? 'pl-9' : 'pl-3.5'} pr-3.5 py-2.5 rounded-[8px] bg-[#061C18] border border-[#076653] focus:border-[#E3EF26] focus:bg-[#082620] outline-none text-[#ffffff] font-normal placeholder-[#7AA89C] text-sm transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none shadow-[rgba(255,255,255,0.03)_0px_1px_0px_0px_inset] ${
+          className={`w-full ${icon ? 'pl-9' : 'pl-3.5'} pr-3.5 py-2.5 rounded-[8px] bg-[#071121] border border-[#1E3A63] focus:border-[#E89B00] focus:bg-[#112340] outline-none text-[#ffffff] font-normal placeholder-[#8EA4C4] text-sm transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none shadow-[rgba(255,255,255,0.03)_0px_1px_0px_0px_inset] ${
             error ? 'border-rose-400 focus:border-rose-400' : ''
           } ${className}`}
           {...props}
@@ -45,7 +45,7 @@ export const Input: React.FC<InputProps> = ({
       {error ? (
         <p className="text-xs text-rose-300 font-medium">{error}</p>
       ) : helperText ? (
-        <p className="text-xs text-[#7AA89C]">{helperText}</p>
+        <p className="text-xs text-[#8EA4C4]">{helperText}</p>
       ) : null}
     </div>
   );

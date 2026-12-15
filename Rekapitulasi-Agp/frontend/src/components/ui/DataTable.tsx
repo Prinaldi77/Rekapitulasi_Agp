@@ -52,10 +52,10 @@ export function DataTable<T>({
 
   return (
     <div className="space-y-4">
-      <div className="w-full overflow-x-auto touch-pan-x rounded-[16px] bg-[#082620] key-card">
+      <div className="w-full overflow-x-auto touch-pan-x rounded-[16px] bg-[#112340] key-card">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#076653] bg-[#061C18] text-xs font-mono font-semibold uppercase text-[#E3EF26] tracking-wider">
+            <tr className="border-b border-[#1E3A63] bg-[#071121] text-xs font-mono font-semibold uppercase text-[#E89B00] tracking-wider">
               {columns.map((col) => (
                 <th key={col.key} className="py-3.5 px-5">
                   {col.label}
@@ -63,9 +63,9 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#076653]/50 text-xs font-medium text-[#ffffff]">
+          <tbody className="divide-y divide-[#1E3A63]/50 text-xs font-medium text-[#ffffff]">
             {data.map((item, index) => (
-              <tr key={index} className="hover:bg-[#076653]/35 transition-all duration-150 cursor-pointer">
+              <tr key={index} className="hover:bg-[#1E3A63]/35 transition-all duration-150 cursor-pointer">
                 {columns.map((col) => (
                   <td key={col.key} className="py-3.5 px-5">
                     {col.render ? col.render(item, index) : (item as any)[col.key]}

@@ -18,6 +18,7 @@ export default function PublicSchedulePage() {
   const [selectedJenjang, setSelectedJenjang] = useState<'ALL' | SchoolLevel>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
   const loadSchedules = async () => {
     try {
@@ -49,8 +50,10 @@ export default function PublicSchedulePage() {
   };
 
   useEffect(() => {
+    setNowMs(Date.now());
     loadSchedules();
     const interval = setInterval(() => {
+      setNowMs(Date.now());
       loadSchedules();
     }, 3000);
     return () => clearInterval(interval);
@@ -73,7 +76,7 @@ export default function PublicSchedulePage() {
   let dynamicRemainingSeconds = 480;
   if (performingItem && performingItem.updatedAt) {
     const updatedTime = new Date(performingItem.updatedAt).getTime();
-    const elapsedSeconds = Math.max(0, Math.floor((Date.now() - updatedTime) / 1000));
+    const elapsedSeconds = Math.max(0, Math.floor((nowMs - updatedTime) / 1000));
     dynamicRemainingSeconds = Math.max(0, 480 - elapsedSeconds);
   }
 
@@ -81,35 +84,35 @@ export default function PublicSchedulePage() {
     switch (status) {
       case 'NOW PERFORMING':
         return (
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#E3EF26] text-[#0C342C] shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#0C342C] animate-ping" />
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#E89B00] text-[#0B1930] shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-[#0B1930] animate-ping" />
             SEDANG TAMPIL DI ARENA
           </span>
         );
       case 'STANDBY':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0E332B] text-[#E3EF26] border border-[#E3EF26]/50">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#162E52] text-[#E89B00] border border-[#E89B00]/50">
             <Hourglass className="w-3.5 h-3.5" />
             DAERAH PERSIAPAN (DP)
           </span>
         );
       case 'NEXT':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0A2620] text-[#FFFFFF] border border-[#1E564A]">
-            <ArrowRight className="w-3.5 h-3.5 text-[#E3EF26]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#162E52] text-[#FFFFFF] border border-[#25487A]">
+            <ArrowRight className="w-3.5 h-3.5 text-[#E89B00]" />
             GILIRAN BERIKUTNYA
           </span>
         );
       case 'COMPLETED':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#061C18] text-[#A7C7BE] border border-[#123E34]">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#E3EF26]" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#071121] text-[#8EA4C4] border border-[#1E3A63]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#E89B00]" />
             SELESAI TAMPIL
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#061C18] text-[#A7C7BE] border border-[#123E34]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#071121] text-[#8EA4C4] border border-[#1E3A63]">
             <Clock className="w-3.5 h-3.5" />
             MENUNGGU GILIRAN
           </span>
@@ -120,13 +123,13 @@ export default function PublicSchedulePage() {
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header with Live Telemetry */}
-      <div className="pb-6 border-b border-[#123E34] flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+      <div className="pb-6 border-b border-[#1E3A63] flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_AWWWARDS }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#0A2620] border border-[#1E564A] text-xs font-mono font-semibold tracking-wider text-[#E3EF26] mb-3"
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#162E52] border border-[#25487A] text-xs font-mono font-semibold tracking-wider text-[#E89B00] mb-3"
           >
             <Radio className="w-4 h-4 animate-pulse" />
             <span>TELEMETRI ARENA UTAMA • SINKRONISASI 3 DETIK</span>
@@ -139,10 +142,10 @@ export default function PublicSchedulePage() {
               transition={{ duration: 0.75, ease: EASE_AWWWARDS }}
               className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight"
             >
-              Waktu &amp; Urutan <span className="text-[#E3EF26]">Tampil Peserta.</span>
+              Waktu &amp; Urutan <span className="text-[#E89B00]">Tampil Peserta.</span>
             </motion.h1>
           </div>
-          <p className="text-xs sm:text-sm text-[#C5E0D8] mt-2 max-w-xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#C8D6EA] mt-2 max-w-xl leading-relaxed">
             Pantau regu yang sedang tampil di kavling lapangan utama SMKN 1 Soreang (20 x 12 m •
             Batas 8 Menit • 16 Orang/Basis) beserta antrean siaga Daerah Persiapan (DP).
           </p>
@@ -172,9 +175,9 @@ export default function PublicSchedulePage() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-5"
         >
           {/* Now Performing Card */}
-          <div className="lg:col-span-8 rounded-2xl bg-[#08231D] border border-[#E3EF26]/70 p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
+          <div className="lg:col-span-8 rounded-2xl bg-[#112340] border border-[#E89B00]/70 p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
             <div className="relative z-10 flex items-center gap-5">
-              <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-xl bg-[#E3EF26] text-[#0C342C] flex flex-col items-center justify-center font-mono shrink-0 shadow-sm">
+              <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-xl bg-[#E89B00] text-[#0B1930] flex flex-col items-center justify-center font-mono shrink-0 shadow-sm">
                 <span className="text-xs font-bold uppercase tracking-wider opacity-85">
                   URUT
                 </span>
@@ -184,16 +187,16 @@ export default function PublicSchedulePage() {
               </div>
 
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0E332B] border border-[#E3EF26]/40 mb-2">
-                  <span className="w-2 h-2 rounded-full bg-[#E3EF26] animate-ping" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#E3EF26] font-bold">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#162E52] border border-[#E89B00]/40 mb-2">
+                  <span className="w-2 h-2 rounded-full bg-[#E89B00] animate-ping" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#E89B00] font-bold">
                     SEDANG TAMPIL • ARENA UTAMA
                   </span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
                   {performingItem.teamName}
                 </h2>
-                <p className="text-sm text-[#C5E0D8] mt-0.5">
+                <p className="text-sm text-[#C8D6EA] mt-0.5">
                   {performingItem.schoolName}
                 </p>
               </div>
@@ -203,20 +206,20 @@ export default function PublicSchedulePage() {
               <Badge variant="primary">
                 {performingItem.jenjang} • {performingItem.participantNo}
               </Badge>
-              <div className="text-xs text-[#A7C7BE]">
+              <div className="text-xs text-[#8EA4C4]">
                 Slot Waktu: <strong className="text-white">{performingItem.timeSlot}</strong>
               </div>
             </div>
           </div>
 
           {/* Next Standby Card */}
-          <div className="lg:col-span-4 rounded-2xl bg-[#08231D] border border-[#17483D] p-6 flex flex-col justify-between shadow-sm">
+          <div className="lg:col-span-4 rounded-2xl bg-[#112340] border border-[#1E3A63] p-6 flex flex-col justify-between shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#E3EF26] font-bold">
+              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#E89B00] font-bold">
                 <Hourglass className="w-4 h-4" />
                 DAERAH PERSIAPAN (DP)
               </span>
-              <span className="text-xs font-mono text-[#A7C7BE]">NOMOR BERIKUTNYA</span>
+              <span className="text-xs font-mono text-[#8EA4C4]">NOMOR BERIKUTNYA</span>
             </div>
 
             {nextItem ? (
@@ -224,16 +227,16 @@ export default function PublicSchedulePage() {
                 <h3 className="text-lg font-bold text-white tracking-tight">
                   {nextItem.teamName}
                 </h3>
-                <p className="text-xs text-[#C5E0D8] mt-0.5 mb-4">{nextItem.schoolName}</p>
-                <div className="pt-3 border-t border-[#123E34] flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#E3EF26] font-bold">
+                <p className="text-xs text-[#C8D6EA] mt-0.5 mb-4">{nextItem.schoolName}</p>
+                <div className="pt-3 border-t border-[#1E3A63] flex items-center justify-between text-xs font-mono">
+                  <span className="text-[#E89B00] font-bold">
                     NO. URUT #{nextItem.noTampil}
                   </span>
                   <span className="text-white font-medium">{nextItem.timeSlot}</span>
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-[#A7C7BE] mt-4">
+              <p className="text-xs text-[#8EA4C4] mt-4">
                 Belum ada regu berikutnya di Daerah Persiapan (DP).
               </p>
             )}
@@ -242,8 +245,8 @@ export default function PublicSchedulePage() {
       )}
 
       {/* Filter Tabs & Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#0A2620] border border-[#1E564A] overflow-x-auto max-w-full">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#162E52] border border-[#25487A] shrink-0">
           {(['ALL', 'SD', 'SMP', 'SMA'] as const).map((lvl) => {
             const count =
               lvl === 'ALL'
@@ -256,14 +259,14 @@ export default function PublicSchedulePage() {
                 type="button"
                 onClick={() => setSelectedJenjang(lvl)}
                 className={`relative px-4 py-2 rounded-lg text-xs font-mono font-bold tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
-                  active ? 'text-[#0C342C]' : 'text-[#C5E0D8] hover:text-white'
+                  active ? 'text-[#0B1930]' : 'text-[#C8D6EA] hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="schedule-jenjang-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-[#E3EF26]"
+                    className="absolute inset-0 rounded-lg bg-[#E89B00]"
                   />
                 )}
                 <span className="relative z-10">
@@ -274,12 +277,12 @@ export default function PublicSchedulePage() {
           })}
         </div>
 
-        <div className="w-full sm:w-80">
+        <div className="w-full lg:w-80 shrink-0">
           <Input
             placeholder="Cari regu, pangkalan, no urut..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            icon={<Search className="w-4 h-4 text-[#A7C7BE]" />}
+            icon={<Search className="w-4 h-4 text-[#8EA4C4]" />}
           />
         </div>
       </div>
@@ -318,18 +321,18 @@ export default function PublicSchedulePage() {
                   transition={{ duration: 0.45, delay: idx * 0.025, ease: EASE_AWWWARDS }}
                   className={`p-5 sm:p-6 rounded-2xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm ${
                     isPerforming
-                      ? 'bg-[#0E332B] border-[#E3EF26]'
+                      ? 'bg-[#162E52] border-[#E89B00]'
                       : isStandby
-                        ? 'bg-[#08231D] border-[#E3EF26]/50'
-                        : 'bg-[#08231D] border-[#17483D] hover:border-[#1E564A]'
+                        ? 'bg-[#112340] border-[#E89B00]/50'
+                        : 'bg-[#112340] border-[#1E3A63] hover:border-[#25487A]'
                   }`}
                 >
                   <div className="flex items-start sm:items-center gap-4">
                     <div
                       className={`w-14 h-14 rounded-xl border flex flex-col items-center justify-center font-mono shrink-0 ${
                         isPerforming
-                          ? 'bg-[#E3EF26] text-[#0C342C] border-[#E3EF26] font-black'
-                          : 'bg-[#061C18] text-white border-[#1E564A] font-bold'
+                          ? 'bg-[#E89B00] text-[#0B1930] border-[#E89B00] font-black'
+                          : 'bg-[#071121] text-white border-[#25487A] font-bold'
                       }`}
                     >
                       <span className="text-xs opacity-75">NO</span>
@@ -340,7 +343,7 @@ export default function PublicSchedulePage() {
                       <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                         <Badge variant="primary">{item.jenjang}</Badge>
                         {item.participantNo && (
-                          <span className="px-2.5 py-0.5 rounded text-xs font-mono bg-[#061C18] border border-[#123E34] text-[#C5E0D8]">
+                          <span className="px-2.5 py-0.5 rounded text-xs font-mono bg-[#071121] border border-[#1E3A63] text-[#C8D6EA]">
                             {item.participantNo}
                           </span>
                         )}
@@ -349,13 +352,13 @@ export default function PublicSchedulePage() {
                       <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
                         {item.teamName}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#C5E0D8]">{item.schoolName}</p>
+                      <p className="text-xs sm:text-sm text-[#C8D6EA]">{item.schoolName}</p>
                     </div>
                   </div>
 
                   <div className="flex flex-col md:items-end gap-2 self-start md:self-center">
                     {getStatusBadge(item.status)}
-                    <span className="text-xs font-mono text-[#A7C7BE]">
+                    <span className="text-xs font-mono text-[#8EA4C4]">
                       Slot Waktu: <strong className="text-white">{item.timeSlot}</strong>
                     </span>
                   </div>

@@ -46,13 +46,13 @@ export const LiveClock: React.FC<LiveClockProps> = ({ showSeconds = true, classN
 
   return (
     <div
-      className={`inline-flex items-center gap-2 bg-[#061C18] text-[#ffffff] px-3 py-1.5 rounded-lg border border-[#076653] ${className}`}
+      className={`inline-flex items-center gap-2 bg-[#071121] text-[#ffffff] px-3 py-1.5 rounded-lg border border-[#1E3A63] ${className}`}
     >
-      <span className="w-2 h-2 rounded-full bg-[#E3EF26] shrink-0" />
+      <span className="w-2 h-2 rounded-full bg-[#E89B00] shrink-0" />
       <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 leading-none font-mono">
-        <span className="font-semibold text-xs text-[#E3EF26] tracking-wider">{timeStr}</span>
-        <span className="hidden md:inline text-[#7AA89C]">|</span>
-        <span className="hidden md:inline text-xs font-normal text-[#B8D8D0]">{dateStr}</span>
+        <span className="font-semibold text-xs text-[#E89B00] tracking-wider">{timeStr}</span>
+        <span className="hidden md:inline text-[#8EA4C4]">|</span>
+        <span className="hidden md:inline text-xs font-normal text-[#C8D6EA]">{dateStr}</span>
       </div>
     </div>
   );
@@ -109,13 +109,13 @@ export const PerformanceTimer: React.FC<PerformanceTimerProps> = ({
         isDanger
           ? 'bg-rose-950/80 text-rose-300 border-rose-500/50 animate-pulse'
           : isWarning
-          ? 'bg-[#076653] text-[#E3EF26] border-[#E3EF26]/50'
-          : 'bg-[#061C18] text-[#E3EF26] border-[#076653]'
+          ? 'bg-[#1E3A63] text-[#E89B00] border-[#E89B00]/50'
+          : 'bg-[#071121] text-[#E89B00] border-[#1E3A63]'
       }`}
     >
       <Timer className="w-4 h-4 shrink-0" />
       <div className="flex flex-col">
-        <span className="text-xs uppercase font-medium tracking-wider text-[#B8D8D0]">
+        <span className="text-xs uppercase font-medium tracking-wider text-[#C8D6EA]">
           {isDanger ? 'Sisa Waktu Tampil!' : isWarning ? 'Persiapan Akhir' : 'Durasi Waktu Arena'}
         </span>
         <span className="text-base font-bold tracking-widest leading-tight text-[#ffffff]">

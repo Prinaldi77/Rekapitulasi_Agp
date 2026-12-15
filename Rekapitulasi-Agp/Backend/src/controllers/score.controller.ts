@@ -1,6 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
 import { supabase } from '../config/supabase';
 import { SubmitScoresPayload, ApiResponse, AssessmentItem, ParticipantScore } from '../types';
+import {
+  getPenaltyMaxPoints,
+  getSingleMateriMax,
+  getStaticCriterionRule,
+} from '../utils/scoringCriteria';
 
 /**
  * Controller: POST /api/scores/submit
@@ -85,6 +90,31 @@ export const submitScores = async (
           res.status(400).json({
             success: false,
             message: `Validasi gagal: Nilai "${item.name}" (${numVal}) di luar rentang valid (${item.min_score} - ${item.max_score}).`,
+          });
+          return;
+        }
+      } else {
+        const staticRule = getStaticCriterionRule(itemId);
+        if (staticRule && (numVal < staticRule.min || numVal > staticRule.max)) {
+          res.status(400).json({
+            success: false,
+            message: `Validasi gagal: Nilai kriteria ${itemId} (${numVal}) di luar rentang valid (${staticRule.min} - ${staticRule.max}).`,
+          });
+          return;
+        }
+        const penMax = getPenaltyMaxPoints(itemId);
+        if (penMax !== undefined && (numVal < 0 || numVal > penMax)) {
+          res.status(400).json({
+            success: false,
+            message: `Validasi gagal: Nilai penalti ${itemId} (${numVal}) di luar rentang valid (0 - ${penMax}).`,
+          });
+          return;
+        }
+        const materiMax = getSingleMateriMax(itemId);
+        if (materiMax !== undefined && (numVal < 0 || numVal > materiMax)) {
+          res.status(400).json({
+            success: false,
+            message: `Validasi gagal: Nilai materi ${itemId} (${numVal}) di luar rentang valid (0 - ${materiMax}).`,
           });
           return;
         }

@@ -79,10 +79,21 @@ export interface LeaderboardItemResponse {
   participantNo: string;
   teamName: string;
   schoolName: string;
+  gender?: 'PUTERA' | 'PUTERI';
   pbbTotal: number;
   variasiTotal: number;
   dantonTotal: number;
+  penaltyTotal?: number;
   grandTotal: number;
+  bankSoal?: number | null;
+  semaphore?: number | null;
+  morse?: number | null;
+  miniPionering?: number | null;
+  kebersihan?: number | null;
+  fashionShow?: number | null;
+  administrasi?: number | null;
+  fotoEkspresi?: number | null;
+  materiTotal?: number;
   isTieBroken?: boolean;
 }
 

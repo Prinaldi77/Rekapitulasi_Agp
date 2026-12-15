@@ -378,7 +378,7 @@ export default function UserManagementPage() {
         <div className="flex items-center gap-3">
           <Avatar name={u.full_name} size="sm" />
           <div className="flex flex-col leading-tight">
-            <span className="font-mono text-[#E3EF26] text-xs">@{u.username}</span>
+            <span className="font-mono text-[#E89B00] text-xs">@{u.username}</span>
             <span className="text-sm text-white font-medium mt-0.5">{u.full_name}</span>
           </div>
         </div>
@@ -420,7 +420,7 @@ export default function UserManagementPage() {
           <button
             type="button"
             onClick={() => handleOpenEditModal(u)}
-            className="px-2.5 py-1.5 rounded-lg bg-[#061C18] hover:bg-white/[0.06] text-[#ffffff] transition-colors border border-white/[0.08] cursor-pointer flex items-center gap-1.5 text-xs font-mono"
+            className="px-2.5 py-1.5 rounded-lg bg-[#071121] hover:bg-white/[0.06] text-[#ffffff] transition-colors border border-white/[0.08] cursor-pointer flex items-center gap-1.5 text-xs font-mono"
             title="Edit Username & Nama"
           >
             <Pencil className="w-3.5 h-3.5 text-[#56c2ff]" /> Edit
@@ -429,10 +429,10 @@ export default function UserManagementPage() {
           <button
             type="button"
             onClick={() => handleOpenPasswordModal(u)}
-            className="px-2.5 py-1.5 rounded-lg bg-[#061C18] hover:bg-white/[0.06] text-[#ffffff] transition-colors border border-white/[0.08] cursor-pointer flex items-center gap-1.5 text-xs font-mono"
+            className="px-2.5 py-1.5 rounded-lg bg-[#071121] hover:bg-white/[0.06] text-[#ffffff] transition-colors border border-white/[0.08] cursor-pointer flex items-center gap-1.5 text-xs font-mono"
             title="Reset Password User"
           >
-            <KeyRound className="w-3.5 h-3.5 text-[#E3EF26]" /> Password
+            <KeyRound className="w-3.5 h-3.5 text-[#E89B00]" /> Password
           </button>
 
           <button
@@ -441,7 +441,7 @@ export default function UserManagementPage() {
               setDeleteTargetUser(u);
               setIsDeleteModalOpen(true);
             }}
-            className="p-1.5 rounded-lg bg-[#061C18] hover:bg-[#076653]/40 text-[#B8D8D0] hover:text-[#E3EF26] transition-colors border border-white/[0.08] cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#071121] hover:bg-[#1E3A63]/40 text-[#C8D6EA] hover:text-[#E89B00] transition-colors border border-white/[0.08] cursor-pointer"
             title="Hapus Akun User"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -463,7 +463,7 @@ export default function UserManagementPage() {
           <h1 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Manajemen Akun &amp; Password User
           </h1>
-          <p className="text-xs sm:text-sm text-[#B8D8D0]">
+          <p className="text-xs sm:text-sm text-[#C8D6EA]">
             Kelola username, reset password, dan hak akses seluruh akun panitia &amp; operator sistem.
           </p>
         </div>
@@ -492,13 +492,13 @@ export default function UserManagementPage() {
       <Card className="p-6">
         <div className="flex justify-between items-center mb-6 gap-4 flex-wrap">
           <div className="flex items-center gap-3">
-            <h3 className="text-xs font-mono uppercase text-[#B8D8D0] tracking-wider">
+            <h3 className="text-xs font-mono uppercase text-[#C8D6EA] tracking-wider">
               Daftar Akun Terdaftar ({filteredUsers.length})
             </h3>
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as any)}
-              className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#061C18] text-xs font-mono text-white focus:border-[#56c2ff] outline-none"
+              className="px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-mono text-white focus:border-[#56c2ff] outline-none"
             >
               <option value="ALL">Semua Role</option>
               <option value="SUPER_ADMIN">Super Admin</option>
@@ -516,7 +516,7 @@ export default function UserManagementPage() {
                 setCurrentPage(1);
               }}
               className="py-2 text-xs"
-              icon={<Search className="w-3.5 h-3.5 text-[#7AA89C]" />}
+              icon={<Search className="w-3.5 h-3.5 text-[#8EA4C4]" />}
             />
           </div>
         </div>
@@ -577,13 +577,13 @@ export default function UserManagementPage() {
           />
 
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-[#B8D8D0] uppercase tracking-wider">
+            <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider">
               Hak Akses / Role *
             </label>
             <select
               value={createRole}
               onChange={(e) => setCreateRole(e.target.value as any)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#061C18] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
             >
               <option value="OPERATOR_REKAP">
                 OPERATOR REKAP (Entri Nilai &amp; Lembar Skor)
@@ -640,13 +640,13 @@ export default function UserManagementPage() {
           />
 
           <div className="space-y-1.5">
-            <label className="text-xs font-mono text-[#B8D8D0] uppercase tracking-wider">
+            <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider">
               Hak Akses / Role *
             </label>
             <select
               value={editRole}
               onChange={(e) => setEditRole(e.target.value as any)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#061C18] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
             >
               <option value="OPERATOR_REKAP">OPERATOR REKAP</option>
               <option value="ADMIN">ADMIN MASTER</option>
@@ -678,9 +678,9 @@ export default function UserManagementPage() {
         size="sm"
       >
         <form onSubmit={handleSaveResetPassword} className="space-y-4 pt-2">
-          <p className="text-xs text-[#B8D8D0]">
+          <p className="text-xs text-[#C8D6EA]">
             Masukkan password baru untuk akun{' '}
-            <strong className="font-mono text-[#E3EF26]">@{passwordUsername}</strong>.
+            <strong className="font-mono text-[#E89B00]">@{passwordUsername}</strong>.
           </p>
 
           <Input
@@ -718,9 +718,9 @@ export default function UserManagementPage() {
         size="sm"
       >
         <div className="space-y-4 pt-2">
-          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#061C18] border border-white/[0.06]">
-            <AlertTriangle className="w-5 h-5 text-[#E3EF26] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#B8D8D0] leading-relaxed">
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#071121] border border-white/[0.06]">
+            <AlertTriangle className="w-5 h-5 text-[#E89B00] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#C8D6EA] leading-relaxed">
               Apakah Anda yakin ingin menghapus akun panitia{' '}
               <strong className="font-mono text-white">@{deleteTargetUser?.username}</strong> (
               {deleteTargetUser?.full_name})? Akun ini tidak akan bisa login kembali.

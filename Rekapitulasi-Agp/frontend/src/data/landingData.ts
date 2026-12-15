@@ -1,5 +1,5 @@
-export const JUKLAK_PDF_URL = '/Juklak_AGP_IV_SMKN1_Soreang.pdf';
-export const JUKLAK_DOWNLOAD_NAME = 'Juklak_Resmi_AGP_IV_SMKN1_Soreang.pdf';
+export const JUKLAK_PDF_URL = '/Juklak_AGP_III_SMKN1_Soreang.pdf';
+export const JUKLAK_DOWNLOAD_NAME = 'Juklak_Resmi_AGP_SMKN1_Soreang.pdf';
 
 export type ShowcaseCategory = 'ALL' | 'PERIODE_1' | 'PERIODE_2' | 'PERIODE_3' | 'PERIODE_4';
 
@@ -412,15 +412,15 @@ export const LKBB_PENALTIES: LkbbPenalty[] = [
 export const TIMELINE_DATA: TimelineItem[] = [
   {
     step: '01',
-    date: '06 Nov 2024 – 08 Feb 2025',
+    date: 'Gelombang Pendaftaran AGP IV 2027',
     title: 'Pendaftaran Basis & Lomba Foto Kreasi IG',
     description:
-      'Pendaftaran di Sekretariat SMKN 1 Soreang (Senin–Sabtu 10.00–16.00 WIB, kuota 50 Basis, Rp 350.000/Regu via BJB 0025448987100 a.n. Santika Yunita). Batas pengunggahan foto IG @kiranicrew_official sampai 14 Feb 2025.',
+      'Pendaftaran di Sekretariat SMKN 1 Soreang (Senin–Sabtu 10.00–16.00 WIB, kuota 50 Basis, Rp 350.000/Regu via BJB 0025448987100 a.n. Santika Yunita). Unggah foto IG @kiranicrew_official sesuai jadwal resmi Juklak.',
     status: 'Periode Awal',
   },
   {
     step: '02',
-    date: 'Sabtu, 08 Feb 2025 (08.00–12.00 WIB)',
+    date: 'Pra-Pelaksanaan AGP IV 2027 (08.00–12.00 WIB)',
     title: 'Jumpa Teknik (Technical Meeting)',
     description:
       'Dilaksanakan di Kampus SMK Negeri 1 Soreang. Masing-masing Basis wajib diwakili oleh 1 orang Pembina dan 1 orang Peserta lomba.',
@@ -428,7 +428,7 @@ export const TIMELINE_DATA: TimelineItem[] = [
   },
   {
     step: '03',
-    date: 'Sabtu, 15 Feb 2025 (09.00–15.00 WIB)',
+    date: 'Tahap Daftar Ulang (09.00–15.00 WIB)',
     title: 'Periode I: Daftar Ulang Ke-1 & Penilaian Administrasi',
     description:
       'Pengumpulan amplop kabinet Airmail No. 310 berisi 7 komponen administrasi lengkap (Formulir, Kwitansi, KTA, BPJS, Surat Mandat, Izin Orang Tua, Bumbung Kemanusiaan dengan total bobot 100 poin).',
@@ -436,7 +436,7 @@ export const TIMELINE_DATA: TimelineItem[] = [
   },
   {
     step: '04',
-    date: 'Sabtu, 22 Feb 2025 (06.00 WIB – Selesai)',
+    date: 'Hari Utama AGP IV 2027 (06.00 WIB – Selesai)',
     title: 'Hari Utama: Pelaksanaan Periode II, III, & IV',
     description:
       'Daftar ulang regu lengkap (06.00–06.45 WIB), Upacara Pembukaan, Bank Soal, Semaphore, Morse, Mini Pionering, LKBB Utama, Fashion Show Daur Ulang, dan Upacara Penutupan / Pengumuman 106 Piala.',
