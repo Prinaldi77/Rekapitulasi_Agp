@@ -4,7 +4,6 @@ export * from './Badge';
 export * from './Modal';
 export * from './Card';
 export * from './Avatar';
-export * from './Tooltip';
 export * from './Dropdown';
 export * from './Toast';
 export * from './Skeleton';

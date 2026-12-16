@@ -3,8 +3,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { supabase } from '@/lib/supabase';
-import { resolveEffectiveRole, getDefaultRoleFullName, type EffectiveRole } from '@/lib/role';
+import { resolveUserProfile } from '@/lib/authClient';
+import { type EffectiveRole } from '@/lib/role';
 import { Button, Badge, Skeleton, EmptyState, Toast } from '@/components/ui';
+import { KpiStatGrid, LeaderboardPreviewPanel } from '@/components/admin/DashboardPanels';
 import Link from 'next/link';
 import {
   Users,
@@ -89,38 +91,11 @@ export default function AdminDashboard() {
         let effectiveRole: EffectiveRole = 'OPERATOR_REKAP';
 
         if (session?.user) {
-          const email = session.user.email?.toLowerCase() || '';
-
-          const { data: profile } = await supabase
-            .from('profiles')
-            .select('role, username, full_name')
-            .eq('id', session.user.id)
-            .maybeSingle();
-
-          const metaRole = session.user.user_metadata?.role;
-          const dbRole = profile?.role;
-          const uname = (
-            profile?.username ||
-            session.user.user_metadata?.username ||
-            email.split('@')[0] ||
-            'operator'
-          ).toLowerCase();
-
-          effectiveRole = resolveEffectiveRole({
-            dbRole,
-            metaRole,
-            username: uname,
-            email,
-          });
-
-          const resolvedName =
-            profile?.full_name ||
-            session.user.user_metadata?.full_name ||
-            getDefaultRoleFullName(effectiveRole);
-
-          setUserName(resolvedName);
-          setActualRole(effectiveRole);
-          setUserRole(effectiveRole);
+          const resolved = await resolveUserProfile(session.user);
+          effectiveRole = resolved.role;
+          setUserName(resolved.full_name);
+          setActualRole(resolved.role);
+          setUserRole(resolved.role);
         }
 
         const { count: userCount } = await supabase
@@ -386,28 +361,26 @@ export default function AdminDashboard() {
       {/* 1. SUPER ADMIN DASHBOARD */}
       {userRole === 'SUPER_ADMIN' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {[
+          <KpiStatGrid
+            animated
+            items={[
               {
                 label: 'TOTAL AKUN PANITIA',
                 val: stats.totalUsers,
                 sub: `(${stats.totalAdmins} GM)`,
                 desc: 'Akun panitia aktif terverifikasi',
-                highlight: false,
               },
               {
                 label: 'PESERTA & BARAK',
                 val: stats.totalParticipants,
                 sub: `(${stats.totalBaracks} Ruang)`,
                 desc: 'Kontingen & ruang transit',
-                highlight: false,
               },
               {
                 label: 'JADWAL & KATEGORI',
                 val: stats.totalSchedules,
                 sub: `(${stats.totalCategories} Kat)`,
                 desc: 'Antrean tampil terdaftar',
-                highlight: false,
               },
               {
                 label: 'DATA SKOR MASUK',
@@ -416,31 +389,8 @@ export default function AdminDashboard() {
                 desc: 'Rekaman nilai juri tersimpan',
                 highlight: true,
               },
-            ].map((item, idx) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.05, ease: EASE_AWWWARDS }}
-                className={`rounded-xl p-5 sm:p-6 border ${
-                  item.highlight
-                    ? 'bg-[#162E52] border-[#E89B00]'
-                    : 'bg-[#162E52] border-[#25487A]'
-                }`}
-              >
-                <div className="text-xs font-mono text-[#8EA4C4] uppercase tracking-wider mb-2">
-                  {item.label}
-                </div>
-                <div className="text-2xl sm:text-3xl font-mono font-black text-white">
-                  <span className={item.highlight ? 'text-[#E89B00]' : 'text-white'}>
-                    {item.val}
-                  </span>{' '}
-                  <span className="text-xs font-normal text-[#C8D6EA]">{item.sub}</span>
-                </div>
-                <p className="text-xs text-[#8EA4C4] mt-1.5">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
+            ]}
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-6">
@@ -581,40 +531,14 @@ export default function AdminDashboard() {
       {/* 2. ADMIN LAPANGAN DASHBOARD */}
       {userRole === 'ADMIN' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
-              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
-                TOTAL PESERTA
-              </div>
-              <div className="text-2xl font-mono font-black text-white">
-                {stats.totalParticipants} Regu
-              </div>
-            </div>
-            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
-              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
-                RUANG BARAK
-              </div>
-              <div className="text-2xl font-mono font-black text-[#E89B00]">
-                {stats.totalBaracks} Ruang
-              </div>
-            </div>
-            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
-              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
-                JADWAL ARENA
-              </div>
-              <div className="text-2xl font-mono font-black text-white">
-                {stats.totalSchedules} Slot
-              </div>
-            </div>
-            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
-              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
-                NILAI MASUK
-              </div>
-              <div className="text-2xl font-mono font-black text-[#E89B00]">
-                {stats.totalScoresEntered}
-              </div>
-            </div>
-          </div>
+          <KpiStatGrid
+            items={[
+              { label: 'TOTAL PESERTA', val: `${stats.totalParticipants} Regu` },
+              { label: 'RUANG BARAK', val: `${stats.totalBaracks} Ruang`, highlight: true },
+              { label: 'JADWAL ARENA', val: `${stats.totalSchedules} Slot` },
+              { label: 'NILAI MASUK', val: stats.totalScoresEntered, highlight: true },
+            ]}
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 rounded-xl bg-[#162E52] border border-[#25487A] p-6">
@@ -674,83 +598,23 @@ export default function AdminDashboard() {
       {/* 3. OPERATOR REKAP DASHBOARD */}
       {userRole === 'OPERATOR_REKAP' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
-              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
-                SUDAH DIINPUT
-              </div>
-              <div className="text-2xl font-mono font-black text-[#E89B00]">
-                {stats.sheetsEntered} Item
-              </div>
-            </div>
-            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
-              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
-                BELUM DIINPUT
-              </div>
-              <div className="text-2xl font-mono font-black text-white">
-                {stats.sheetsPending} Lembar
-              </div>
-            </div>
-            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
-              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
-                PESERTA DINILAI
-              </div>
-              <div className="text-2xl font-mono font-black text-white">
-                {stats.participantsGraded} Tim
-              </div>
-            </div>
-            <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-5">
-              <div className="text-xs font-mono text-[#8EA4C4] uppercase mb-2">
-                PROGRES REKAP
-              </div>
-              <div className="text-2xl font-mono font-black text-[#E89B00]">
-                {stats.progressOverall}%
-              </div>
-            </div>
-          </div>
+          <KpiStatGrid
+            items={[
+              { label: 'SUDAH DIINPUT', val: `${stats.sheetsEntered} Item`, highlight: true },
+              { label: 'BELUM DIINPUT', val: `${stats.sheetsPending} Lembar` },
+              { label: 'PESERTA DINILAI', val: `${stats.participantsGraded} Tim` },
+              { label: 'PROGRES REKAP', val: `${stats.progressOverall}%`, highlight: true },
+            ]}
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 rounded-xl bg-[#162E52] border border-[#25487A] p-6">
-              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#1E3A63]">
-                <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
-                  Peringkat Sementara
-                </h3>
-                <Link
-                  href="/admin/leaderboard"
-                  className="text-xs font-bold text-[#E89B00] hover:underline"
-                >
-                  Buka Semua Rekap
-                </Link>
-              </div>
-              {leaderboardPreview.length === 0 ? (
-                <EmptyState
-                  title="Leaderboard Kosong"
-                  description="Lakukan input nilai terlebih dahulu."
-                />
-              ) : (
-                <div className="space-y-2.5">
-                  {leaderboardPreview.map((item, index) => (
-                    <div
-                      key={item.id}
-                      className="p-4 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex items-center justify-between"
-                    >
-                      <div>
-                        <span className="text-xs font-mono text-[#E89B00] font-bold mr-2.5">
-                          #{index + 1}
-                        </span>
-                        <span className="text-sm font-bold text-white">{item.teamName}</span>
-                        <span className="text-xs text-[#C8D6EA] block mt-0.5">
-                          {item.schoolName}
-                        </span>
-                      </div>
-                      <span className="font-mono font-bold text-sm text-[#E89B00]">
-                        {item.score} PTS
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            <LeaderboardPreviewPanel
+              title="Peringkat Sementara"
+              linkLabel="Buka Semua Rekap"
+              emptyTitle="Leaderboard Kosong"
+              emptyDescription="Lakukan input nilai terlebih dahulu."
+              items={leaderboardPreview}
+            />
 
             <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6">
               <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-4">
@@ -785,25 +649,22 @@ export default function AdminDashboard() {
       {/* 4. REVIEWER (READ-ONLY) DASHBOARD */}
       {userRole === 'REVIEWER' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {[
+          <KpiStatGrid
+            items={[
               {
                 label: 'TOTAL AKUN TERDAFTAR',
                 val: stats.totalUsers,
                 desc: 'Akun panitia & reviewer aktif',
-                highlight: false,
               },
               {
                 label: 'KONTINGEN PESERTA',
                 val: stats.totalParticipants,
                 desc: `${stats.totalBaracks} alokasi barak tercatat`,
-                highlight: false,
               },
               {
                 label: 'KATEGORI & JADWAL',
                 val: stats.totalCategories,
                 desc: `${stats.totalSchedules} urutan tampil arena`,
-                highlight: false,
               },
               {
                 label: 'PROGRES REKAPITULASI',
@@ -811,68 +672,17 @@ export default function AdminDashboard() {
                 desc: `${stats.totalScoresEntered} entri nilai tersimpan`,
                 highlight: true,
               },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl bg-[#162E52] border border-[#25487A] p-5 flex flex-col justify-between gap-2"
-              >
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#8EA4C4]">
-                  {item.label}
-                </span>
-                <div
-                  className={`text-3xl font-mono font-black ${
-                    item.highlight ? 'text-[#E89B00]' : 'text-white'
-                  }`}
-                >
-                  {item.val}
-                </div>
-                <span className="text-xs text-[#C8D6EA]">{item.desc}</span>
-              </div>
-            ))}
-          </div>
+            ]}
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 rounded-xl bg-[#162E52] border border-[#25487A] p-6">
-              <div className="flex justify-between items-center mb-4 pb-3 border-b border-[#1E3A63]">
-                <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider">
-                  Pratinjau Klasemen Sementara (Read-Only)
-                </h3>
-                <Link
-                  href="/admin/leaderboard"
-                  className="text-xs font-bold text-[#E89B00] hover:underline"
-                >
-                  Buka Master Rekap
-                </Link>
-              </div>
-              {leaderboardPreview.length === 0 ? (
-                <EmptyState
-                  title="Belum Ada Data Skor"
-                  description="Klasemen akan muncul setelah operator memasukkan lembar nilai juri."
-                />
-              ) : (
-                <div className="space-y-2.5">
-                  {leaderboardPreview.map((item, index) => (
-                    <div
-                      key={item.id}
-                      className="p-4 rounded-lg bg-[#0B1930] border border-[#1E3A63] flex items-center justify-between"
-                    >
-                      <div>
-                        <span className="text-xs font-mono text-[#E89B00] font-bold mr-2.5">
-                          #{index + 1}
-                        </span>
-                        <span className="text-sm font-bold text-white">{item.teamName}</span>
-                        <span className="text-xs text-[#C8D6EA] block mt-0.5">
-                          {item.schoolName}
-                        </span>
-                      </div>
-                      <span className="font-mono font-bold text-sm text-[#E89B00]">
-                        {item.score} PTS
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            <LeaderboardPreviewPanel
+              title="Pratinjau Klasemen Sementara (Read-Only)"
+              linkLabel="Buka Master Rekap"
+              emptyTitle="Belum Ada Data Skor"
+              emptyDescription="Klasemen akan muncul setelah operator memasukkan lembar nilai juri."
+              items={leaderboardPreview}
+            />
 
             <div className="rounded-xl bg-[#162E52] border border-[#25487A] p-6 flex flex-col justify-between gap-5">
               <div>

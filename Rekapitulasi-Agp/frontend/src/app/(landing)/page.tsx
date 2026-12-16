@@ -20,30 +20,7 @@ import {
   CONTACT_PERSONS,
 } from '@/data/landingData';
 import { LogoConceptShowcase } from '@/components/landing/LogoConceptShowcase';
-
-/**
- * Sweeping Tri-Color Ribbon SVG inspired directly by Brand Guidelines AGP IV 2027
- * (Stage Backdrop page 12 & Juklak Cover page 14: Crimson Red, Golden Amber, Forest Green)
- */
-function TriColorCornerRibbon({ position = 'top-right' }: { position?: 'top-right' | 'bottom-left' }) {
-  const isBottomLeft = position === 'bottom-left';
-  return (
-    <svg
-      viewBox="0 0 420 260"
-      fill="none"
-      aria-hidden="true"
-      className={`pointer-events-none select-none absolute h-auto ${
-        isBottomLeft
-          ? 'bottom-0 left-0 rotate-180 w-[150px] sm:w-[190px]'
-          : 'top-0 right-0 w-[260px] sm:w-[380px]'
-      }`}
-    >
-      <path d="M120 0 C225 46, 322 128, 420 228 L420 178 C332 95, 250 32, 168 0 Z" fill="#09540C" opacity="0.88" />
-      <path d="M188 0 C276 38, 352 104, 420 176 L420 132 C358 72, 294 24, 228 0 Z" fill="#D61A13" opacity="0.92" />
-      <path d="M250 0 C318 30, 374 78, 420 130 L420 92 C380 52, 334 18, 286 0 Z" fill="#E89B00" opacity="0.95" />
-    </svg>
-  );
-}
+import { TriColorRibbon } from '@/components/common/TriColorRibbon';
 
 function CountUpMetric({
   target,
@@ -97,7 +74,7 @@ function CountUpMetric({
 }
 
 export default function LandingPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const timelineRef = useRef<HTMLOListElement | null>(null);
   const { scrollYProgress: timelineProgress } = useScroll({
@@ -196,7 +173,7 @@ export default function LandingPage() {
             2. HERO SECTION (DEEP NAVY + MAUNG WATERMARK + TRI-COLOR RIBBON)
            ===================================================================== */}
         <section id="home" className="relative bg-[#0B1930] overflow-hidden">
-          <TriColorCornerRibbon position="top-right" />
+          <TriColorRibbon position="top-right" />
 
           {/* Oversized Subtle Maung & Kujang Watermark (Inspired by Jersey Page 13 & Juklak Cover Page 14) */}
           <img
@@ -457,7 +434,7 @@ export default function LandingPage() {
 
             {/* Flagship Feature: PERIODE III (Arena Utama & Grand Final) */}
             <div className="relative rounded-2xl bg-[#0B1930] border border-[#1E3A63] hover:border-[#E89B00]/65 text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-200 hover:-translate-y-0.5">
-              <TriColorCornerRibbon position="bottom-left" />
+              <TriColorRibbon position="bottom-left" />
 
               <div className="relative z-10 lg:col-span-7 p-7 pb-14 sm:p-10 sm:pb-16 lg:p-12 lg:pb-16 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
@@ -540,7 +517,7 @@ export default function LandingPage() {
             6. JADWAL & AGENDA PENTING (DEEP NAVY + TRUE VERTICAL TIMELINE)
            ===================================================================== */}
         <section id="agenda" className="relative bg-[#0B1930] text-white py-16 sm:py-24 overflow-hidden">
-          <TriColorCornerRibbon position="top-right" />
+          <TriColorRibbon position="top-right" />
 
           <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

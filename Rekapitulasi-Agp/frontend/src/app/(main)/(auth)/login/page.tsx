@@ -4,6 +4,7 @@ import { useState, Suspense, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
 import { supabase } from '@/lib/supabase';
+import { TriColorRibbon } from '@/components/common/TriColorRibbon';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -321,17 +322,7 @@ export default function LoginPage() {
         aria-label="Identitas Portal AGP IV 2027"
         className="hidden lg:flex lg:col-span-5 xl:col-span-5 bg-[#0B1930] text-white relative overflow-hidden flex-col justify-between p-10 xl:p-14 border-r border-[#1E3A63]"
       >
-        {/* Signature Sweeping Tri-Color Corner Ribbon (Brand Guideline Motif) */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 420 260"
-          fill="none"
-          className="pointer-events-none select-none absolute -top-6 -right-12 w-[360px] h-auto opacity-90"
-        >
-          <path d="M40 0 C170 40, 290 120, 420 230 L420 185 C300 90, 190 25, 95 0 Z" fill="#09540C" />
-          <path d="M95 0 C190 25, 300 90, 420 185 L420 138 C315 62, 220 14, 150 0 Z" fill="#D61A13" />
-          <path d="M150 0 C220 14, 315 62, 420 138 L420 98 C335 42, 255 8, 200 0 Z" fill="#E89B00" />
-        </svg>
+        <TriColorRibbon className="-top-6 -right-12 w-[360px] opacity-90" />
 
         {/* Oversized Subtle White Maung & Kujang Watermark */}
         <img

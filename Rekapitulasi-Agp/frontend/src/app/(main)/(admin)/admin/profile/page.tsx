@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { UserCircle, ShieldCheck } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { getClientAuthUser, resolveUserProfile } from '@/lib/authClient';
 import { Card, Badge, Input, Avatar, Skeleton } from '@/components/ui';
 
 export default function ProfilePage() {
@@ -16,22 +16,13 @@ export default function ProfilePage() {
     const fetchProfile = async () => {
       try {
         setLoading(true);
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
-        if (session?.user) {
-          setEmail(session.user.email || '');
-          const { data: profile } = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('id', session.user.id)
-            .single();
-
-          if (profile) {
-            setUsername(profile.username || '');
-            setFullName(profile.full_name || '');
-            setRole(profile.role || '');
-          }
+        const user = await getClientAuthUser();
+        if (user) {
+          setEmail(user.email || '');
+          const profile = await resolveUserProfile(user);
+          setUsername(profile.username);
+          setFullName(profile.full_name);
+          setRole(profile.role);
         }
       } catch (err) {
         console.error(err);

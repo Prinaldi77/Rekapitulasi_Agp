@@ -6,7 +6,9 @@ import { generateSkPdf, printMateriLombaRecapPDF } from '@/lib/pdf';
 import { SchoolLevel } from '@/lib/dynamicStore';
 import { fetchLeaderboardFromApi } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
+import { getClientAuthUser } from '@/lib/authClient';
 import { Button } from '@/components/ui';
+import { TriColorRibbon } from '@/components/common/TriColorRibbon';
 import Link from 'next/link';
 import {
   Lock,
@@ -130,28 +132,9 @@ export default function WinnerAnnouncementPage() {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const getSession = async () => {
-      try {
-        const { data } = await supabase.auth.getSession();
-        const session = data?.session ?? null;
-        let currentUser = session?.user ?? null;
-
-        if (!currentUser && typeof window !== 'undefined') {
-          const savedDevUser = localStorage.getItem('agp_dev_user');
-          if (savedDevUser) {
-            try {
-              currentUser = JSON.parse(savedDevUser);
-            } catch {
-              currentUser = null;
-            }
-          }
-        }
-        setUser(currentUser);
-      } catch (err) {
-        console.warn('Live score getSession notice:', err);
-      }
-    };
-    getSession();
+    getClientAuthUser()
+      .then((currentUser) => setUser(currentUser))
+      .catch((err) => console.warn('Live score getSession notice:', err));
   }, []);
 
   const fetchWinnersAndFeed = async () => {
@@ -496,17 +479,7 @@ export default function WinnerAnnouncementPage() {
 
           {/* Right Brand Panel (Opsi B: Identitas Resmi AGP IV 2027 Berpita 3 Warna) */}
           <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-[#0B1930] text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden border-t lg:border-t-0 lg:border-l border-[#E2E8F0]">
-            {/* Tri-Color Sweeping Corner Ribbon */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 260 160"
-              fill="none"
-              className="pointer-events-none select-none absolute top-0 right-0 w-44 sm:w-52 h-auto opacity-90"
-            >
-              <path d="M55 0 C130 28, 192 78, 260 142 L260 112 C202 58, 146 18, 86 0 Z" fill="#09540C" />
-              <path d="M98 0 C162 22, 212 62, 260 112 L260 80 C216 42, 174 14, 130 0 Z" fill="#D61A13" />
-              <path d="M142 0 C192 18, 228 48, 260 80 L260 54 C230 30, 198 10, 164 0 Z" fill="#E89B00" />
-            </svg>
+            <TriColorRibbon className="top-0 right-0 w-44 sm:w-52 opacity-90" />
 
             {/* Subtle Maung Silhouette Watermark */}
             <img
@@ -762,16 +735,7 @@ export default function WinnerAnnouncementPage() {
             <div className="rounded-xl bg-white text-[#0B1930] border border-[#DCE3EE] overflow-hidden shadow-sm">
               {/* Compact Deep Navy Header Banner (Tanpa Foto) */}
               <div className="bg-[#071121] text-white px-5 py-5 relative overflow-hidden border-b border-[#E2E8F0]">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 180 80"
-                  fill="none"
-                  className="pointer-events-none select-none absolute top-0 right-0 w-28 h-auto opacity-90"
-                >
-                  <path d="M40 0 C95 16, 138 45, 180 80 L180 62 C140 32, 102 10, 66 0 Z" fill="#09540C" />
-                  <path d="M72 0 C114 14, 150 36, 180 62 L180 42 C152 22, 122 8, 94 0 Z" fill="#D61A13" />
-                  <path d="M104 0 C134 10, 158 26, 180 42 L180 26 C160 14, 138 5, 118 0 Z" fill="#E89B00" />
-                </svg>
+                <TriColorRibbon className="top-0 right-0 w-28 opacity-90" />
                 <span className="text-xs font-semibold text-[#E89B00] relative z-10">
                   Juklak Resmi AGP IV 2027
                 </span>

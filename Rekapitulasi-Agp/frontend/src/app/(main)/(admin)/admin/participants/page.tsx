@@ -10,11 +10,14 @@ import {
   Shield,
   Compass,
   Award,
-  AlertTriangle,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
-import { Card, Button, Input, Badge, Modal, DataTable, Skeleton, Toast } from '@/components/ui';
+import { Card, Button, Input, Badge, DataTable, Skeleton, Toast } from '@/components/ui';
 import { useDebounce } from '@/lib/useDebounce';
+import {
+  DeleteParticipantModal,
+  ParticipantFormModal,
+} from '@/components/admin/ParticipantModals';
 
 export type CompetitionCategoryType = 'LKBB' | 'PRAMUKA_REGU' | 'LOMBA_SEKOLAH';
 
@@ -736,202 +739,38 @@ export default function ParticipantsManagementPage() {
         )}
       </Card>
 
-      {/* CREATE / EDIT PARTICIPANT MODAL */}
-      <Modal
+      <ParticipantFormModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title={editingId ? 'Sunting Data Peserta' : 'Input Kontingen Baru'}
-      >
-        <form onSubmit={handleSaveParticipant} className="space-y-4 pt-2">
-          {/* Format Selector Bar */}
-          <div className="p-3 rounded-xl bg-[#071121] border border-white/[0.06] space-y-2">
-            <span className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider block">
-              Pilih Bidang &amp; Format Lomba:
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setCompType('LKBB');
-                  setGender('CAMPURAN');
-                }}
-                className={`px-2.5 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer text-center ${
-                  compType === 'LKBB'
-                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
-                    : 'bg-[#112340] text-[#C8D6EA] border border-white/[0.06] hover:text-white'
-                }`}
-              >
-                LKBB (Sekolah)
-              </button>
+        editingId={editingId}
+        compType={compType}
+        onCompTypeChange={(nextType, defaultGender) => {
+          setCompType(nextType);
+          setGender(defaultGender);
+        }}
+        participantNo={participantNo}
+        onParticipantNoChange={setParticipantNo}
+        schoolName={schoolName}
+        onSchoolNameChange={setSchoolName}
+        teamName={teamName}
+        onTeamNameChange={setTeamName}
+        gender={gender}
+        onGenderChange={setGender}
+        categoryId={categoryId}
+        onCategoryIdChange={setCategoryId}
+        filteredCategoryOptions={filteredCategoryOptions}
+        isSubmitting={isSubmitting}
+        onSubmit={handleSaveParticipant}
+      />
 
-              <button
-                type="button"
-                onClick={() => {
-                  setCompType('PRAMUKA_REGU');
-                  setGender('PI');
-                }}
-                className={`px-2.5 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer text-center ${
-                  compType === 'PRAMUKA_REGU'
-                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
-                    : 'bg-[#112340] text-[#C8D6EA] border border-white/[0.06] hover:text-white'
-                }`}
-              >
-                Regu Pramuka
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setCompType('LOMBA_SEKOLAH');
-                  setGender('CAMPURAN');
-                }}
-                className={`px-2.5 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer text-center ${
-                  compType === 'LOMBA_SEKOLAH'
-                    ? 'bg-[#1E3A63] text-[#E89B00] border border-[#E89B00]/30'
-                    : 'bg-[#112340] text-[#C8D6EA] border border-white/[0.06] hover:text-white'
-                }`}
-              >
-                Lomba Sekolah
-              </button>
-            </div>
-          </div>
-
-          <Input
-            id="participant-no"
-            label={
-              compType === 'LKBB'
-                ? 'Nomor Dada LKBB *'
-                : compType === 'PRAMUKA_REGU'
-                ? 'Nomor Regu Pramuka *'
-                : 'Nomor Kontingen Sekolah *'
-            }
-            placeholder={
-              compType === 'LKBB'
-                ? 'Contoh: A-01 / SD-05'
-                : compType === 'PRAMUKA_REGU'
-                ? 'Contoh: REG-01 / P-02'
-                : 'Contoh: K-01'
-            }
-            value={participantNo}
-            onChange={(e) => setParticipantNo(e.target.value)}
-            required
-            className="font-mono"
-          />
-
-          <Input
-            id="school-name"
-            label={
-              compType === 'PRAMUKA_REGU'
-                ? 'Pangkalan Sekolah / Gudep *'
-                : 'Pangkalan Sekolah / Instansi *'
-            }
-            placeholder="Contoh: SMAN 1 BANDUNG"
-            value={schoolName}
-            onChange={(e) => setSchoolName(e.target.value)}
-            required
-          />
-
-          {/* Form Field Specific to REGU PRAMUKA */}
-          {compType === 'PRAMUKA_REGU' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Input
-                id="team-name"
-                label="Nama Regu Pramuka *"
-                placeholder="Contoh: REGU MAWAR / REGU ELANG"
-                value={teamName}
-                onChange={(e) => setTeamName(e.target.value)}
-                required
-              />
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider">
-                  Satuan Gender Regu *
-                </label>
-                <select
-                  value={gender}
-                  onChange={(e) => setGender(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
-                >
-                  <option value="PI">REGU PUTERI (PI)</option>
-                  <option value="PA">REGU PUTERA (PA)</option>
-                  <option value="CAMPURAN">REGU CAMPURAN</option>
-                </select>
-              </div>
-            </div>
-          )}
-
-          {/* Single Unified Category & Competition Name Dropdown */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-mono text-[#C8D6EA] uppercase tracking-wider">
-              Kategori &amp; Mata Lomba *
-            </label>
-            <select
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-white/[0.08] bg-[#071121] text-xs font-medium text-white focus:border-[#56c2ff] outline-none"
-            >
-              {filteredCategoryOptions.map((c) => (
-                <option key={c.id} value={c.id}>
-                  [{c.level}] {c.competition_name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.06]">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => setIsModalOpen(false)}
-            >
-              Batal
-            </Button>
-            <Button type="submit" variant="primary" size="sm" isLoading={isSubmitting}>
-              {editingId ? 'Simpan Perubahan' : 'Tambah Peserta'}
-            </Button>
-          </div>
-        </form>
-      </Modal>
-
-      {/* DELETE CONFIRMATION MODAL */}
-      <Modal
+      <DeleteParticipantModal
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
-        title="Konfirmasi Hapus Peserta"
-        size="sm"
-      >
-        <div className="space-y-4 pt-2">
-          <div className="flex items-start gap-3 p-3 rounded-lg bg-[#071121] border border-white/[0.06]">
-            <AlertTriangle className="w-5 h-5 text-[#E89B00] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#C8D6EA] leading-relaxed">
-              Apakah Anda yakin ingin menghapus data kontingen{' '}
-              <strong className="font-medium text-white">{deleteTarget?.school_name}</strong> (
-              {deleteTarget?.participant_no}) dari database?
-            </p>
-          </div>
-
-          <div className="flex justify-end gap-3 pt-4 border-t border-white/[0.06]">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => setIsDeleteModalOpen(false)}
-            >
-              Batal
-            </Button>
-            <Button
-              type="button"
-              variant="danger"
-              size="sm"
-              isLoading={isSubmitting}
-              onClick={handleConfirmDelete}
-            >
-              Hapus Peserta
-            </Button>
-          </div>
-        </div>
-      </Modal>
+        schoolName={deleteTarget?.school_name}
+        participantNo={deleteTarget?.participant_no}
+        isSubmitting={isSubmitting}
+        onConfirm={handleConfirmDelete}
+      />
     </main>
   );
 }
