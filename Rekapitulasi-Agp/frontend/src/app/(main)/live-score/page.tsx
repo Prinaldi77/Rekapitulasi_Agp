@@ -494,13 +494,53 @@ export default function WinnerAnnouncementPage() {
             </dl>
           </div>
 
-          {/* Right Clean Trophy Photograph (Zero Floating Pills) */}
-          <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full bg-[#071121] border-t lg:border-t-0 lg:border-l border-[#E2E8F0]">
+          {/* Right Brand Panel (Opsi B: Identitas Resmi AGP IV 2027 Berpita 3 Warna) */}
+          <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-[#0B1930] text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden border-t lg:border-t-0 lg:border-l border-[#E2E8F0]">
+            {/* Tri-Color Sweeping Corner Ribbon */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 260 160"
+              fill="none"
+              className="pointer-events-none select-none absolute top-0 right-0 w-44 sm:w-52 h-auto opacity-90"
+            >
+              <path d="M55 0 C130 28, 192 78, 260 142 L260 112 C202 58, 146 18, 86 0 Z" fill="#09540C" />
+              <path d="M98 0 C162 22, 212 62, 260 112 L260 80 C216 42, 174 14, 130 0 Z" fill="#D61A13" />
+              <path d="M142 0 C192 18, 228 48, 260 80 L260 54 C230 30, 198 10, 164 0 Z" fill="#E89B00" />
+            </svg>
+
+            {/* Subtle Maung Silhouette Watermark */}
             <img
-              src="/images/landing/card-trophy.jpg"
-              alt="Piala Kejuaraan AGP IV 2027 SMKN 1 Soreang"
-              className="h-full w-full object-cover object-center"
+              src="/images/agp-iv-2027-mark-white.png"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute -bottom-10 -right-8 w-52 h-auto opacity-[0.06]"
             />
+
+            <div className="relative z-10 flex items-center gap-3">
+              <img
+                src="/images/agp-iv-2027-logo.png"
+                alt="Logo Resmi AGP IV 2027"
+                className="h-12 w-auto object-contain shrink-0"
+              />
+            </div>
+
+            <div className="relative z-10 space-y-2 my-6">
+              <span className="text-xs font-semibold text-[#E89B00]">
+                Jawa Barat Open 2027 &middot; Juklak Resmi
+              </span>
+              <div className="text-3xl sm:text-4xl font-extrabold font-mono tabular-nums text-white tracking-tight">
+                329 PIALA
+              </div>
+              <p className="text-xs sm:text-sm text-[#D3DFEE] leading-relaxed max-w-sm">
+                Kejuaraan resmi terverifikasi Dewan Juri dan Sangga Kerja AGP IV SMKN 1 Soreang
+                untuk golongan SD/MI, SMP/MTs, dan SMA/SMK/MA.
+              </p>
+            </div>
+
+            <div className="relative z-10 pt-4 border-t border-[#1E3A63] flex flex-wrap items-center justify-between gap-2 text-xs text-[#A9BEDB]">
+              <span>SMK Negeri 1 Soreang</span>
+              <span className="font-semibold text-[#E89B00]">03 &amp; 04 April 2027</span>
+            </div>
           </div>
         </section>
       ) : (
@@ -720,13 +760,24 @@ export default function WinnerAnnouncementPage() {
           {/* Right 4 Cols: 329 Piala Breakdown & Arena Activity */}
           <aside className="lg:col-span-4 space-y-6">
             <div className="rounded-xl bg-white text-[#0B1930] border border-[#DCE3EE] overflow-hidden shadow-sm">
-              {/* Clean Photo Header (Zero Floating Badges) */}
-              <div className="h-40 w-full bg-[#071121] border-b border-[#E2E8F0]">
-                <img
-                  src="/images/landing/card-trophy.jpg"
-                  alt="Piala Resmi AGP IV 2027"
-                  className="h-full w-full object-cover object-center"
-                />
+              {/* Compact Deep Navy Header Banner (Tanpa Foto) */}
+              <div className="bg-[#071121] text-white px-5 py-5 relative overflow-hidden border-b border-[#E2E8F0]">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 180 80"
+                  fill="none"
+                  className="pointer-events-none select-none absolute top-0 right-0 w-28 h-auto opacity-90"
+                >
+                  <path d="M40 0 C95 16, 138 45, 180 80 L180 62 C140 32, 102 10, 66 0 Z" fill="#09540C" />
+                  <path d="M72 0 C114 14, 150 36, 180 62 L180 42 C152 22, 122 8, 94 0 Z" fill="#D61A13" />
+                  <path d="M104 0 C134 10, 158 26, 180 42 L180 26 C160 14, 138 5, 118 0 Z" fill="#E89B00" />
+                </svg>
+                <span className="text-xs font-semibold text-[#E89B00] relative z-10">
+                  Juklak Resmi AGP IV 2027
+                </span>
+                <div className="text-base font-extrabold text-white relative z-10 mt-0.5">
+                  Rincian 329 Piala Kejuaraan
+                </div>
               </div>
 
               <div className="p-5 space-y-5">

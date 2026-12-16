@@ -386,7 +386,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </a>
 
         {/* Top Navigation Bar (Solid Deep Navy — Consistent with Landing Page) */}
-        <header className="sticky top-0 z-50 bg-[#0B1930] border-b border-[#1E3A63] px-4 sm:px-8 py-3">
+        <header className="sticky top-0 z-50 bg-[#0B1930] border-b border-[#1E3A63] px-4 sm:px-8 py-2.5">
           <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-4">
             {/* Left: Brand Logo */}
             <Link
@@ -396,7 +396,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <img
                 src="/images/agp-iv-2027-logo.png"
                 alt="Logo Resmi AGP IV 2027"
-                className="h-10 w-auto object-contain shrink-0"
+                className="h-12 sm:h-14 w-auto object-contain shrink-0"
               />
             </Link>
 
@@ -602,7 +602,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <img
                 src="/images/agp-iv-2027-logo.png"
                 alt="Logo Resmi AGP IV 2027"
-                className="h-9 w-auto object-contain shrink-0"
+                className="h-11 w-auto object-contain shrink-0"
               />
               <div className="flex flex-col min-w-0">
                 <span className="text-sm font-bold tracking-wider text-white leading-tight truncate">

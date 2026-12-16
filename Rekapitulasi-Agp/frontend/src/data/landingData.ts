@@ -158,7 +158,7 @@ export const PORTAL_CARDS: PortalAccessCard[] = [
     subtitle: 'Transparansi rekapitulasi nilai juri dan pengumuman 329 piala',
     badge: 'NILAI RESMI',
     href: '/live-score',
-    imageUrl: '/images/landing/card-trophy.jpg',
+    imageUrl: '/images/landing/card-lkbb.jpg',
     actionLabel: 'Buka Rekapitulasi Nilai',
   },
   {
@@ -244,7 +244,7 @@ export const SHOWCASE_ITEMS: ShowcaseCardItem[] = [
     description:
       'Busana bahan daur ulang bertema Pahlawan Pendidikan (Ki Hajar Dewantara & R.A. Kartini). Tiga basis terbaik tiap golongan diumumkan 01 April 2027 untuk tampil langsung di panggung Grand Final Periode III.',
     tags: ['TikTok @kiranicrew_', 'Top 3 Grand Final Live', 'Busana Daur Ulang'],
-    imageUrl: '/images/landing/card-trophy.jpg',
+    imageUrl: '/images/landing/card-lkbb.jpg',
   },
   {
     id: 'sc-06',

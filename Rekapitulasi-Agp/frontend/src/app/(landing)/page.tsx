@@ -32,8 +32,10 @@ function TriColorCornerRibbon({ position = 'top-right' }: { position?: 'top-righ
       viewBox="0 0 420 260"
       fill="none"
       aria-hidden="true"
-      className={`pointer-events-none select-none absolute w-[260px] sm:w-[380px] h-auto ${
-        isBottomLeft ? 'bottom-0 left-0 rotate-180' : 'top-0 right-0'
+      className={`pointer-events-none select-none absolute h-auto ${
+        isBottomLeft
+          ? 'bottom-0 left-0 rotate-180 w-[150px] sm:w-[190px]'
+          : 'top-0 right-0 w-[260px] sm:w-[380px]'
       }`}
     >
       <path d="M120 0 C225 46, 322 128, 420 228 L420 178 C332 95, 250 32, 168 0 Z" fill="#09540C" opacity="0.88" />
@@ -125,7 +127,7 @@ export default function LandingPage() {
           1. HEADER NAVIGASI (SOLID DEEP NAVY, BERSIH TANPA GLASSMORPHISM)
          ===================================================================== */}
       <header className="sticky top-0 z-50 bg-[#0B1930] border-b border-[#1E3A63]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-8 h-18 py-3 flex items-center justify-between gap-4">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => scrollToSection('home')}
@@ -135,7 +137,7 @@ export default function LandingPage() {
             <img
               src="/images/agp-iv-2027-logo.png"
               alt="Logo Resmi Aktivitas Gerakan Pramuka IV 2027"
-              className="h-11 w-auto object-contain shrink-0"
+              className="h-14 sm:h-16 w-auto object-contain shrink-0"
             />
           </button>
 
@@ -457,7 +459,7 @@ export default function LandingPage() {
             <div className="relative rounded-2xl bg-[#0B1930] border border-[#1E3A63] hover:border-[#E89B00]/65 text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-200 hover:-translate-y-0.5">
               <TriColorCornerRibbon position="bottom-left" />
 
-              <div className="relative z-10 lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
+              <div className="relative z-10 lg:col-span-7 p-7 pb-14 sm:p-10 sm:pb-16 lg:p-12 lg:pb-16 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <span className="inline-block text-xs font-bold text-[#E89B00]">
                     Periode III &middot; Arena Utama &amp; Panggung Grand Final
@@ -542,7 +544,7 @@ export default function LandingPage() {
 
           <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              {/* Left 5 Cols: Heading + Clean Trophy Photograph */}
+              {/* Left 5 Cols: Heading + Venue SMKN 1 Soreang Card (Opsi A) */}
               <div className="lg:col-span-5 space-y-6">
                 <div>
                   <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
@@ -554,19 +556,49 @@ export default function LandingPage() {
                   </p>
                 </div>
 
-                <figure className="space-y-3">
-                  <div className="rounded-xl overflow-hidden border border-white/15 bg-[#071121]">
-                    <img
-                      src="/images/landing/card-trophy.jpg"
-                      alt="Piala Kejuaraan Bergilir dan Tetap AGP IV 2027"
-                      className="w-full h-56 sm:h-64 object-cover object-center"
-                    />
+                <div className="rounded-xl border border-[#1E3A63] bg-[#071121] p-5 sm:p-6 space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <span className="text-xs font-semibold text-[#E89B00]">
+                        Lokasi Pelaksanaan Resmi
+                      </span>
+                      <h3 className="text-base sm:text-lg font-extrabold text-white mt-0.5">
+                        SMK Negeri 1 Soreang
+                      </h3>
+                      <p className="text-xs text-[#C8D6EA] mt-1 leading-relaxed flex items-start gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#E89B00] shrink-0 mt-0.5" />
+                        <span>Jl. Nyalindung No. 01, Kec. Soreang, Kab. Bandung, Jawa Barat</span>
+                      </p>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-md bg-[#112340] border border-[#1E3A63] font-mono tabular-nums text-xs font-bold text-[#E89B00] shrink-0">
+                      20 &times; 12 m
+                    </span>
                   </div>
-                  <figcaption className="text-xs text-[#A9BEDB] leading-relaxed">
-                    329 piala diperebutkan meliputi Piala Jawara AGP IV, 24 Piala Juara Umum
-                    golongan SD/MI, SMP/MTs, dan SMA/SMK/MA, serta 304 Piala Tetap.
-                  </figcaption>
-                </figure>
+
+                  <dl className="pt-3.5 border-t border-[#1E3A63] grid grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <dt className="text-[#9DB3D1]">Daftar Ulang Hari-H</dt>
+                      <dd className="font-bold text-white mt-0.5">Mulai 06.00 WIB</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#9DB3D1]">Sekretariat Lomba</dt>
+                      <dd className="font-bold text-white mt-0.5">10.00–16.00 WIB</dd>
+                    </div>
+                  </dl>
+
+                  <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=SMKN+1+Soreang+Kabupaten+Bandung"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#162E52] border border-[#2B4C7E] text-xs font-semibold text-white hover:border-[#E89B00] hover:text-[#E89B00] transition-all active:scale-[0.97]"
+                    >
+                      <span>Buka Lokasi di Google Maps</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#E89B00]" />
+                    </a>
+                    <span className="text-xs text-[#9DB3D1]">329 Piala Bergilir &amp; Tetap</span>
+                  </div>
+                </div>
 
                 <Link
                   href="/live-score"
@@ -749,13 +781,15 @@ export default function LandingPage() {
             <img
               src="/images/kirani-color.png"
               alt="Logo Resmi Ambalan Ki Hajar Dewantara & R.A. Kartini"
-              className="h-10 w-auto object-contain shrink-0"
+              className="h-14 sm:h-16 w-auto object-contain shrink-0"
             />
-            <div className="text-xs leading-relaxed">
+            <div className="text-xs sm:text-sm leading-relaxed">
               <div className="font-bold text-white">
                 Sangga Kerja AGP IV 2027 &middot; SMKN 1 Soreang
               </div>
-              <div>Ambalan Ki Hajar Dewantara &amp; R.A. Kartini (04.105–04.106)</div>
+              <div className="text-xs text-[#A9BEDB]">
+                Ambalan Ki Hajar Dewantara &amp; R.A. Kartini (04.105–04.106)
+              </div>
             </div>
           </div>
 
