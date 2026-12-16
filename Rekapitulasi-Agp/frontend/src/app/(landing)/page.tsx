@@ -747,8 +747,8 @@ export default function LandingPage() {
         <div className="max-w-[1320px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <img
-              src="/images/agp-iv-2027-logo-white.png"
-              alt="Logo Resmi AGP IV 2027"
+              src="/images/kirani-color.png"
+              alt="Logo Resmi Ambalan Ki Hajar Dewantara & R.A. Kartini"
               className="h-10 w-auto object-contain shrink-0"
             />
             <div className="text-xs leading-relaxed">
