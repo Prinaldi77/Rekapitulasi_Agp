@@ -225,7 +225,7 @@ CREATE TRIGGER on_auth_user_created
 -- ==============================================================================
 
 -- Seed User 1: Grand Master (Sekretaris Utama)
--- Login: grandmaster@agp.local / Password: Grandmaster123!
+-- Catatan: Ganti placeholder email dan kata sandi sebelum mengeksekusi script ini di Supabase SQL Editor.
 INSERT INTO auth.users (
     instance_id,
     id,
@@ -244,8 +244,8 @@ INSERT INTO auth.users (
     'e1111111-1111-1111-1111-111111111111',
     'authenticated',
     'authenticated',
-    'grandmaster@agp.local',
-    crypt('Grandmaster123!', gen_salt('bf')),
+    'grandmaster@example.invalid',
+    crypt('<GANTI_DENGAN_PASSWORD_AMAN>', gen_salt('bf')),
     now(),
     '{"provider":"email","providers":["email"]}',
     '{"username":"grandmaster","full_name":"Sekretaris Utama AGP (Grand Master)","role":"GRAND_MASTER"}',
@@ -260,7 +260,6 @@ VALUES ('e1111111-1111-1111-1111-111111111111', 'grandmaster', 'Sekretaris Utama
 ON CONFLICT (id) DO UPDATE SET role = 'GRAND_MASTER';
 
 -- Seed User 2: Operator Lapangan & Live Scoreboard
--- Login: operator@agp.local / Password: Operator123!
 INSERT INTO auth.users (
     instance_id,
     id,
@@ -279,8 +278,8 @@ INSERT INTO auth.users (
     'e2222222-2222-2222-2222-222222222222',
     'authenticated',
     'authenticated',
-    'operator@agp.local',
-    crypt('Operator123!', gen_salt('bf')),
+    'operator@example.invalid',
+    crypt('<GANTI_DENGAN_PASSWORD_AMAN>', gen_salt('bf')),
     now(),
     '{"provider":"email","providers":["email"]}',
     '{"username":"operator_lapangan","full_name":"Operator Lapangan & Live Scoreboard","role":"OPERATOR"}',
@@ -295,7 +294,6 @@ VALUES ('e2222222-2222-2222-2222-222222222222', 'operator_lapangan', 'Operator L
 ON CONFLICT (id) DO UPDATE SET role = 'OPERATOR';
 
 -- Seed User 3: Reviewer (Read-Only) untuk Peninjauan & Audit Aplikasi
--- Login: reviewer@email.com (atau username: reviewer) / Password: Reviewer123!
 INSERT INTO auth.users (
     instance_id,
     id,
@@ -314,8 +312,8 @@ INSERT INTO auth.users (
     'e3333333-3333-3333-3333-333333333333',
     'authenticated',
     'authenticated',
-    'reviewer@email.com',
-    crypt('Reviewer123!', gen_salt('bf')),
+    'reviewer@example.invalid',
+    crypt('<GANTI_DENGAN_PASSWORD_AMAN>', gen_salt('bf')),
     now(),
     '{"provider":"email","providers":["email"]}',
     '{"username":"reviewer","full_name":"Reviewer Penilai (Read-Only)","role":"REVIEWER"}',

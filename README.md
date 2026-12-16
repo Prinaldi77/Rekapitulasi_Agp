@@ -99,18 +99,18 @@ Sesuai ketentuan tugas, pengembangan dan audit keamanan aplikasi dibantu oleh **
 
 ---
 
-## 7. Akun Akses Reviewer (Read-Only) & Pengujian RBAC
+## 7. Pembagian Peran RBAC & Akses Pengujian
 
-Untuk kebutuhan peninjauan aplikasi oleh Dosen Pengampu atau Reviewer tanpa risiko mengubah data produksi, gunakan akun **Reviewer (Read-Only)** pada halaman login [https://www.kiraniagp.my.id/login](https://www.kiraniagp.my.id/login):
+Aplikasi menerapkan pemisahan hak akses berbasis peran (Role-Based Access Control) melalui middleware Next.js, Express API, serta kebijakan RLS Supabase:
 
-| Peran (Role) | Username | Email | Kata Sandi | Hak Akses |
-| :--- | :--- | :--- | :--- | :--- |
-| **Reviewer (Read-Only)** | `reviewer` | `reviewer@email.com` | `Reviewer123!` | Hanya baca (read-only): memeriksa dashboard, klasemen nilai, data peserta, jadwal arena, lokasi barak, kategori, matriks RBAC, dan audit log. Seluruh aksi tambah, ubah, publikasi, dan hapus data diblokir di UI, middleware, API Express, dan Supabase RLS. |
-| **Super Admin (Grand Master)** | `superadmin` | `superadmin@email.com` | `Password123!` | Akses penuh sistem, manajemen akun, audit log, dan publikasi juara. |
-| **Admin (Master Data)** | `admin` | `admin@email.com` | `Password123!` | Pengelolaan master data peserta, kategori, jadwal, dan barak. |
-| **Operator (PJ Rekap)** | `operator` | `operator@email.com` | `Password123!` | Entri skor juri, OCR lembar nilai, dan pemantauan rekapitulasi. |
+| Peran (Role) | Hak Akses |
+| :--- | :--- |
+| **Reviewer (Read-Only)** | Hanya baca: memeriksa dashboard, klasemen nilai, data peserta, jadwal arena, lokasi barak, kategori, matriks RBAC, dan audit log. Seluruh aksi tambah, ubah, publikasi, dan hapus data diblokir di UI, middleware, API Express, dan Supabase RLS. |
+| **Super Admin (Grand Master)** | Akses penuh sistem, manajemen akun, audit log, dan publikasi juara. |
+| **Admin (Master Data)** | Pengelolaan master data peserta, kategori, jadwal, dan barak. |
+| **Operator (PJ Rekap)** | Entri skor juri, OCR lembar nilai, dan pemantauan rekapitulasi. |
 
-> **Catatan Database Supabase:** Skrip migrasi & seed akun Reviewer beserta kebijakan RLS read-only tersedia di [supabase/add_reviewer_role.sql](supabase/add_reviewer_role.sql).
+> **Kebijakan Keamanan Kredensial:** Kredensial akun aktif tidak disimpan pada repositori publik. Pembuatan maupun pembaruan akun dilakukan melalui Supabase Auth atau halaman manajemen pengguna internal oleh Grand Master. Skrip struktur migrasi tersedia di [supabase/add_reviewer_role.sql](supabase/add_reviewer_role.sql).
 
 ---
 

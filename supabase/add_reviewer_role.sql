@@ -132,13 +132,12 @@ CREATE POLICY "Staff Update Baracks" ON public.baracks FOR UPDATE USING (public.
 CREATE POLICY "Staff Delete Baracks" ON public.baracks FOR DELETE USING (public.is_writable_staff());
 
 -- 4. Seed Akun Reviewer (Read-Only) lengkap dengan kolom token GoTrue & auth.identities
---    Login: reviewer@email.com (atau username: reviewer)
---    Kata sandi: Reviewer123!
+--    Catatan: Ganti placeholder email dan kata sandi sebelum mengeksekusi script di Supabase SQL Editor.
 DO $$
 DECLARE
   v_user_id UUID;
 BEGIN
-  SELECT id INTO v_user_id FROM auth.users WHERE email = 'reviewer@email.com' LIMIT 1;
+  SELECT id INTO v_user_id FROM auth.users WHERE email = 'reviewer@example.invalid' LIMIT 1;
 
   IF v_user_id IS NULL THEN
     v_user_id := 'e3333333-3333-3333-3333-333333333333'::uuid;
@@ -165,8 +164,8 @@ BEGIN
       v_user_id,
       'authenticated',
       'authenticated',
-      'reviewer@email.com',
-      crypt('Reviewer123!', gen_salt('bf')),
+      'reviewer@example.invalid',
+      crypt('<GANTI_DENGAN_PASSWORD_AMAN>', gen_salt('bf')),
       now(),
       '',
       '',
@@ -181,7 +180,7 @@ BEGIN
   ELSE
     UPDATE auth.users
     SET
-      encrypted_password = crypt('Reviewer123!', gen_salt('bf')),
+      encrypted_password = crypt('<GANTI_DENGAN_PASSWORD_AMAN>', gen_salt('bf')),
       email_confirmed_at = COALESCE(email_confirmed_at, now()),
       confirmation_token = COALESCE(confirmation_token, ''),
       recovery_token = COALESCE(recovery_token, ''),
@@ -205,7 +204,7 @@ BEGIN
     gen_random_uuid(),
     v_user_id,
     v_user_id::text,
-    jsonb_build_object('sub', v_user_id::text, 'email', 'reviewer@email.com'),
+    jsonb_build_object('sub', v_user_id::text, 'email', 'reviewer@example.invalid'),
     'email',
     now(),
     now(),
